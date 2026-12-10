@@ -34,7 +34,12 @@ const schema = z.object({
   github_url: z.string().optional(),
   figma_url: z.string().optional(),
   play_store_url: z.string().optional(),
-  app_store_url: z.string().optional()
+  app_store_url: z.string().optional(),
+  is_published: z.boolean().optional(),
+  title_pt: z.string().optional(),
+  highlight_pt: z.string().optional(),
+  short_description_pt: z.string().optional(),
+  description_pt_raw: z.string().optional()
 })
 
 type FormValues = z.infer<typeof schema>
@@ -46,6 +51,11 @@ interface SectionDraft {
   description_raw: string
   images: string[]
   items: string[]
+  title_pt: string
+  subtitle_pt: string
+  description_pt_raw: string
+  /** One item per line in the form. */
+  items_pt_text: string
 }
 
 const slugify = (value: string) =>
@@ -62,7 +72,11 @@ const emptySection = (): SectionDraft => ({
   subtitle: '',
   description_raw: '',
   images: [],
-  items: []
+  items: [],
+  title_pt: '',
+  subtitle_pt: '',
+  description_pt_raw: '',
+  items_pt_text: ''
 })
 
 export default function ProjectFormPage() {
@@ -94,7 +108,8 @@ export default function ProjectFormPage() {
       title: '',
       slug: '',
       short_description: '',
-      description_raw: ''
+      description_raw: '',
+      is_published: false
     }
   })
 
@@ -117,6 +132,11 @@ export default function ProjectFormPage() {
     setValue('figma_url', p.figma_url ?? '')
     setValue('play_store_url', p.play_store_url ?? '')
     setValue('app_store_url', p.app_store_url ?? '')
+    setValue('is_published', p.is_published)
+    setValue('title_pt', p.title_pt ?? '')
+    setValue('highlight_pt', p.highlight_pt ?? '')
+    setValue('short_description_pt', p.short_description_pt ?? '')
+    setValue('description_pt_raw', p.description_pt?.raw ?? p.description_pt?.text ?? '')
 
     setImages(Array.isArray(p.images) ? p.images : [])
     setTechIds((p.technologies ?? []).map(t => t.id).filter(Boolean))
@@ -127,7 +147,11 @@ export default function ProjectFormPage() {
         subtitle: s.subtitle ?? '',
         description_raw: s.description?.raw ?? s.description?.text ?? '',
         images: (s.images ?? []).map(img => img.url).filter(Boolean),
-        items: s.items ?? []
+        items: s.items ?? [],
+        title_pt: s.title_pt ?? '',
+        subtitle_pt: s.subtitle_pt ?? '',
+        description_pt_raw: s.description_pt?.raw ?? s.description_pt?.text ?? '',
+        items_pt_text: (s.items_pt ?? []).join('\n')
       }))
     )
   }, [projectQuery?.data]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -182,6 +206,13 @@ export default function ProjectFormPage() {
       figma_url: data.figma_url || null,
       play_store_url: data.play_store_url || null,
       app_store_url: data.app_store_url || null,
+      is_published: !!data.is_published,
+      title_pt: data.title_pt?.trim() || null,
+      highlight_pt: data.highlight_pt?.trim() || null,
+      short_description_pt: data.short_description_pt?.trim() || null,
+      description_pt: data.description_pt_raw?.trim()
+        ? { raw: data.description_pt_raw, text: data.description_pt_raw }
+        : null,
       technologyIds: techIds,
       sections: sections.map(s => ({
         type: s.type,
@@ -189,7 +220,16 @@ export default function ProjectFormPage() {
         subtitle: s.subtitle || null,
         description: { raw: s.description_raw || '', text: s.description_raw || '' },
         images: s.images.map(url => ({ url })),
-        items: s.items.filter(Boolean)
+        items: s.items.filter(Boolean),
+        title_pt: s.title_pt.trim() || null,
+        subtitle_pt: s.subtitle_pt.trim() || null,
+        description_pt: s.description_pt_raw.trim()
+          ? { raw: s.description_pt_raw, text: s.description_pt_raw }
+          : null,
+        items_pt: s.items_pt_text
+          .split('\n')
+          .map(line => line.trim())
+          .filter(Boolean)
       }))
     }
 
@@ -344,6 +384,55 @@ export default function ProjectFormPage() {
             />
           )}
         />
+
+        {/* ---- Portuguese version (base fields above are English) ---- */}
+        <section className="dash-card p-6 space-y-5">
+          <div>
+            <h2 className="dash-page-subtitle" style={{ marginTop: 0, fontWeight: 600, color: 'var(--dash-text)' }}>Versão em português</h2>
+            <p className="dash-page-subtitle">
+              Os campos acima são a versão em inglês. Se um campo PT ficar vazio, o site mostra o inglês.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="dash-form-group">
+              <label className="dash-label">Título (PT)</label>
+              <input {...register('title_pt')} className="dash-input" />
+            </div>
+            <div className="dash-form-group">
+              <label className="dash-label">Destaque (PT)</label>
+              <input {...register('highlight_pt')} className="dash-input" />
+            </div>
+          </div>
+          <div className="dash-form-group">
+            <label className="dash-label">Descrição curta (PT)</label>
+            <textarea {...register('short_description_pt')} className="dash-textarea" rows={3} />
+          </div>
+          <Controller
+            control={control}
+            name="description_pt_raw"
+            render={({ field }) => (
+              <MarkdownEditor
+                value={field.value ?? ''}
+                onChange={field.onChange}
+                label="Descrição longa (PT)"
+                minHeight="200px"
+              />
+            )}
+          />
+        </section>
+
+        {/* ---- Publication state ---- */}
+        <section className="dash-card p-6">
+          <label className="flex items-start gap-3 cursor-pointer">
+            <input type="checkbox" {...register('is_published')} className="mt-1" />
+            <span>
+              <span className="dash-label block">Publicado</span>
+              <span className="dash-page-subtitle">
+                Desligado, o projeto fica em rascunho: só aparece no painel, não no site.
+              </span>
+            </span>
+          </label>
+        </section>
 
         {/* ---- Technologies (many-to-many) ---- */}
         <section className="dash-card p-6 space-y-4">
@@ -556,6 +645,43 @@ export default function ProjectFormPage() {
                   </button>
                 </div>
               </div>
+
+              {/* Portuguese version of this section */}
+              <details className="dash-form-group">
+                <summary className="dash-label cursor-pointer">Versão em português</summary>
+                <div className="space-y-3 mt-3">
+                  <input
+                    value={s.title_pt}
+                    onChange={e => updateSection(i, { title_pt: e.target.value })}
+                    className="dash-input"
+                    placeholder="Título (PT)"
+                    aria-label="Título da secção em português"
+                  />
+                  <input
+                    value={s.subtitle_pt}
+                    onChange={e => updateSection(i, { subtitle_pt: e.target.value })}
+                    className="dash-input"
+                    placeholder="Subtítulo (PT)"
+                    aria-label="Subtítulo da secção em português"
+                  />
+                  <textarea
+                    value={s.description_pt_raw}
+                    onChange={e => updateSection(i, { description_pt_raw: e.target.value })}
+                    className="dash-textarea"
+                    rows={3}
+                    placeholder="Texto (PT)"
+                    aria-label="Texto da secção em português"
+                  />
+                  <textarea
+                    value={s.items_pt_text}
+                    onChange={e => updateSection(i, { items_pt_text: e.target.value })}
+                    className="dash-textarea"
+                    rows={4}
+                    placeholder="Itens (PT), um por linha"
+                    aria-label="Itens da secção em português, um por linha"
+                  />
+                </div>
+              </details>
 
               {/* Section images */}
               <div className="dash-form-group">

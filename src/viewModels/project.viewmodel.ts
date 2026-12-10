@@ -2,6 +2,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { projectUseCase } from '@/domain/usecases/ProjectUseCase'
 import { ProjectEntity } from '@/core/entities/portfolio/ProjectEntity'
 import { toast } from 'sonner'
+import { useTranslation } from 'react-i18next'
+import { localizeProject } from '@/domain/i18n/localizeProject'
 
 export const PROJECT_KEYS = {
   all: ['projects'] as const,
@@ -18,6 +20,29 @@ export const useProjectViewModel = () => {
     return useQuery({
       queryKey: PROJECT_KEYS.list(JSON.stringify({ limit, offset, searchTerm, filters })),
       queryFn: () => projectUseCase.executeGetAll(limit, offset, searchTerm, filters)
+    })
+  }
+
+  /** Public site: published projects with text in the current language. */
+  const getPublishedProjects = (limit?: number, offset?: number, filters?: Partial<ProjectEntity>) => {
+    const { i18n } = useTranslation()
+    return useQuery({
+      queryKey: PROJECT_KEYS.list(JSON.stringify({ published: true, limit, offset, filters })),
+      queryFn: () => projectUseCase.executeGetPublished(limit, offset, filters),
+      select: response => ({
+        ...response,
+        data: response.data.map(project => localizeProject(project, i18n.language))
+      })
+    })
+  }
+
+  const getPublishedProjectById = (id: string) => {
+    const { i18n } = useTranslation()
+    return useQuery({
+      queryKey: [...PROJECT_KEYS.detail(id), 'published'],
+      queryFn: () => projectUseCase.executeGetPublishedById(id),
+      select: project => (project ? localizeProject(project, i18n.language) : null),
+      enabled: !!id
     })
   }
 
@@ -50,6 +75,16 @@ export const useProjectViewModel = () => {
     onError: (error: Error) => toast.error(`Erro ao atualizar projeto: ${error.message}`)
   })
 
+  const publishMutation = useMutation({
+    mutationFn: ({ id, isPublished }: { id: string; isPublished: boolean }) =>
+      projectUseCase.executeSetPublished(id, isPublished),
+    onSuccess: data => {
+      queryClient.invalidateQueries({ queryKey: PROJECT_KEYS.all })
+      toast.success(data.is_published ? 'Projeto publicado' : 'Projeto passou a rascunho')
+    },
+    onError: (error: Error) => toast.error(`Erro ao mudar o estado: ${error.message}`)
+  })
+
   const deleteMutation = useMutation({
     mutationFn: (id: string) => projectUseCase.executeDelete(id),
     onSuccess: () => {
@@ -60,7 +95,8 @@ export const useProjectViewModel = () => {
   })
 
   return {
-    getAllProjects, getProjectById,
+    getAllProjects, getProjectById, getPublishedProjects, getPublishedProjectById,
+    setProjectPublished: publishMutation.mutateAsync, isPublishing: publishMutation.isPending,
     createProject: createMutation.mutateAsync, isCreating: createMutation.isPending,
     updateProject: updateMutation.mutateAsync, isUpdating: updateMutation.isPending,
     deleteProject: deleteMutation.mutateAsync, isDeleting: deleteMutation.isPending

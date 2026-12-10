@@ -130,7 +130,7 @@ ${urls.join('\n')}
 }
 
 // ---------- routes ----------
-interface ProjectRow { id: string; slug: string; title: string; short_description: string; thumbnail?: { url?: string }; page_thumbnail?: { url?: string }; updated_at?: string }
+interface ProjectRow { id: string; slug: string; title: string; short_description: string; title_pt?: string | null; short_description_pt?: string | null; thumbnail?: { url?: string }; page_thumbnail?: { url?: string }; updated_at?: string }
 interface PostRow { slug: string; title: string; excerpt: string; cover_image?: string; published_at?: string; updated_at?: string }
 
 async function main() {
@@ -152,8 +152,10 @@ async function main() {
     }
   ]
 
-  const projects = await fetchRows<ProjectRow>('projects', 'select=id,slug,title,short_description,thumbnail,page_thumbnail,updated_at&order=created_at.desc')
-  for (const p of projects) {
+  const projects = await fetchRows<ProjectRow>('projects', 'select=id,slug,title,short_description,title_pt,short_description_pt,thumbnail,page_thumbnail,updated_at&is_published=eq.true&order=created_at.desc')
+  for (const row of projects) {
+    // Static head is Portuguese; fall back to English when the PT field is empty.
+    const p = { ...row, title: row.title_pt?.trim() || row.title, short_description: row.short_description_pt?.trim() || row.short_description }
     const path = `/works/details/${p.id}/${p.slug}`
     const image = p.page_thumbnail?.url || p.thumbnail?.url
     routes.push({

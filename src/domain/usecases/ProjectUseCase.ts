@@ -14,6 +14,24 @@ export class ProjectUseCase {
     return this.repository.getAll(limit, offset, searchTerm, filters)
   }
 
+  /** Public site: only published projects. RLS enforces this for anonymous visitors too. */
+  async executeGetPublished(
+    limit?: number,
+    offset?: number,
+    filters?: Partial<ProjectEntity>
+  ): Promise<ListResponseType<ProjectEntity[]>> {
+    return this.repository.getAll(limit, offset, undefined, { ...filters, is_published: true })
+  }
+
+  async executeGetPublishedById(id: string): Promise<ProjectEntity | null> {
+    const project = await this.repository.getById(id)
+    return project?.is_published ? project : null
+  }
+
+  async executeSetPublished(id: string, isPublished: boolean): Promise<ProjectEntity> {
+    return this.repository.update(id, { is_published: isPublished } as Partial<ProjectEntity>)
+  }
+
   async executeGetById(id: string): Promise<ProjectEntity | null> {
     return this.repository.getById(id)
   }
