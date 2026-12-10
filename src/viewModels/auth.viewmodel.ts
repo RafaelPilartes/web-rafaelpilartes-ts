@@ -2,6 +2,16 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { authUseCase } from '@/domain/usecases/AuthUseCase'
 import { toast } from 'sonner'
 
+// Supabase Auth returns English messages; map the common ones to Portuguese for the UI.
+const AUTH_ERROR_MESSAGES: Record<string, string> = {
+  'Invalid login credentials': 'Email ou palavra-passe incorretos.',
+  'Email not confirmed': 'O email ainda não foi confirmado.',
+  'User already registered': 'Já existe uma conta com este email.'
+}
+
+const toAuthMessage = (error: Error) =>
+  AUTH_ERROR_MESSAGES[error.message] ?? error.message
+
 export const AUTH_KEYS = {
   user: ['auth', 'user'] as const
 }
@@ -24,10 +34,10 @@ export const useAuthViewModel = () => {
       authUseCase.executeSignIn(email, password),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: AUTH_KEYS.user })
-      toast.success('Login realizado com sucesso')
+      toast.success('Sessão iniciada com sucesso')
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao fazer login: ${error.message}`)
+      toast.error(`Erro ao iniciar sessão: ${toAuthMessage(error)}`)
     }
   })
 
@@ -38,7 +48,7 @@ export const useAuthViewModel = () => {
       toast.success('Cadastro realizado com sucesso. Verifique seu e-mail.')
     },
     onError: (error: Error) => {
-      toast.error(`Erro ao cadastrar: ${error.message}`)
+      toast.error(`Erro ao criar conta: ${toAuthMessage(error)}`)
     }
   })
 
