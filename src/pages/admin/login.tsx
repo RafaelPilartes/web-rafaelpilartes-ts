@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
     try {
       const user = await login({ email: data.email, password: data.password })
 
-      if (!user?.data) throw new Error('User not found')
+      if (!user?.data) throw new Error('User not found') // internal, not shown to the user
 
       const profile = await adminProfileUseCase.executeGetOneByField(
         'user_id',
@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
       />
       <div
         className="absolute bottom-0 left-0 w-72 h-72 rounded-full blur-[100px] opacity-10"
-        style={{ background: '#3b82f6' }}
+        style={{ background: 'var(--dash-accent-hover)' }}
       />
 
       <motion.div
@@ -90,10 +90,10 @@ export default function AdminLoginPage() {
               className="text-xl font-bold mb-1"
               style={{ color: 'var(--dash-text)' }}
             >
-              Welcome back
+              Bem-vindo de volta
             </h1>
             <p className="text-sm" style={{ color: 'var(--dash-text-muted)' }}>
-              Sign in to your admin dashboard
+              Inicie sessão no painel de administração
             </p>
           </div>
 
@@ -113,7 +113,7 @@ export default function AdminLoginPage() {
                 <input
                   {...register('email')}
                   type="email"
-                  placeholder="admin@example.com"
+                  placeholder="admin@exemplo.com"
                   className={`dash-input ${errors.email ? 'dash-input-error' : ''}`}
                   style={{ paddingLeft: '36px' }}
                   autoComplete="email"
@@ -129,7 +129,7 @@ export default function AdminLoginPage() {
             {/* Password */}
             <div>
               <label className="dash-label">
-                Password
+                Palavra-passe
               </label>
               <div className="relative">
                 <Lock
@@ -147,6 +147,7 @@ export default function AdminLoginPage() {
                 />
                 <button
                   type="button"
+                  aria-label={showPassword ? 'Esconder palavra-passe' : 'Mostrar palavra-passe'}
                   onClick={() => setShowPassword(v => !v)}
                   className="absolute right-3 top-1/2 -translate-y-1/2"
                   style={{ color: 'var(--dash-text-faint)' }}
@@ -175,7 +176,7 @@ export default function AdminLoginPage() {
                 />
               ) : (
                 <>
-                  Sign in
+                  Entrar
                   <ArrowRight size={16} />
                 </>
               )}
@@ -188,7 +189,7 @@ export default function AdminLoginPage() {
           className="text-center text-xs mt-6"
           style={{ color: 'var(--dash-text-faint)' }}
         >
-          Rafael Pilartes © {new Date().getFullYear()} — Admin Panel
+          Rafael Pilartes © {new Date().getFullYear()} — Painel de administração
         </p>
       </motion.div>
     </div>

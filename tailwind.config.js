@@ -47,8 +47,8 @@ module.exports = {
     extend: {
       colors: colorUtilities,
       backgroundImage: {
-        site: "url('/images/hero-bg.png')",
-        heroImage: "url('/images/hero-bg.png')",
+        site: "url('/images/hero-bg.svg')",
+        heroImage: "url('/images/hero-bg.svg')",
         heroWork:
           'https://colibriwp.com/blog/wp-content/uploads/2018/07/banner-redimensionat.jpg',
         explosion: 'url("/bg-explosion.png")',
