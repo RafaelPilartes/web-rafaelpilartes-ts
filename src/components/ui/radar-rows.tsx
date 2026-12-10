@@ -44,9 +44,9 @@ function RowIcon({
     reduce ? 1 : BASE + v * (1 - BASE)
   )
   const scale = useTransform(flash, v => 1 + v * 0.18)
-  const borderColor = useTransform(flash, v => `rgba(241,48,36,${0.1 + v * 0.9})`)
+  const borderColor = useTransform(flash, v => `rgb(var(--color-accent) / ${0.1 + v * 0.9})`)
   const boxShadow = useTransform(flash, v =>
-    v > 0.05 ? `0 0 ${8 + v * 24}px rgba(241,48,36,${v * 0.6})` : 'none'
+    v > 0.05 ? `0 0 ${8 + v * 24}px rgb(var(--color-accent) / ${v * 0.6})` : 'none'
   )
   const labelOpacity = useTransform(flash, v => (reduce ? 1 : v))
 
@@ -162,7 +162,7 @@ export function RadarRows({
       </motion.div>
 
       {/* Center node */}
-      <div className="absolute bottom-0 left-1/2 z-40 h-2.5 w-2.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-accent shadow-[0_0_14px_rgba(241,48,36,0.8)]" />
+      <div className="absolute bottom-0 left-1/2 z-40 h-2.5 w-2.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-accent shadow-[0_0_14px_rgb(var(--color-accent)/0.8)]" />
 
       {/* Base line */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[41] h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />

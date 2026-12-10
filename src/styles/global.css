@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-[#0a0b14] text-gray-100;
+    @apply bg-canvas text-cream;
   }
   .h1 {
     @apply text-[35px] leading-tight md:text-[60px] md:leading-[1.3] font-semibold;
@@ -22,9 +22,6 @@
     @apply leading-[1.8] bg-gradient-to-r text-transparent bg-clip-text text-accent transition-all duration-300;
   }
 }
-/* { */
-/* bg-gradient-to-r text-transparent bg-clip-text from-[#032ebb] to-[#ff3b3b] font-bold hover:from-[#ff3b3b] hover:to-[#032ebb] */
-/* } */
 
 .container {
   @apply mx-auto w-full max-w-[1200px] px-6;
@@ -35,12 +32,12 @@
 }
 
 *::-webkit-scrollbar-track {
-  background: #374151;
+  background: rgb(var(--color-surface));
   border-radius: 5px;
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: #f13024;
+  background-color: rgb(var(--color-accent));
   border-radius: 14px;
 }
 
@@ -50,7 +47,7 @@
 
 /* Dev hero */
 .hero-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(var(--color-paper) / 0.06) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 .blink-caret {
@@ -109,12 +106,12 @@
 .swiper-horizontal > .swiper-pagination-bullets .swiper-pagination-bullet,
 .swiper-pagination-horizontal.swiper-pagination-bullets
   .swiper-pagination-bullet {
-  background-color: #f13024;
+  background-color: rgb(var(--color-accent));
 }
 
 .swiper-button-next:after,
 .swiper-button-prev:after,
 .swiper-button-next:after,
 .swiper-rtl .swiper-button-prev:after {
-  color: #f13024;
+  color: rgb(var(--color-accent-text));
 }

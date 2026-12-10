@@ -20,6 +20,7 @@ import { customerUseCase } from '@/domain/usecases/CustomerUseCase'
 import { qualityUseCase } from '@/domain/usecases/QualityUseCase'
 import { Link } from 'react-router-dom'
 import { Plus, ArrowUpRight } from 'lucide-react'
+import { semanticColors } from '@/styles/tokens/palette'
 
 export default function AdminDashboardPage() {
   const { data: posts } = useQuery({
@@ -101,7 +102,7 @@ export default function AdminDashboardPage() {
           title="Blog Posts"
           value={posts?.pagination?.total ?? 0}
           icon={<FileText size={20} />}
-          color="#F13024"
+          color={semanticColors['accent-text']}
         />
         <StatsCard
           title="Projects"
@@ -113,7 +114,7 @@ export default function AdminDashboardPage() {
           title="Technologies"
           value={techs?.pagination?.total ?? 0}
           icon={<Code2 size={20} />}
-          color="#22c55e"
+          color={semanticColors.highlight}
         />
         <StatsCard
           title="Certificates"
@@ -246,7 +247,7 @@ export default function AdminDashboardPage() {
                 label: 'New Post',
                 path: '/admin/blog/new',
                 icon: FileText,
-                color: '#F13024'
+                color: semanticColors['accent-text']
               },
               {
                 label: 'Add Project',
@@ -258,7 +259,7 @@ export default function AdminDashboardPage() {
                 label: 'Add Tech',
                 path: '/admin/technologies',
                 icon: Code2,
-                color: '#22c55e'
+                color: semanticColors.highlight
               },
               {
                 label: 'Add Certificate',

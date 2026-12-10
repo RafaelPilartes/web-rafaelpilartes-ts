@@ -101,11 +101,11 @@ const Contact = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="text-accent text-sm font-medium tracking-widest uppercase">
+          <span className="text-accent-text text-sm font-medium tracking-widest uppercase">
             {t('eyebrow')}
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-white mt-3">
-            {t('title')} <span className="text-accent">{t('titleAccent')}</span>
+            {t('title')} <span className="text-accent-text">{t('titleAccent')}</span>
           </h2>
           <p className="max-w-[550px] mx-auto text-gray-400 mt-4">
             {t('description')}
@@ -130,17 +130,17 @@ const Contact = () => {
                   transition={{ duration: 0.3, delay: 0.2 + i * 0.1 }}
                   className="flex items-center gap-5 p-5 rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] hover:border-accent/30 hover:bg-white/[0.06] transition-all duration-300 group"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                  <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center text-accent-text group-hover:bg-accent group-hover:text-white transition-all duration-300">
                     {item.icon}
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">
+                    <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">
                       {item.label}
                     </p>
                     {item.href ? (
                       <a
                         href={item.href}
-                        className="text-white hover:text-accent transition-colors text-sm"
+                        className="text-white hover:text-accent-text transition-colors text-sm"
                       >
                         {item.value}
                       </a>
@@ -200,51 +200,51 @@ const Contact = () => {
 
               {/* Name */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs text-gray-500 uppercase tracking-wider">
+                <label className="text-xs text-gray-400 uppercase tracking-wider">
                   {t('form.name')}
                 </label>
                 <input
                   placeholder={t('form.namePlaceholder')}
                   className={`h-13 bg-white/[0.04] rounded-xl text-white placeholder:text-gray-600 border p-4 focus:outline-none focus:ring-2 ring-accent/50 transition-all
-                    ${errors.name ? 'border-red-500/50' : 'border-white/[0.08]'}`}
+                    ${errors.name ? 'border-accent-text/60' : 'border-white/[0.08]'}`}
                   {...register('name')}
                 />
                 {errors.name && (
-                  <span className="text-red-400 text-xs">{t('validation.nameTooShort')}</span>
+                  <span className="text-accent-text text-xs">{t('validation.nameTooShort')}</span>
                 )}
               </div>
 
               {/* Email */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs text-gray-500 uppercase tracking-wider">
+                <label className="text-xs text-gray-400 uppercase tracking-wider">
                   {t('form.email')}
                 </label>
                 <input
                   placeholder={t('form.emailPlaceholder')}
                   type="email"
                   className={`h-13 bg-white/[0.04] rounded-xl text-white placeholder:text-gray-600 border p-4 focus:outline-none focus:ring-2 ring-accent/50 transition-all
-                    ${errors.email ? 'border-red-500/50' : 'border-white/[0.08]'}`}
+                    ${errors.email ? 'border-accent-text/60' : 'border-white/[0.08]'}`}
                   {...register('email')}
                 />
                 {errors.email && (
-                  <span className="text-red-400 text-xs">{t('validation.emailInvalid')}</span>
+                  <span className="text-accent-text text-xs">{t('validation.emailInvalid')}</span>
                 )}
               </div>
 
               {/* Message */}
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs text-gray-500 uppercase tracking-wider">
+                <label className="text-xs text-gray-400 uppercase tracking-wider">
                   {t('form.message')}
                 </label>
                 <textarea
                   placeholder={t('form.messagePlaceholder')}
                   className={`resize-none h-[160px] bg-white/[0.04] rounded-xl text-white placeholder:text-gray-600 border p-4 focus:outline-none focus:ring-2 ring-accent/50 transition-all
-                    ${errors.message ? 'border-red-500/50' : 'border-white/[0.08]'}`}
+                    ${errors.message ? 'border-accent-text/60' : 'border-white/[0.08]'}`}
                   {...register('message')}
                   maxLength={500}
                 />
                 {errors.message && (
-                  <span className="text-red-400 text-xs">{t('validation.messageRequired')}</span>
+                  <span className="text-accent-text text-xs">{t('validation.messageRequired')}</span>
                 )}
               </div>
 
@@ -257,7 +257,7 @@ const Contact = () => {
                   {isSubmitting ? t('submitting') : t('submit')}
                   <HiArrowNarrowRight size={18} />
                 </ButtonBase>
-                <div className="absolute inset-0 bg-red-600 blur-2xl opacity-10 rounded-xl" />
+                <div className="absolute inset-0 bg-accent blur-2xl opacity-10 rounded-xl" />
               </div>
             </form>
           </motion.div>

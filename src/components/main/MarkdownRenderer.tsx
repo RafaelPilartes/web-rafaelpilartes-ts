@@ -11,8 +11,8 @@ interface MarkdownRendererProps {
 export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
   return (
     <div className="prose prose-invert prose-lg max-w-none 
-      prose-headings:text-white prose-a:text-accent prose-a:no-underline hover:prose-a:underline
-      prose-strong:text-white prose-code:text-accent prose-pre:bg-[#0d0d0d] prose-pre:border prose-pre:border-gray-800"
+      prose-headings:text-white prose-a:text-accent-text prose-a:no-underline hover:prose-a:underline
+      prose-strong:text-white prose-code:text-accent-text prose-pre:bg-canvas prose-pre:border prose-pre:border-gray-800"
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}

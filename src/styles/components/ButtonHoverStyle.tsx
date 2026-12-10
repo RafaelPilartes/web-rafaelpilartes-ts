@@ -96,7 +96,7 @@ export const LeftToRightSimple = ({
   return (
     <button
       {...props}
-      className="text-primary hover:before:bg-primary-200 relative h-[50px] w-full overflow-hidden border border-gray-200 dark:border-gray-800/60 bg-white dark:bg-baseDarkGray px-3 text-gray-500 transition-all before:absolute rounded-md before:rounded-md before:bottom-0 before:left-0 before:top-0 before:z-0 before:h-full before:w-0 before:bg-primary-200 before:transition-all before:duration-200 hover:text-white hover:before:left-0 hover:before:w-full active:scale-95"
+      className="text-canvas hover:before:bg-primary-200 relative h-[50px] w-full overflow-hidden border border-gray-200 dark:border-gray-800/60 bg-white dark:bg-baseDarkGray px-3 text-gray-500 transition-all before:absolute rounded-md before:rounded-md before:bottom-0 before:left-0 before:top-0 before:z-0 before:h-full before:w-0 before:bg-primary-200 before:transition-all before:duration-200 hover:text-white hover:before:left-0 hover:before:w-full active:scale-95"
     >
       <span className="relative flex flex-row justify-center items-center gap-2 z-[2]">
         {children}
@@ -109,7 +109,7 @@ export const LeftToRight = ({ children, className, ...props }: ButtonProps) => {
   return (
     <button
       {...props}
-      className="text-primary hover:before:bg-primary-200 relative h-[50px] w-full overflow-hidden border border-primary-200 bg-white px-3 text-primary-200 shadow-md transition-all before:absolute rounded-md before:rounded-md before:bottom-0 before:left-0 before:top-0 before:z-0 before:h-full before:w-0 before:bg-primary-200 before:transition-all before:duration-200 hover:text-white hover:shadow-primary-200 hover:before:left-0 hover:before:w-full active:scale-95"
+      className="text-canvas hover:before:bg-primary-200 relative h-[50px] w-full overflow-hidden border border-primary-200 bg-white px-3 text-primary-200 shadow-md transition-all before:absolute rounded-md before:rounded-md before:bottom-0 before:left-0 before:top-0 before:z-0 before:h-full before:w-0 before:bg-primary-200 before:transition-all before:duration-200 hover:text-white hover:shadow-primary-200 hover:before:left-0 hover:before:w-full active:scale-95"
     >
       <span className="relative flex flex-row justify-center items-center gap-2 z-[2]">
         {children}

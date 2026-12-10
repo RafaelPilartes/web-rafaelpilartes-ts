@@ -11,7 +11,7 @@ export const TechBadge = ({ name, className, ...props }: TechBadgeProps) => {
   return (
     <motion.span
       className={cn(
-        'text-red-400 bg-red-900/80 text-sm py-1 px-3 rounded-lg hover:bg-red-900/90 transition-all duration-200',
+        'text-cream bg-accent-deep/80 text-sm py-1 px-3 rounded-lg hover:bg-accent-deep transition-all duration-200',
         className
       )}
       {...props}

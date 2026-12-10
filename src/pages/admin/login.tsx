@@ -10,6 +10,7 @@ import { motion } from 'framer-motion'
 import { Lock, Mail, Eye, EyeOff, ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import '@/styles/dashboard.css'
+import { BrandLogo } from '@/components/common/BrandLogo'
 
 const loginSchema = z.object({
   email: z.string().email('Email inválido'),
@@ -79,12 +80,12 @@ export default function AdminLoginPage() {
         <div className="dash-glass p-8" style={{ boxShadow: 'var(--dash-shadow)' }}>
           {/* Header */}
           <div className="text-center mb-8">
-            <div
-              className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 font-bold text-lg text-white"
-              style={{ background: 'var(--dash-accent)' }}
-            >
-              RP
-            </div>
+            <BrandLogo
+              variant="app-icon"
+              height={56}
+              alt="Rafael Pilartes"
+              className="mx-auto mb-4"
+            />
             <h1
               className="text-xl font-bold mb-1"
               style={{ color: 'var(--dash-text)' }}

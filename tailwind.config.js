@@ -1,3 +1,24 @@
+const plugin = require('tailwindcss/plugin')
+const {
+  semanticColors,
+  hexToRgbChannels
+} = require('./src/styles/tokens/palette.ts')
+
+// Every semantic colour becomes `--color-<role>` (RGB channels) on :root and a
+// utility that reads it, so opacity modifiers (`bg-accent/10`) keep working.
+const colorUtilities = Object.fromEntries(
+  Object.keys(semanticColors).map(role => [
+    role,
+    `rgb(var(--color-${role}) / <alpha-value>)`
+  ])
+)
+const colorVariables = Object.fromEntries(
+  Object.entries(semanticColors).map(([role, hex]) => [
+    `--color-${role}`,
+    hexToRgbChannels(hex)
+  ])
+)
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -24,11 +45,7 @@ module.exports = {
       xl: '1200px'
     },
     extend: {
-      colors: {
-        primary: '#131424',
-        secondary: '#393A47',
-        accent: '#F13024'
-      },
+      colors: colorUtilities,
       backgroundImage: {
         site: "url('/images/hero-bg.png')",
         heroImage: "url('/images/hero-bg.png')",
@@ -56,6 +73,7 @@ module.exports = {
     }
   },
   plugins: [
+    plugin(({ addBase }) => addBase({ ':root': colorVariables })),
     require('flowbite/plugin'),
     require('@tailwindcss/typography')
   ]

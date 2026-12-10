@@ -24,14 +24,14 @@ export const ItemBadge = ({
     <motion.div
       data-type={type}
       className={cn(
-        'inline-flex flex-row items-center justify-center gap-2 p-3 rounded-md data-[type=normal]:bg-blue-700/20 data-[type=success]:bg-green-700/20 data-[type=error]:bg-red-700/20 data-[type=alert]:bg-yellow-700/20 ',
+        'inline-flex flex-row items-center justify-center gap-2 p-3 rounded-md data-[type=normal]:bg-blue-700/20 data-[type=success]:bg-success/20 data-[type=error]:bg-accent/20 data-[type=alert]:bg-yellow-700/20 ',
         className
       )}
       {...props}
     >
       <span
         data-type={type}
-        className="data-[type=normal]:text-blue-800 data-[type=success]:text-green-700 data-[type=error]:text-accent data-[type=alert]:text-yellow-600"
+        className="data-[type=normal]:text-blue-800 data-[type=success]:text-success data-[type=error]:text-accent-text data-[type=alert]:text-yellow-600"
       >
         {type == 'normal' && <BsListCheck />}
         {type == 'success' && <AiOutlineCheckCircle />}

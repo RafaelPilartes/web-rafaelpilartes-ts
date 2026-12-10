@@ -37,16 +37,16 @@ export const HomeProcess = () => {
   return (
     <section
       id="process"
-      className="relative z-10 overflow-hidden bg-[#0a0b14] py-10"
+      className="relative z-10 overflow-hidden bg-canvas py-10"
     >
       {/* Animated shader background */}
       <AnimatedShaderBackground className="pointer-events-none absolute inset-0 z-0 opacity-70" />
       {/* Darkening overlay for legibility */}
-      <div className="pointer-events-none absolute inset-0 z-0 bg-[#0a0b14]/55" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-canvas/55" />
 
       {/* Heading (normal flow, above the orbit) */}
       <div className="relative z-10 flex flex-col items-center gap-2 px-4 text-center">
-        <span className="font-mono text-sm uppercase tracking-[0.3em] text-accent">
+        <span className="font-mono text-sm uppercase tracking-[0.3em] text-accent-text">
           {t('process.subtitle')}
         </span>
         <h2 className="h2 text-white">{t('process.title')}</h2>

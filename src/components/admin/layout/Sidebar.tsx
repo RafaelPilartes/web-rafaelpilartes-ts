@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuthViewModel } from '@/viewModels/auth.viewmodel'
+import { BrandLogo } from '@/components/common/BrandLogo'
 import {
   LayoutDashboard,
   FileText,
@@ -148,12 +149,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
           borderBottom: '1px solid var(--dash-border-visible)'
         }}
       >
-        <div
-          className="w-9 h-9 rounded-lg flex items-center justify-center font-bold text-white text-sm shrink-0"
-          style={{ background: 'var(--dash-accent)' }}
-        >
-          RP
-        </div>
+        <BrandLogo variant="app-icon" height={36} alt="Rafael Pilartes" />
         {!collapsed && (
           <motion.div
             initial={{ opacity: 0 }}

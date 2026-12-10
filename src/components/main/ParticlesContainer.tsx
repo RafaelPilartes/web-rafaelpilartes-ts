@@ -1,6 +1,7 @@
 import { useCallback } from 'react'
 import { Particles } from 'react-tsparticles'
 import { loadFull } from 'tsparticles'
+import { semanticColors } from '@/styles/tokens/palette'
 
 const ParticlesContainer = () => {
   const particlesInit = useCallback(async (engine: any) => {
@@ -50,7 +51,7 @@ const ParticlesContainer = () => {
               value: '#e68e2e'
             },
             links: {
-              color: '#f59e93',
+              color: semanticColors['accent-text'],
               distance: 150,
               enable: true,
               opacity: 0.5,

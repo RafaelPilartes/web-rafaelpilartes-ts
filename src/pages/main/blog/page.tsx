@@ -146,7 +146,7 @@ const Blog = () => {
 
         {/* Blog Cards Grid */}
         {isErrorPosts ? (
-           <p className="text-center text-red-500 py-20 bg-red-500/10 rounded-2xl">
+           <p className="text-center text-accent-text py-20 bg-accent/10 rounded-2xl">
               {t('error')}
            </p>
         ) : isLoadingPosts ? (
@@ -200,7 +200,7 @@ const Blog = () => {
                   </span>
 
                   {/* Title */}
-                  <h3 className="text-lg font-bold mb-3 text-white group-hover:text-accent transition-colors line-clamp-2">
+                  <h3 className="text-lg font-bold mb-3 text-white group-hover:text-accent-text transition-colors line-clamp-2">
                     {post.title}
                   </h3>
 
@@ -230,7 +230,7 @@ const Blog = () => {
                     {/* Read more */}
                     <LinkSimple
                       to={`/blog/${post.slug}`}
-                      className="text-xs text-gray-400 hover:text-accent transition-colors flex items-center gap-1"
+                      className="text-xs text-gray-400 hover:text-accent-text transition-colors flex items-center gap-1"
                     >
                       {t('read_more')}
                       <AiOutlineArrowRight className="group-hover:translate-x-1 transition-transform" />
@@ -248,7 +248,7 @@ const Blog = () => {
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1 || isLoadingPosts}
-              className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent-text transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <HiChevronLeft size={20} />
             </button>
@@ -276,7 +276,7 @@ const Blog = () => {
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages || isLoadingPosts}
-              className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent-text transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <HiChevronRight size={20} />
             </button>

@@ -7,7 +7,7 @@ export function Topbar() {
       className="sticky top-0 z-30 flex items-center justify-between px-6 shrink-0"
       style={{
         height: 'var(--dash-topbar-h)',
-        background: 'rgba(9, 10, 18, 0.85)',
+        background: 'rgb(var(--color-canvas) / 0.85)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         borderBottom: '1px solid var(--dash-border-visible)'

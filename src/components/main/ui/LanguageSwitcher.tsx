@@ -18,7 +18,7 @@ export default function LanguageSwitcher() {
           onClick={() => i18n.changeLanguage(code)}
           className={`px-2 py-0.5 rounded-full transition-colors ${
             current === code
-              ? 'bg-accent text-primary font-semibold'
+              ? 'bg-accent text-white font-semibold'
               : 'text-white/70 hover:text-white'
           }`}
           aria-pressed={current === code}

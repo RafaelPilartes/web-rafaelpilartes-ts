@@ -31,7 +31,7 @@ export function Lightbox({ images, index, onClose, onChange }: LightboxProps) {
   }, [index, total])
 
   const btn =
-    'grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/5 text-white backdrop-blur-sm transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+    'grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/5 text-white backdrop-blur-sm transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
 
   return createPortal(
     <motion.div

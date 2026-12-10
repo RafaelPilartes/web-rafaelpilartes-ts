@@ -38,7 +38,7 @@ export const ServicesSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.4, delay: index * 0.06 }}
-              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.03] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_10px_40px_-15px_rgba(241,48,36,0.4)]"
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.03] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_10px_40px_-15px_rgb(var(--color-accent)/0.4)]"
             >
               {/* Top accent bar (grows on hover) */}
               <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
@@ -49,7 +49,7 @@ export const ServicesSection = () => {
               </span>
 
               {/* Icon */}
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/[0.05] bg-accent/10 text-2xl text-accent transition-all duration-300 group-hover:scale-105 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+              <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-white/[0.05] bg-accent/10 text-2xl text-accent-text transition-all duration-300 group-hover:scale-105 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
                 {service.icon && typeof service.icon === 'function' ? (
                   createElement(service.icon)
                 ) : (

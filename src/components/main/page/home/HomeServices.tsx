@@ -33,7 +33,7 @@ export const HomeServices = () => {
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="px-4 py-1.5 rounded-full border border-accent/30 bg-accent/10 flex items-center gap-2 text-accent text-xs font-semibold tracking-wider shadow-[0_0_15px_rgba(241,48,36,0.15)] uppercase"
+              className="px-4 py-1.5 rounded-full border border-accent/30 bg-accent/10 flex items-center gap-2 text-accent-text text-xs font-semibold tracking-wider shadow-[0_0_15px_rgb(var(--color-accent)/0.15)] uppercase"
             >
               <FaWrench size={14} /> {t('services.badge')}
             </motion.div>
@@ -46,7 +46,7 @@ export const HomeServices = () => {
               className="text-3xl md:text-5xl font-bold text-white max-w-3xl leading-tight"
             >
               {t('services.titlePrefix')}{' '}
-              <span className="text-accent">{t('services.titleAccent')}</span>
+              <span className="text-accent-text">{t('services.titleAccent')}</span>
             </motion.h2>
 
             {/* Description */}
@@ -83,7 +83,7 @@ export const HomeServices = () => {
                 >
                   <Link
                     to="/services"
-                    className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.03] p-7 shadow-lg shadow-black/10 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0b14]"
+                    className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.03] p-7 shadow-lg shadow-black/10 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                   >
                     {/* Top accent bar (grows on hover) */}
                     <span className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
@@ -95,7 +95,7 @@ export const HomeServices = () => {
 
                     <div className="flex h-full flex-col gap-4">
                       {/* Icon */}
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.05] bg-accent/10 text-xl text-accent transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.05] bg-accent/10 text-xl text-accent-text transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
                         {item.icon && typeof item.icon === 'function' ? (
                           createElement(item.icon)
                         ) : (
@@ -114,7 +114,7 @@ export const HomeServices = () => {
                       </p>
 
                       {/* Arrow indicator */}
-                      <RxArrowTopRight className="text-lg text-accent opacity-0 -translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                      <RxArrowTopRight className="text-lg text-accent-text opacity-0 -translate-x-1 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                     </div>
                   </Link>
                 </motion.div>

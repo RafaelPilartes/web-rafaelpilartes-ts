@@ -37,8 +37,8 @@ const Nav = () => {
           return (
             <Link
               className={`${
-                link.path === pathname && 'text-accent'
-              } relative flex items-center group hover:text-accent transition-all duration-300`}
+                link.path === pathname && 'text-accent-text'
+              } relative flex items-center group hover:text-accent-text transition-all duration-300`}
               key={index}
               to={link.path}
             >
@@ -47,7 +47,7 @@ const Nav = () => {
                 className="absolute pr-14 right-[-12px] opacity-0
               pointer-events-none transition-all duration-300 xl:group-hover:opacity-100 xl:group-hover:right-0"
               >
-                <div className="bg-white relative flex text-primary items-center p-[6px] rounded-[3px]">
+                <div className="bg-white relative flex text-canvas items-center p-[6px] rounded-[3px]">
                   <div className="text-[12px] leading-none font-semibold capitalize">
                     {link.name}
                   </div>

@@ -21,7 +21,7 @@ export const RichText = () => {
     //     a: ({ children, ...props }) => (
     //       <a
     //         {...props}
-    //         className="hover:text-emerald-500 transition-colors underline"
+    //         className="hover:text-accent-text transition-colors underline"
     //       >
     //         {children}
     //       </a>

@@ -59,7 +59,7 @@ export default function WorkContentText() {
                 href={contact.url}
                 key={`contact-${i}`}
                 target="_blank"
-                className="hover:text-accent transition-colors"
+                className="hover:text-accent-text transition-colors"
                 rel="noreferrer"
               >
                 {contact.iconSvg}

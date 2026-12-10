@@ -33,7 +33,7 @@ export const WorkDetailsHeroContainer = ({ project }: ProjectDetailsProps) => {
     : ''
 
   return (
-    <section className="relative flex min-h-[90vh] w-full items-end overflow-hidden bg-[#0a0b14]">
+    <section className="relative flex min-h-[90vh] w-full items-end overflow-hidden bg-canvas">
       {/* Background image */}
       <img
         src={project.page_thumbnail?.url || project.thumbnail?.url}
@@ -41,8 +41,8 @@ export const WorkDetailsHeroContainer = ({ project }: ProjectDetailsProps) => {
         className="absolute inset-0 z-0 h-full w-full object-cover"
       />
       {/* Legibility scrims */}
-      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-[#0a0b14] via-[#0a0b14]/75 to-[#0a0b14]/20" />
-      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#0a0b14]/80 via-[#0a0b14]/20 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-canvas via-canvas/75 to-canvas/20" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-canvas/80 via-canvas/20 to-transparent" />
 
       {/* Content */}
       <div className="container relative z-10 mx-auto flex flex-col gap-5 py-20">
@@ -53,7 +53,7 @@ export const WorkDetailsHeroContainer = ({ project }: ProjectDetailsProps) => {
           className="flex flex-wrap items-center gap-3 font-mono text-sm"
         >
           {categoryLabel && (
-            <span className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-accent">
+            <span className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-accent-text">
               {categoryLabel}
             </span>
           )}

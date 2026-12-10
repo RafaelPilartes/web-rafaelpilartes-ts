@@ -7,6 +7,8 @@ import {
   TbBrandWhatsapp
 } from 'react-icons/tb'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import { BrandLogo } from '../common/BrandLogo'
 
 const socials = [
   {
@@ -32,12 +34,17 @@ export const Footer = () => {
 
   return (
     <footer className="container w-full py-5 max-xl:mb-20 flex flex-col items-center justify-center">
-      <HorizontalDivider className="h-[1px] bg-gradient-to-r to-primary/10 via-white/50 from-primary/10" />
+      <HorizontalDivider className="h-[1px] bg-gradient-to-r to-canvas/10 via-white/50 from-canvas/10" />
 
       <div className="w-full flex flex-row max-sm:flex-col items-center justify-between gap-5">
-        <span className="flex items-center gap-1.5 text-xs sm:text-sm font-mono text-gray-400">
-          {t('copyright', { year: new Date().getFullYear() })}
-        </span>
+        <div className="flex flex-col items-start gap-2 max-sm:items-center">
+          <Link to="/" aria-label="Rafael Pilartes — início">
+            <BrandLogo variant="wordmark" height={28} />
+          </Link>
+          <span className="flex items-center gap-1.5 text-xs sm:text-sm font-mono text-gray-400">
+            {t('copyright', { year: new Date().getFullYear() })}
+          </span>
+        </div>
 
         <div className="text-2xl text-gray-600 flex items-center gap-3">
           {socials.map((contact, i) => (
@@ -45,7 +52,7 @@ export const Footer = () => {
               href={contact.url}
               key={`contact-${i}`}
               target="_blank"
-              className="hover:text-accent transition-colors"
+              className="hover:text-accent-text transition-colors"
               rel="noreferrer"
             >
               {contact.iconSvg}
@@ -56,7 +63,7 @@ export const Footer = () => {
 
         <span className="flex items-center gap-1.5 text-xs sm:text-sm font-mono text-gray-400">
           {t('madeWith')}
-          <IoMdHeart size={13} className="text-red-500" />
+          <IoMdHeart size={13} className="text-accent-text" />
           {t('by')}
           <strong className="font-medium">Rafael Pilartes</strong>
         </span>

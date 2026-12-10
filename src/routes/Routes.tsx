@@ -58,10 +58,7 @@ const SettingsPage = React.lazy(() => import('@/pages/admin/settings'))
 function AdminLoading() {
   return (
     <div className="flex items-center justify-center min-h-[50vh]">
-      <div
-        className="w-8 h-8 border-2 border-t-transparent rounded-full animate-spin"
-        style={{ borderColor: '#F13024', borderTopColor: 'transparent' }}
-      />
+      <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin" />
     </div>
   )
 }

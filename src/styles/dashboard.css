@@ -1,6 +1,6 @@
 /* ========================================
    Dashboard Design System — Rafael CMS
-   Dark, refined. Poppins UI + accent red.
+   Dark, refined. Poppins UI + brand wine accent.
    Single source of truth for all admin pages.
    ======================================== */
 
@@ -8,37 +8,42 @@
    Design Tokens
    ---------------------------------------- */
 :root {
-  /* Backgrounds & surfaces (low → high elevation) */
-  --dash-bg: #090a12;
-  --dash-bg-subtle: #0d0e18;
-  --dash-surface: #14151f;
-  --dash-surface-hover: #1c1d2b;
-  --dash-surface-active: #24263a;
-  --dash-elevated: #181925;
+  /* Backgrounds & surfaces (low → high elevation). Brand tokens come from
+     src/styles/tokens/palette.ts via Tailwind (--color-*); in-between
+     elevations are mixed from them so no loose hex lives here. */
+  --dash-bg: rgb(var(--color-canvas));
+  --dash-bg-subtle: color-mix(in srgb, rgb(var(--color-canvas)) 55%, rgb(var(--color-surface)));
+  --dash-surface: rgb(var(--color-surface));
+  --dash-surface-hover: color-mix(in srgb, rgb(var(--color-surface)) 94%, rgb(var(--color-paper)));
+  --dash-surface-active: color-mix(in srgb, rgb(var(--color-surface)) 88%, rgb(var(--color-paper)));
+  --dash-elevated: color-mix(in srgb, rgb(var(--color-surface)) 97%, rgb(var(--color-paper)));
 
   /* Borders (hairline → emphasised) */
-  --dash-border: rgba(255, 255, 255, 0.07);
-  --dash-border-visible: rgba(255, 255, 255, 0.13);
-  --dash-border-hover: rgba(255, 255, 255, 0.24);
+  --dash-border: rgb(var(--color-paper) / 0.07);
+  --dash-border-visible: rgb(var(--color-paper) / 0.13);
+  --dash-border-hover: rgb(var(--color-paper) / 0.24);
 
-  /* Text (AA-compliant muted tones) */
-  --dash-text: #edeef3;
-  --dash-text-muted: #9b9ba8;
-  --dash-text-faint: #6c6c7a;
+  /* Text (AA-compliant on --dash-surface) */
+  --dash-text: rgb(var(--color-cream));
+  --dash-text-muted: rgb(var(--color-cream) / 0.62);
+  --dash-text-faint: rgb(var(--color-cream) / 0.52);
 
-  /* Accent — brand red */
-  --dash-accent: #f13024;
-  --dash-accent-hover: #ff4938;
-  --dash-accent-soft: rgba(241, 48, 36, 0.12);
-  --dash-accent-ring: rgba(241, 48, 36, 0.32);
+  /* Accent — brand wine. Fills use --dash-accent (white text on it = 5.7:1);
+     wine-coloured text uses --dash-accent-text (the fill colour fails AA as text). */
+  --dash-accent: rgb(var(--color-accent));
+  --dash-accent-hover: rgb(var(--color-accent-deep));
+  --dash-accent-text: rgb(var(--color-accent-text));
+  --dash-accent-soft: rgb(var(--color-accent) / 0.14);
+  --dash-accent-ring: rgb(var(--color-accent-text) / 0.4);
 
-  /* Status */
-  --dash-success: #22c55e;
-  --dash-success-soft: rgba(34, 197, 94, 0.12);
+  /* Status — success = brand green (live / done); problems use the wine scale */
+  --dash-success: rgb(var(--color-success));
+  --dash-success-soft: rgb(var(--color-success) / 0.12);
   --dash-warning: #eab308;
   --dash-warning-soft: rgba(234, 179, 8, 0.12);
-  --dash-danger: #ef4444;
-  --dash-danger-soft: rgba(239, 68, 68, 0.12);
+  --dash-danger: rgb(var(--color-accent-text));
+  --dash-danger-fill: rgb(var(--color-accent));
+  --dash-danger-soft: rgb(var(--color-accent) / 0.14);
   --dash-info: #3b82f6;
   --dash-info-soft: rgba(59, 130, 246, 0.12);
 
@@ -53,8 +58,8 @@
   --dash-radius-lg: 16px;
 
   /* Glass (legacy alias kept for ConfirmDialog etc.) */
-  --dash-glass: rgba(20, 21, 31, 0.72);
-  --dash-glass-border: rgba(255, 255, 255, 0.08);
+  --dash-glass: rgb(var(--color-surface) / 0.72);
+  --dash-glass-border: rgb(var(--color-paper) / 0.08);
 
   /* Elevation */
   --dash-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
@@ -213,7 +218,7 @@
   white-space: nowrap;
 }
 
-.dash-badge-accent { background: var(--dash-accent-soft); color: var(--dash-accent); }
+.dash-badge-accent { background: var(--dash-accent-soft); color: var(--dash-accent-text); }
 .dash-badge-success { background: var(--dash-success-soft); color: var(--dash-success); }
 .dash-badge-warning { background: var(--dash-warning-soft); color: var(--dash-warning); }
 .dash-badge-danger { background: var(--dash-danger-soft); color: var(--dash-danger); }
@@ -285,12 +290,12 @@
 
 .dash-btn-primary {
   background: var(--dash-accent);
-  color: #fff;
+  color: rgb(var(--color-paper));
 }
 
 .dash-btn-primary:hover:not(:disabled) {
   background: var(--dash-accent-hover);
-  box-shadow: 0 4px 16px rgba(241, 48, 36, 0.28);
+  box-shadow: 0 4px 16px rgb(var(--color-accent) / 0.28);
 }
 
 .dash-btn-secondary {
@@ -320,8 +325,8 @@
 }
 
 .dash-btn-danger:hover:not(:disabled) {
-  background: var(--dash-danger);
-  color: #fff;
+  background: var(--dash-danger-fill);
+  color: rgb(var(--color-paper));
 }
 
 .dash-btn-sm {
@@ -643,7 +648,7 @@ textarea.dash-textarea {
 
 .dash-nav-item.active {
   background: var(--dash-accent-soft);
-  color: var(--dash-accent);
+  color: var(--dash-accent-text);
 }
 
 .dash-nav-item:focus-visible {
@@ -667,7 +672,7 @@ textarea.dash-textarea {
 
 .dash-nav-subitem.active {
   background: var(--dash-accent-soft);
-  color: var(--dash-accent);
+  color: var(--dash-accent-text);
 }
 
 /* ----------------------------------------
@@ -696,7 +701,7 @@ textarea.dash-textarea {
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  color: var(--dash-accent);
+  color: var(--dash-accent-text);
   transition: opacity var(--dash-transition-fast);
 }
 
@@ -749,7 +754,7 @@ textarea.dash-textarea {
   height: 36px;
   border-radius: 9999px;
   background: var(--dash-accent-soft);
-  color: var(--dash-accent);
+  color: var(--dash-accent-text);
   font-weight: 600;
   font-size: 13px;
   text-transform: uppercase;
@@ -792,7 +797,7 @@ textarea.dash-textarea {
 .dash-collapse-toggle:hover {
   background: var(--dash-accent);
   border-color: var(--dash-accent);
-  color: #fff;
+  color: rgb(var(--color-paper));
 }
 
 /* ----------------------------------------
@@ -851,7 +856,7 @@ textarea.dash-textarea {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--dash-accent);
+  color: var(--dash-accent-text);
 }
 
 .dash-kicker::before {
@@ -885,9 +890,9 @@ textarea.dash-textarea {
 }
 
 @keyframes dash-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
-  70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+  0% { box-shadow: 0 0 0 0 rgb(var(--color-success) / 0.5); }
+  70% { box-shadow: 0 0 0 6px rgb(var(--color-success) / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--color-success) / 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
