@@ -51,7 +51,7 @@ export const ModernButton: React.FC<ButtonProps> = ({ label, onClick }) => {
   return (
     <button 
       onClick={handleClick}
-      className="bg-accent text-white px-4 py-2 hover:bg-red-700 transition"
+      className="bg-accent text-white px-4 py-2 hover:bg-accent transition"
       disabled={loading}
     >
       {loading ? 'A carregar...' : label}

@@ -33,10 +33,10 @@ export const CertificateItem = ({ certificate }: CertificateItemProps) => {
       <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 rounded-bl-full -z-10 group-hover:scale-150 transition-transform duration-500" />
 
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
-        <h4 className="text-lg font-bold text-white group-hover:text-accent transition-colors">
+        <h4 className="text-lg font-bold text-white group-hover:text-accent-text transition-colors">
           {title}
         </h4>
-        <span className="text-xs font-medium text-accent bg-accent/10 px-3 py-1 rounded-full whitespace-nowrap">
+        <span className="text-xs font-medium text-accent-text bg-accent/10 px-3 py-1 rounded-full whitespace-nowrap">
           {formattedIssueDate} {formattedExpDate ? `- ${formattedExpDate}` : ''}
         </span>
       </div>

@@ -122,7 +122,7 @@ const Projects = () => {
 
         {/* Project Grid / Skeletons */}
         {isError ? (
-          <p className="text-center text-red-500 py-20 bg-red-500/10 rounded-2xl mx-4">
+          <p className="text-center text-accent-text py-20 bg-accent/10 rounded-2xl mx-4">
             {t('error')}
           </p>
         ) : isLoading ? (
@@ -153,7 +153,7 @@ const Projects = () => {
             <button
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
               disabled={currentPage === 1 || isLoading}
-              className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent-text transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <HiChevronLeft size={20} />
             </button>
@@ -179,7 +179,7 @@ const Projects = () => {
             <button
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages || isLoading}
-              className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+              className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent-text transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <HiChevronRight size={20} />
             </button>

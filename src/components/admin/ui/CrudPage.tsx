@@ -11,6 +11,7 @@ import { ConfirmDialog } from '@/components/admin/ui/ConfirmDialog'
 import { Plus, Pencil, Trash2, X } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ImageUploader } from '@/components/admin/ui/ImageUploader'
+import { semanticColors } from '@/styles/tokens/palette'
 
 interface Field<T> {
   key: string
@@ -104,7 +105,7 @@ function CrudModalInner<T>({
     fields.forEach(f => {
       if (f.type === 'color' || f.type === 'image') {
         rich[f.key] =
-          initialData[f.key] ?? (f.type === 'color' ? '#F13024' : '')
+          initialData[f.key] ?? (f.type === 'color' ? semanticColors.accent : '')
       }
     })
     setRichValues(rich)
@@ -213,7 +214,7 @@ function CrudModalInner<T>({
                         <div className="flex items-center gap-3">
                           <input
                             type="color"
-                            value={richValues[field.key] ?? '#F13024'}
+                            value={richValues[field.key] ?? semanticColors.accent}
                             onChange={e => {
                               valuesRef.current[field.key] = e.target.value
                               setRichValues(prev => ({
@@ -227,7 +228,7 @@ function CrudModalInner<T>({
                             className="text-sm"
                             style={{ color: 'var(--dash-text-muted)' }}
                           >
-                            {richValues[field.key] ?? '#F13024'}
+                            {richValues[field.key] ?? semanticColors.accent}
                           </span>
                         </div>
                       ) : field.type === 'select' ? (

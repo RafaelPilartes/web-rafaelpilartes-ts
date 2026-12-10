@@ -163,7 +163,7 @@ export default function RadialOrbitalTimeline({
             transform: `translate(${centerOffset.x}px, ${centerOffset.y}px)`
           }}
         >
-          <div className="absolute z-10 flex h-16 w-16 animate-pulse items-center justify-center rounded-full bg-gradient-to-br from-accent via-[#ff6a5e] to-primary">
+          <div className="absolute z-10 flex h-16 w-16 animate-pulse items-center justify-center rounded-full bg-gradient-to-br from-accent via-accent-text to-canvas">
             <div className="absolute h-20 w-20 animate-ping rounded-full border border-white/20 opacity-70"></div>
             <div
               className="absolute h-24 w-24 animate-ping rounded-full border border-white/10 opacity-50"
@@ -288,7 +288,7 @@ export default function RadialOrbitalTimeline({
                         </div>
                         <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
                           <div
-                            className="h-full bg-gradient-to-r from-accent to-[#ff6a5e]"
+                            className="h-full bg-gradient-to-r from-accent to-accent-text"
                             style={{ width: `${item.energy}%` }}
                           ></div>
                         </div>

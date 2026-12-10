@@ -36,18 +36,18 @@ export const HomeAboutSection = () => {
         >
           {/* Badge */}
           <div className="flex items-center gap-2 w-max px-4 py-2 rounded-full border border-accent/30 bg-accent/5">
-            <span className="text-accent text-sm">{'</>'}</span>
+            <span className="text-accent-text text-sm">{'</>'}</span>
             <span className="text-sm text-white font-medium">
               {t('about.badge')}
             </span>
-            <HiCommandLine className="text-accent" size={16} />
+            <HiCommandLine className="text-accent-text" size={16} />
           </div>
 
           {/* Heading */}
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
             {t('about.headingLine1')}
             <br />
-            {t('about.headingLine2')} <span className="text-accent">{t('about.headingAccent')}</span>
+            {t('about.headingLine2')} <span className="text-accent-text">{t('about.headingAccent')}</span>
           </h2>
 
           {/* Description */}
@@ -72,7 +72,7 @@ export const HomeAboutSection = () => {
         >
           {/* Top Card — Expertise (full width) */}
           <div className="p-6 rounded-2xl bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] hover:border-accent/20 transition-all duration-300 group">
-            <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+            <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent-text mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
               {highlights[0].icon}
             </div>
             <h3 className="text-lg font-semibold text-white mb-2">
@@ -90,7 +90,7 @@ export const HomeAboutSection = () => {
                 key={item.title}
                 className="p-6 rounded-2xl bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] hover:border-accent/20 transition-all duration-300 group"
               >
-                <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent-text mb-4 group-hover:bg-accent group-hover:text-white transition-all duration-300">
                   {item.icon}
                 </div>
                 <h3 className="text-base font-semibold text-white mb-2">

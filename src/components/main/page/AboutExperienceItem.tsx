@@ -76,7 +76,7 @@ export const ExperienceItem = ({ experience }: ExperienceItemProps) => {
       {/* Content */}
       <div className="pb-10">
         <div className="flex flex-col gap-1.5 text-sm sm:text-base">
-          <h4 className="text-xl font-bold text-white group-hover:text-accent transition-colors">
+          <h4 className="text-xl font-bold text-white group-hover:text-accent-text transition-colors">
             {role}
           </h4>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
@@ -93,7 +93,7 @@ export const ExperienceItem = ({ experience }: ExperienceItemProps) => {
               {formattedStartDate} — {formattedEndDate}
             </span>
             <span className="text-gray-600 hidden sm:inline">•</span>
-            <span className="text-accent/80 font-medium text-xs bg-accent/10 px-2 py-0.5 rounded-full">
+            <span className="text-accent-text/80 font-medium text-xs bg-accent/10 px-2 py-0.5 rounded-full">
               {formattedDuration}
             </span>
           </div>
@@ -113,7 +113,7 @@ export const ExperienceItem = ({ experience }: ExperienceItemProps) => {
                 <TechBadge
                   key={`experience-${company_name}-tech-${tech.name}`}
                   name={tech.name}
-                  className="bg-white/[0.03] text-gray-400 border border-white/[0.08] hover:bg-accent/10 hover:text-accent hover:border-accent/30 py-1 px-3 text-xs"
+                  className="bg-white/[0.03] text-gray-400 border border-white/[0.08] hover:bg-accent/10 hover:text-accent-text hover:border-accent/30 py-1 px-3 text-xs"
                   {...techBadgeAnimation}
                   transition={{ duration: 0.2, delay: i * 0.05 }}
                 />

@@ -3,8 +3,14 @@ import { useTechnologyViewModel } from '@/viewModels/technology.viewmodel'
 import { Skeleton } from '../../ui/Skeleton'
 import { PixelCanvas } from '@/components/ui/pixel-canvas'
 import { CMSIcon } from '../../CMSIcon'
+import { semanticColors } from '@/styles/tokens/palette'
 
-const PIXEL_COLORS = ['#F13024', '#ff6a5e', '#ffffff']
+// Canvas cannot read CSS variables, so the palette hex values are used directly.
+const PIXEL_COLORS = [
+  semanticColors.accent,
+  semanticColors['accent-text'],
+  semanticColors.cream
+]
 
 // 14 perimeter cells around a centered text block (cols 2-4 / rows 2-3).
 // Order fills the full top and bottom rows first, then the side cells.
@@ -48,7 +54,7 @@ export const HomeKnownTechs = () => {
               return (
                 <div
                   key={`${row}-${col}`}
-                  className="grid place-items-center gap-2 bg-[#0a0b14] p-4"
+                  className="grid place-items-center gap-2 bg-canvas p-4"
                   style={style}
                 >
                   <Skeleton className="h-8 w-8 rounded-lg" />
@@ -62,7 +68,7 @@ export const HomeKnownTechs = () => {
               return (
                 <div
                   key={`${row}-${col}`}
-                  className="bg-[#0a0b14]"
+                  className="bg-canvas"
                   style={style}
                 />
               )
@@ -71,13 +77,13 @@ export const HomeKnownTechs = () => {
             return (
               <div
                 key={tech.id || tech.name}
-                className="group relative isolate grid cursor-pointer place-items-center overflow-hidden bg-[#0a0b14] p-4 transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_rgba(241,48,36,0.4)]"
+                className="group relative isolate grid cursor-pointer place-items-center overflow-hidden bg-canvas p-4 transition-shadow duration-300 hover:shadow-[inset_0_0_0_1px_rgb(var(--color-accent)/0.4)]"
                 style={style}
               >
                 <PixelCanvas colors={PIXEL_COLORS} gap={5} speed={30} />
                 <div className="relative z-[1] flex flex-col items-center gap-1.5 text-center">
                   {tech.icon_svg && (
-                    <span className="text-white/70 transition-colors duration-300 group-hover:text-accent">
+                    <span className="text-white/70 transition-colors duration-300 group-hover:text-accent-text">
                       <CMSIcon icon={tech.icon_svg} />
                     </span>
                   )}
@@ -90,10 +96,10 @@ export const HomeKnownTechs = () => {
 
           {/* Centered title block */}
           <div
-            className="flex flex-col items-center justify-center gap-3 bg-[#0a0b14] px-6 text-center"
+            className="flex flex-col items-center justify-center gap-3 bg-canvas px-6 text-center"
             style={{ gridColumn: '2 / span 3', gridRow: '2 / span 2' }}
           >
-            <span className="font-mono text-sm uppercase tracking-[0.3em] text-accent">
+            <span className="font-mono text-sm uppercase tracking-[0.3em] text-accent-text">
               {t('knownTechs.subtitle')}
             </span>
             <h2 className="h2 text-white">{t('knownTechs.title')}</h2>

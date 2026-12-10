@@ -11,7 +11,7 @@ export const ButtonCenterHover = ({
   return (
     <button
       className={cn(
-        'relative py-3 px-4 rounded-lg flex flex-row justify-center items-center gap-2 overflow-hidden border border-accent text-accent shadow-2xl transition-all duration-200 before:absolute before:bottom-0 before:left-0 before:right-0 before:top-0 before:m-auto before:h-0 before:w-0 before:rounded-sm before:bg-accent before:duration-300 before:ease-out hover:text-white hover:shadow-accent hover:before:h-[100%] hover:before:w-[100%] hover:before:opacity-80 disabled:opacity-50 active:scale-90',
+        'relative py-3 px-4 rounded-lg flex flex-row justify-center items-center gap-2 overflow-hidden border border-accent text-accent-text shadow-2xl transition-all duration-200 before:absolute before:bottom-0 before:left-0 before:right-0 before:top-0 before:m-auto before:h-0 before:w-0 before:rounded-sm before:bg-accent before:duration-300 before:ease-out hover:text-white hover:shadow-accent hover:before:h-[100%] hover:before:w-[100%] hover:before:opacity-80 disabled:opacity-50 active:scale-90',
         className
       )}
       {...props}

@@ -31,16 +31,16 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
           <div
             className={`flex items-center gap-3 mb-2 w-full ${isReversed ? 'lg:justify-end' : 'lg:justify-start'}`}
           >
-            <span className="text-accent font-mono text-sm tracking-widest">
+            <span className="text-accent-text font-mono text-sm tracking-widest">
               {projectNumber}.
             </span>
-            <span className="text-accent text-xs font-mono tracking-widest uppercase">
+            <span className="text-accent-text text-xs font-mono tracking-widest uppercase">
               {t('featured')}
             </span>
           </div>
 
           {/* Title */}
-          <h3 className="text-2xl lg:text-3xl xl:text-4xl font-bold text-white mb-5 group-hover:text-accent transition-colors">
+          <h3 className="text-2xl lg:text-3xl xl:text-4xl font-bold text-white mb-5 group-hover:text-accent-text transition-colors">
             <Link to={`/works/details/${project.id}/${project.slug}`}>
               {project.title}
             </Link>
@@ -48,7 +48,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
           {/* Description Card */}
           <div className="relative mb-5 lg:mb-6 w-full max-w-xl group-hover:-translate-y-1 transition-transform duration-300">
-            <div className="lg:bg-[#112240] p-5 lg:p-6 rounded-sm shadow-2xl border border-white/5 backdrop-blur-md">
+            <div className="lg:bg-surface p-5 lg:p-6 rounded-sm shadow-2xl border border-white/5 backdrop-blur-md">
               <p className="text-gray-300 text-sm lg:text-base leading-relaxed">
                 {project.short_description}
               </p>
@@ -63,7 +63,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
             {project.technologies?.map(tech => (
               <li
                 key={tech.name}
-                className="hover:text-accent transition-colors"
+                className="hover:text-accent-text transition-colors"
               >
                 {tech.name}
               </li>
@@ -79,7 +79,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
                 href={project.github_url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-gray-400 hover:text-accent transition-colors hover:-translate-y-1"
+                className="text-gray-400 hover:text-accent-text transition-colors hover:-translate-y-1"
                 title="GitHub Repository"
               >
                 <TbBrandGithub size={22} />
@@ -90,7 +90,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
                 href={project.live_project_url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-gray-400 hover:text-accent transition-colors hover:-translate-y-1"
+                className="text-gray-400 hover:text-accent-text transition-colors hover:-translate-y-1"
                 title={t('livesite')}
               >
                 <HiArrowTopRightOnSquare size={22} />
@@ -103,14 +103,14 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
         <div
           className={`absolute inset-0 lg:inset-auto lg:relative lg:block h-full lg:h-[350px] lg:w-[55%] xl:w-[55%]
             ${isReversed ? 'lg:-mr-[10%]' : 'lg:-ml-[10%]'}
-            rounded-sm overflow-hidden shadow-2xl transition-all duration-500 z-0 lg:z-10 bg-[#112240]`}
+            rounded-sm overflow-hidden shadow-2xl transition-all duration-500 z-0 lg:z-10 bg-surface`}
         >
           <Link
             to={`/works/details/${project.id}/${project.slug}`}
             className="block w-full h-full relative"
           >
             {/* Overlay for desktop tint */}
-            <div className="absolute inset-0 bg-blue-700/20 lg:bg-blue-700/30 group-hover:bg-transparent transition-all duration-500 z-20" />
+            <div className="absolute inset-0 bg-canvas/25 lg:bg-canvas/40 group-hover:bg-transparent transition-all duration-500 z-20" />
 
             <img
               src={project.thumbnail.url || '/placeholder-project.jpg'}

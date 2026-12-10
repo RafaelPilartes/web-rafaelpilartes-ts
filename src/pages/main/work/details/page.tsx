@@ -49,7 +49,7 @@ const renderSection = (section: any, index: number) => {
       <h4 className="text-4xl max-[440px]:text-3xl font-extrabold sm:pr-12 text-zinc-100">
         {section.title}{' '}
         {section.subtitle && (
-          <span className="text-accent relative inline-block px-2 after:absolute after:left-0 after:bottom-0 after:w-full after:h-[40%] after:bg-accent after:opacity-[18%] ">
+          <span className="text-accent-text relative inline-block px-2 after:absolute after:left-0 after:bottom-0 after:w-full after:h-[40%] after:bg-accent after:opacity-[18%] ">
             {section.subtitle}
           </span>
         )}
@@ -104,7 +104,7 @@ const ProjectDetails = () => {
         </p>
         <button
           onClick={() => navigate('/works')}
-          className="text-accent hover:underline flex items-center gap-2"
+          className="text-accent-text hover:underline flex items-center gap-2"
         >
           <HiArrowLeft size={16} /> {t('details.backToProjects')}
         </button>
@@ -139,7 +139,7 @@ const ProjectDetails = () => {
             <WorkCarousel slides={project.images} />
           </div>
         ) : (
-          <div className="w-full h-[400px] bg-[#111] rounded-2xl border border-white/5 flex items-center justify-center">
+          <div className="w-full h-[400px] bg-surface rounded-2xl border border-white/5 flex items-center justify-center">
             <span className="text-white/20">{t('details.noImages')}</span>
           </div>
         )}
@@ -151,7 +151,7 @@ const ProjectDetails = () => {
             {/* Receptor */}
             {project.client_name && (
               <div className="group flex flex-row gap-4 justify-center items-center flex-1 ">
-                <span className="w-12 h-12 text-xl rounded-full bg-gradient-to-r from-accent to-red-800 flex justify-center items-center group-hover:animate-spin duration-75">
+                <span className="w-12 h-12 text-xl rounded-full bg-gradient-to-r from-accent to-accent-deep flex justify-center items-center group-hover:animate-spin duration-75">
                   <BsRocketTakeoff />
                 </span>
                 <div className="flex flex-col gap-[0.15rem] justify-center items-start">
@@ -168,7 +168,7 @@ const ProjectDetails = () => {
             {/* Categoria */}
             {project.category && (
               <div className="group flex flex-row gap-4 justify-center items-center flex-1">
-                <span className="w-12 h-12 text-xl rounded-full bg-gradient-to-r from-accent to-red-800 flex justify-center items-center group-hover:animate-spin duration-75">
+                <span className="w-12 h-12 text-xl rounded-full bg-gradient-to-r from-accent to-accent-deep flex justify-center items-center group-hover:animate-spin duration-75">
                   <FaLayerGroup />
                 </span>
                 <div className="flex flex-col gap-[0.15rem] justify-center items-start">
@@ -193,7 +193,7 @@ const ProjectDetails = () => {
             {/* Duração */}
             {project.duration && (
               <div className="group flex flex-row gap-4 justify-center items-center flex-1">
-                <span className="w-12 h-12 text-xl rounded-full bg-gradient-to-r from-accent to-red-800 flex justify-center items-center group-hover:animate-spin duration-75">
+                <span className="w-12 h-12 text-xl rounded-full bg-gradient-to-r from-accent to-accent-deep flex justify-center items-center group-hover:animate-spin duration-75">
                   <BiTime />
                 </span>
                 <div className="flex flex-col gap-[0.15rem] justify-center items-start">

@@ -69,7 +69,7 @@ function Featured({ src, alt }: { src: string; alt?: string }) {
         className="pointer-events-none absolute inset-0 z-[3] blur-[6px] mix-blend-overlay"
         style={{
           background:
-            'linear-gradient(220.99deg, rgba(241,48,36,0) 32%, rgba(241,48,36,0.9) 41%, rgba(255,150,140,0.8) 47%, rgba(241,48,36,0.4) 54%, rgba(241,48,36,0) 65%)'
+            'linear-gradient(220.99deg, rgb(var(--color-accent) / 0) 32%, rgb(var(--color-accent) / 0.9) 41%, rgb(var(--color-accent-text) / 0.8) 47%, rgb(var(--color-accent) / 0.4) 54%, rgb(var(--color-accent) / 0) 65%)'
         }}
       />
     </div>
@@ -276,7 +276,7 @@ export function ScrollReelTestimonials({
       <div className="flex min-w-0 flex-1 flex-col justify-between self-stretch px-5 py-7 md:py-10">
         <div className="flex flex-col gap-[9px]">
           <svg
-            className="block h-12 w-12 text-accent/40"
+            className="block h-12 w-12 text-accent-text/40"
             viewBox="0 0 24 24"
             fill="currentColor"
             aria-hidden="true"

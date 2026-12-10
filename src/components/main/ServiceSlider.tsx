@@ -36,7 +36,7 @@ const ServiceSlider = ({ services }: { services: ServiceEntity[] }) => {
           <SwiperSlide key={index}>
             <div className="bg-[#55555525] h-max rounded-lg px-6 py-8 flex sm:flex-col gap-x-6 sm:gap-x-6 group cursor-pointer hover:bg-[#a9414126] transition-all duration-300 ">
               {/* Icon */}
-              <div className="text-4xl text-accent mb-4">{item.icon}</div>
+              <div className="text-4xl text-accent-text mb-4">{item.icon}</div>
 
               {/* Title & Description */}
               <div className="mb-8">
@@ -48,7 +48,7 @@ const ServiceSlider = ({ services }: { services: ServiceEntity[] }) => {
 
               {/* Arrow */}
               <div className="text-3xl">
-                <RxArrowTopRight className="group-hover:rotate-45 group-hover:text-accent transition-all duration-300" />
+                <RxArrowTopRight className="group-hover:rotate-45 group-hover:text-accent-text transition-all duration-300" />
               </div>
             </div>
           </SwiperSlide>

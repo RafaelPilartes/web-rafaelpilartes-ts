@@ -59,7 +59,7 @@ export function ComparisonSlider({
         <button
           type="button"
           aria-label="Arrastar para comparar"
-          className="absolute top-1/2 z-30 -ml-4 flex h-10 w-8 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-md bg-accent text-white shadow-lg transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0b14]"
+          className="absolute top-1/2 z-30 -ml-4 flex h-10 w-8 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-md bg-accent text-white shadow-lg transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           onTouchStart={e => {
             setDown(true)
             onMove(e)

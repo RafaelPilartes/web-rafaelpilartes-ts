@@ -40,7 +40,7 @@ const TestimonialsSlider = ({ testimonials }: { testimonials: TestimonialEntity[
           <SwiperSlide key={index}>
             <div className="relative bg-[#55555525] h-max rounded-lg px-6 py-8 flex sm:flex-col gap-x-6 sm:gap-x-6 group cursor-pointer hover:bg-[#a9414126] transition-all duration-300 ">
               {/* Icon */}
-              <div className="text-4xl text-accent mb-4">
+              <div className="text-4xl text-accent-text mb-4">
                 <BsQuote />
               </div>
 

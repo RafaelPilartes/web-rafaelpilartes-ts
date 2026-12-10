@@ -30,7 +30,7 @@ export const BackToTop = () => {
         >
           <ButtonBase
             onClick={scrollToTop}
-            className="shadow-lg shadow-red-300/20"
+            className="shadow-lg shadow-accent-text/20"
           >
             <TbArrowNarrowUp size={20} />
           </ButtonBase>

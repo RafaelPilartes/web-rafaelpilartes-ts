@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion'
 
 /* Syntax tokens */
-const kw = 'text-accent' // keywords (const, return)
+const kw = 'text-accent-text' // keywords (const, return)
 const fn = 'text-[#79c0ff]' // identifiers / functions
 const str = 'text-[#7ee787]' // strings
 const num = 'text-[#f0883e]' // booleans / numbers
-const punc = 'text-white/40' // brackets, punctuation
+const punc = 'text-white/55' // brackets, punctuation
 const prop = 'text-white/80' // object keys
 
 export default function HomeCodeWindow() {
@@ -15,14 +15,14 @@ export default function HomeCodeWindow() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="relative w-full max-w-[460px] rounded-xl border border-white/10 bg-[#0d0e1a]/90 font-mono text-[13px] leading-relaxed shadow-2xl shadow-black/50 backdrop-blur"
+      className="relative w-full max-w-[460px] rounded-xl border border-white/10 bg-surface/90 font-mono text-[13px] leading-relaxed shadow-2xl shadow-black/50 backdrop-blur"
     >
       {/* Title bar */}
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
         <span className="h-3 w-3 rounded-full bg-[#ff5f56]" />
         <span className="h-3 w-3 rounded-full bg-[#ffbd2e]" />
         <span className="h-3 w-3 rounded-full bg-[#27c93f]" />
-        <span className="ml-3 text-xs text-white/40">rafaelpilartes.ts</span>
+        <span className="ml-3 text-xs text-white/55">rafaelpilartes.ts</span>
       </div>
 
       {/* Code body */}
@@ -70,7 +70,7 @@ export default function HomeCodeWindow() {
           <span className="select-none text-right text-white/20">6</span>
           <span>
             <span className={punc}>{'}'}</span>
-            <span className="blink-caret text-accent">_</span>
+            <span className="blink-caret text-accent-text">_</span>
           </span>
         </code>
       </pre>

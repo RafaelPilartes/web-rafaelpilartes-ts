@@ -30,7 +30,7 @@ const ProjectCard = ({
     >
       <Link
         to={`/works/details/${project.id}/${project.slug}`}
-        className="group relative block h-full overflow-hidden rounded-xl border border-white/10 transition-colors duration-300 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0b14]"
+        className="group relative block h-full overflow-hidden rounded-xl border border-white/10 transition-colors duration-300 hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
       >
         {/* Image */}
         <img
@@ -46,13 +46,13 @@ const ProjectCard = ({
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
         {/* Corner arrow (appears on hover) */}
-        <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:border-accent group-hover:text-accent group-hover:opacity-100">
+        <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:border-accent group-hover:text-accent-text group-hover:opacity-100">
           <RxArrowTopRight />
         </span>
 
         {/* Content (always visible, lifts slightly on hover) */}
         <div className="absolute inset-x-0 bottom-0 flex flex-col items-start gap-2 p-6 transition-transform duration-300 group-hover:-translate-y-1">
-          <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1 font-mono text-xs capitalize text-accent backdrop-blur-sm">
+          <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1 font-mono text-xs capitalize text-accent-text backdrop-blur-sm">
             {project.category?.replace('_', ' ') || 'Projeto'}
           </span>
           <span className="text-2xl font-semibold text-white">
@@ -87,7 +87,7 @@ export const HomeProjects = () => {
         <div className="mb-10 flex flex-1 flex-col gap-y-12 lg:mb-0">
           {/* Text */}
           <div className="flex-1">
-            <h3 className="h2 leading-tight text-accent">
+            <h3 className="h2 leading-tight text-accent-text">
               {t('projects.heading')}
             </h3>
             <p className="mb-6 mt-6 max-w-lg">{t('projects.description')}</p>

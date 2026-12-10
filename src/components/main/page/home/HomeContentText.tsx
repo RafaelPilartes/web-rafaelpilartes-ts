@@ -66,13 +66,13 @@ export default function HomeContentText() {
         transition={{ duration: 0.4 }}
         className="font-mono text-sm !leading-normal text-white/70"
       >
-        <span className="text-white/40">{'<'}</span>
-        <span className="text-accent">Developer</span>{' '}
+        <span className="text-white/55">{'<'}</span>
+        <span className="text-accent-text">Developer</span>{' '}
         <span className="text-[#79c0ff]">stack</span>
-        <span className="text-white/40">=</span>
+        <span className="text-white/55">=</span>
         <span className="text-[#7ee787]">"full-stack"</span>{' '}
         <span className="text-[#79c0ff]">available</span>
-        <span className="text-white/40">{' />'}</span>
+        <span className="text-white/55">{' />'}</span>
       </motion.p>
 
       {/* Title */}
@@ -84,7 +84,7 @@ export default function HomeContentText() {
         {t('hero.titleLine1')}
         <br />
         {t('hero.titleLine2')}{' '}
-        <span className="text-accent">
+        <span className="text-accent-text">
           <TypeAnimation
             key={i18n.language}
             sequence={rotating.flatMap(w => [w, 1000])}
@@ -111,17 +111,17 @@ export default function HomeContentText() {
         className="flex flex-wrap justify-center gap-3 xl:justify-start"
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 font-mono text-sm text-white/70">
-          <TbCode className="text-accent" />
+          <TbCode className="text-accent-text" />
           {t('hero.role')}
         </span>
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 font-mono text-sm text-white/70">
-          <TbMapPin className="text-accent" />
+          <TbMapPin className="text-accent-text" />
           Cape Town
         </span>
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 font-mono text-sm text-white/70">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#27c93f] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#27c93f]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
           </span>
           {t('hero.status')}
         </span>
@@ -140,7 +140,7 @@ export default function HomeContentText() {
 
         <button
           onClick={handleDownloadCV}
-          className="group flex w-max items-center gap-2 font-mono text-sm text-white/60 transition-colors duration-200 hover:text-accent"
+          className="group flex w-max items-center gap-2 font-mono text-sm text-white/60 transition-colors duration-200 hover:text-accent-text"
         >
           <FaDownload size={13} />
           {t('hero.downloadCv')}
@@ -160,7 +160,7 @@ export default function HomeContentText() {
             target="_blank"
             rel="noreferrer"
             aria-label={social.label}
-            className="transition-colors duration-200 hover:text-accent"
+            className="transition-colors duration-200 hover:text-accent-text"
           >
             {social.icon}
           </a>

@@ -63,7 +63,7 @@ const BlogDetails = () => {
         </p>
         <button
           onClick={() => navigate('/blog')}
-          className="text-accent hover:underline flex items-center gap-2"
+          className="text-accent-text hover:underline flex items-center gap-2"
         >
           <HiArrowLeft size={16} /> {t('detail.back_to_blog')}
         </button>
@@ -220,7 +220,7 @@ const BlogDetails = () => {
         {/* Tags */}
         <div className="flex flex-wrap gap-2 mt-12 pt-8 border-t border-white/[0.06]">
           {post.category && (
-            <span className="text-xs px-3 py-1.5 rounded-full border border-accent/20 text-accent bg-accent/5">
+            <span className="text-xs px-3 py-1.5 rounded-full border border-accent/20 text-accent-text bg-accent/5">
               {post.category.name}
             </span>
           )}
@@ -258,12 +258,12 @@ const BlogDetails = () => {
                           )
                         : ''}
                     </span>
-                    <h4 className="text-sm font-semibold text-white mt-1 line-clamp-2 group-hover:text-accent transition-colors">
+                    <h4 className="text-sm font-semibold text-white mt-1 line-clamp-2 group-hover:text-accent-text transition-colors">
                       {related.title}
                     </h4>
                     <LinkSimple
                       to={`/blog/${related.slug}`}
-                      className="text-xs text-gray-400 hover:text-accent mt-auto pt-3 flex items-center gap-1"
+                      className="text-xs text-gray-400 hover:text-accent-text mt-auto pt-3 flex items-center gap-1"
                     >
                       {t('read_more')} <AiOutlineArrowRight size={12} />
                     </LinkSimple>

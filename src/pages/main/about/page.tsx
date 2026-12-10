@@ -90,7 +90,7 @@ const ExperienceTabWrapper = () => {
       className="flex flex-col gap-2"
     >
       <div className="hidden md:flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent-text">
           <HiStar size={20} />
         </div>
         <h3 className="text-2xl font-bold text-white">
@@ -148,7 +148,7 @@ const CertificatesTabWrapper = () => {
       className="flex flex-col gap-4"
     >
       <div className="hidden md:flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
+        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent-text">
           <HiAcademicCap size={22} />
         </div>
         <h3 className="text-2xl font-bold text-white">
@@ -282,7 +282,7 @@ const About = () => {
           >
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">
               {t('hero.heading_1')}{' '}
-              <span className="text-accent">{t('hero.heading_accent')}</span>{' '}
+              <span className="text-accent-text">{t('hero.heading_accent')}</span>{' '}
               {t('hero.heading_2')}
             </h2>
 
@@ -297,7 +297,7 @@ const About = () => {
                   key={i}
                   className="flex flex-col items-center gap-1 rounded-2xl border border-white/[0.06] bg-white/[0.03] p-4 lg:items-start"
                 >
-                  <span className="text-2xl font-extrabold text-accent md:text-3xl">
+                  <span className="text-2xl font-extrabold text-accent-text md:text-3xl">
                     {stat.value}
                   </span>
                   <span className="text-[11px] uppercase tracking-widest text-gray-400">
