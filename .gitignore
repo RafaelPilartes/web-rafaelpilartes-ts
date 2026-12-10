@@ -28,3 +28,7 @@ dist-ssr
 # Supabase restore material (contains auth data / large binaries)
 supabase/*.backup
 supabase/vfncmbcjpypsdkayojcf/
+
+# Local reports and session handoff (not versioned)
+docs/handoff.md
+docs/reports/
