@@ -13,6 +13,15 @@ import ProjectDetails from '../pages/main/work/details/page'
 import Blog from '../pages/main/blog/page'
 import BlogDetails from '../pages/main/blog/details/page'
 import Contact from '../pages/main/contact/page'
+import Media from '../pages/main/media/page'
+import { PageHead } from '@/components/common/PageHead'
+import {
+  PROFILE_PHOTOS,
+  STATIC_PAGES,
+  personJsonLd,
+  photoJsonLd,
+  websiteJsonLd
+} from '@/config/site'
 
 // Admin
 import { AdminAuthGuard } from '@/components/admin/ui/AdminAuthGuard'
@@ -74,6 +83,7 @@ export function Router() {
             index
             element={
               <React.Suspense fallback={<Loading />}>
+                <PageHead {...STATIC_PAGES.home} jsonLd={[websiteJsonLd(), personJsonLd()]} />
                 <Home />
               </React.Suspense>
             }
@@ -82,6 +92,7 @@ export function Router() {
             path={routsNameMain.about}
             element={
               <React.Suspense fallback={<Loading />}>
+                <PageHead {...STATIC_PAGES.about} type="profile" jsonLd={[personJsonLd()]} />
                 <About />
               </React.Suspense>
             }
@@ -90,6 +101,7 @@ export function Router() {
             path={routsNameMain.services}
             element={
               <React.Suspense fallback={<Loading />}>
+                <PageHead {...STATIC_PAGES.services} />
                 <Services />
               </React.Suspense>
             }
@@ -98,6 +110,7 @@ export function Router() {
             path={routsNameMain.works}
             element={
               <React.Suspense fallback={<Loading />}>
+                <PageHead {...STATIC_PAGES.works} />
                 <Projects />
               </React.Suspense>
             }
@@ -114,6 +127,7 @@ export function Router() {
             path={routsNameMain.blog}
             element={
               <React.Suspense fallback={<Loading />}>
+                <PageHead {...STATIC_PAGES.blog} />
                 <Blog />
               </React.Suspense>
             }
@@ -127,9 +141,19 @@ export function Router() {
             }
           />
           <Route
+            path={routsNameMain.media}
+            element={
+              <React.Suspense fallback={<Loading />}>
+                <PageHead {...STATIC_PAGES.media} jsonLd={[personJsonLd(), ...PROFILE_PHOTOS.map(photoJsonLd)]} />
+                <Media />
+              </React.Suspense>
+            }
+          />
+          <Route
             path={routsNameMain.contacts}
             element={
               <React.Suspense fallback={<Loading />}>
+                <PageHead {...STATIC_PAGES.contacts} />
                 <Contact />
               </React.Suspense>
             }
@@ -138,6 +162,7 @@ export function Router() {
             path="*"
             element={
               <React.Suspense fallback={<Loading />}>
+                <PageHead title="Página não encontrada | Rafael Pilartes" description="A página que procura não existe." path="/404" noIndex />
                 <FourOhFour />
               </React.Suspense>
             }

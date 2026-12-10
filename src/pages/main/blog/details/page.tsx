@@ -11,6 +11,9 @@ import Circles from '@/components/main/Circles'
 import { useBlogPostViewModel } from '@/viewModels/blog-post.viewmodel'
 import { Skeleton } from '@/components/main/ui/Skeleton'
 
+import { PageHead } from '@/components/common/PageHead'
+import { SITE_URL } from '@/config/site'
+
 const BlogDetailsSkeleton = () => (
   <main className="pb-16 flex flex-col w-full animate-pulse">
     <div className="relative w-full h-[300px] md:h-[400px] bg-white/5" />
@@ -88,14 +91,40 @@ const BlogDetails = () => {
     navigator.clipboard.writeText(window.location.href)
   }
 
+  const postPath = `/blog/${post.slug}`
+
   return (
     <main className="pb-16 text-left">
+      <PageHead
+        title={`${post.title} | Blog de Rafael Pilartes`}
+        description={post.excerpt}
+        path={postPath}
+        image={post.cover_image ? { url: post.cover_image, alt: post.title } : undefined}
+        type="article"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: post.excerpt,
+            url: `${SITE_URL}${postPath}`,
+            image: post.cover_image,
+            datePublished: post.published_at?.toISOString(),
+            author: { '@id': `${SITE_URL}/#person` }
+          }
+        ]}
+      />
       {/* Hero / Cover */}
       <div className="relative w-full h-[300px] md:h-[420px] overflow-hidden bg-gray-900 border-b border-white/5">
         {post.cover_image && (
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${post.cover_image})` }}
+          <img
+            src={post.cover_image}
+            alt={`Capa do artigo: ${post.title}`}
+            width={1200}
+            height={600}
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/60 to-transparent" />
