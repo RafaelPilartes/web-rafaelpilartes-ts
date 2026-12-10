@@ -167,14 +167,15 @@ const Blog = () => {
                 {/* Cover Image */}
                 <div className="h-48 w-full bg-gray-700/50 relative overflow-hidden">
                   {post.cover_image && (
-                     <div
-                        style={{
-                          backgroundImage: `url(${post.cover_image})`,
-                          backgroundSize: 'cover',
-                          backgroundPosition: 'center'
-                        }}
-                        className="w-full h-full group-hover:scale-110 transition-transform duration-500"
-                     />
+                    <img
+                      src={post.cover_image}
+                      alt={`Capa do artigo: ${post.title}`}
+                      width={1200}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
                   )}
                   {/* Category Badge */}
                   {post.category && (

@@ -7,5 +7,6 @@ export const routsNameMain = {
   testimonials: `/testimonials`,
   blog: `/blog`,
   blog_details: `/blog/:slug`,
-  contacts: `/contacts`
+  contacts: `/contacts`,
+  media: `/media`
 }

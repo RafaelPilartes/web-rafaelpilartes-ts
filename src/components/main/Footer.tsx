@@ -44,6 +44,12 @@ export const Footer = () => {
           <span className="flex items-center gap-1.5 text-xs sm:text-sm font-mono text-gray-400">
             {t('copyright', { year: new Date().getFullYear() })}
           </span>
+          <Link
+            to="/media"
+            className="text-xs sm:text-sm font-mono text-gray-400 underline-offset-4 hover:text-accent-text hover:underline"
+          >
+            {t('media')}
+          </Link>
         </div>
 
         <div className="text-2xl text-gray-600 flex items-center gap-3">

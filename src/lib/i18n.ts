@@ -11,6 +11,7 @@ import ptWork from '../locales/pt/work.json'
 import ptBlog from '../locales/pt/blog.json'
 import ptContact from '../locales/pt/contact.json'
 import ptFooter from '../locales/pt/footer.json'
+import ptMedia from '../locales/pt/media.json'
 
 import enCommon from '../locales/en/common.json'
 import enNav from '../locales/en/nav.json'
@@ -21,6 +22,7 @@ import enWork from '../locales/en/work.json'
 import enBlog from '../locales/en/blog.json'
 import enContact from '../locales/en/contact.json'
 import enFooter from '../locales/en/footer.json'
+import enMedia from '../locales/en/media.json'
 
 export const NAMESPACES = [
   'common',
@@ -31,7 +33,8 @@ export const NAMESPACES = [
   'work',
   'blog',
   'contact',
-  'footer'
+  'footer',
+  'media'
 ] as const
 
 const resources = {
@@ -44,7 +47,8 @@ const resources = {
     work: ptWork,
     blog: ptBlog,
     contact: ptContact,
-    footer: ptFooter
+    footer: ptFooter,
+    media: ptMedia
   },
   en: {
     common: enCommon,
@@ -55,7 +59,8 @@ const resources = {
     work: enWork,
     blog: enBlog,
     contact: enContact,
-    footer: enFooter
+    footer: enFooter,
+    media: enMedia
   }
 }
 

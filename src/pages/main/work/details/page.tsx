@@ -13,6 +13,9 @@ import { ProjectCategory, ProjectSectionType } from '@/types/enum/portfolio'
 import { useProjectViewModel } from '@/viewModels/project.viewmodel'
 import { Skeleton } from '@/components/main/ui/Skeleton'
 
+import { PageHead } from '@/components/common/PageHead'
+import { SITE_URL } from '@/config/site'
+
 const ProjectDetailsSkeleton = () => (
   <main className="relative pb-12 w-full flex flex-col gap-8 animate-pulse">
     <div className="w-full h-[60vh] bg-white/5" />
@@ -112,8 +115,29 @@ const ProjectDetails = () => {
     )
   }
 
+  const projectPath = `/works/details/${project.id}/${project.slug}`
+  const projectImage = project.page_thumbnail?.url || project.thumbnail?.url
+
   return (
     <main className="relative pb-12">
+      <PageHead
+        title={`${project.title} | Projetos de Rafael Pilartes`}
+        description={project.short_description}
+        path={projectPath}
+        image={projectImage ? { url: projectImage, alt: `${project.title}, projeto de Rafael Pilartes` } : undefined}
+        type="article"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CreativeWork',
+            name: project.title,
+            description: project.short_description,
+            url: `${SITE_URL}${projectPath}`,
+            image: projectImage,
+            creator: { '@id': `${SITE_URL}/#person` }
+          }
+        ]}
+      />
       {/* Hero with absolute Back Button */}
       <div className="relative">
         <WorkDetailsHeroContainer project={project} />

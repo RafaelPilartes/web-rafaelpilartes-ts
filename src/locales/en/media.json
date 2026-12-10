@@ -1,0 +1,20 @@
+{
+  "kicker": "../press",
+  "title": "Press and media",
+  "intro": "Official photos, short bio and logo for articles, events and interviews. Free to use with the credit “Photo: Rafael Pilartes”.",
+  "bioTitle": "Short bio",
+  "bioPtLabel": "Português",
+  "bioEnLabel": "English",
+  "bioPt": "Rafael Pilartes é full-stack developer há mais de 5 anos, em web e mobile, e também no backend que os sustenta. Pega em ideias soltas e devolve produtos que as pessoas usam mesmo. Trabalha a partir de Cape Town, com clientes daqui e de fora.",
+  "bioEn": "Rafael Pilartes has been a full-stack developer for over 5 years, across web and mobile, plus the backend behind them. He takes loose ideas and hands back products people actually use. He works from Cape Town, with clients local and abroad.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "photosTitle": "Official photos",
+  "download": "Download",
+  "logoTitle": "Logo",
+  "logoNote": "Use the light version on dark backgrounds and the dark one on light backgrounds. The block is always wine.",
+  "logoOnDark": "For dark backgrounds",
+  "logoOnLight": "For light backgrounds",
+  "logoIcon": "Icon",
+  "credit": "Credit: Photo: Rafael Pilartes"
+}

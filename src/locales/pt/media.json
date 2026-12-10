@@ -1,0 +1,20 @@
+{
+  "kicker": "../imprensa",
+  "title": "Imprensa e media",
+  "intro": "Fotos oficiais, bio curta e logótipo para artigos, eventos e entrevistas. Pode usar livremente com o crédito “Foto: Rafael Pilartes”.",
+  "bioTitle": "Bio curta",
+  "bioPtLabel": "Português",
+  "bioEnLabel": "English",
+  "bioPt": "Rafael Pilartes é full-stack developer há mais de 5 anos, em web e mobile, e também no backend que os sustenta. Pega em ideias soltas e devolve produtos que as pessoas usam mesmo. Trabalha a partir de Cape Town, com clientes daqui e de fora.",
+  "bioEn": "Rafael Pilartes has been a full-stack developer for over 5 years, across web and mobile, plus the backend behind them. He takes loose ideas and hands back products people actually use. He works from Cape Town, with clients local and abroad.",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "photosTitle": "Fotos oficiais",
+  "download": "Descarregar",
+  "logoTitle": "Logótipo",
+  "logoNote": "Use a versão clara em fundos escuros e a escura em fundos claros. O bloco é sempre vinho.",
+  "logoOnDark": "Para fundos escuros",
+  "logoOnLight": "Para fundos claros",
+  "logoIcon": "Ícone",
+  "credit": "Crédito: Foto: Rafael Pilartes"
+}
