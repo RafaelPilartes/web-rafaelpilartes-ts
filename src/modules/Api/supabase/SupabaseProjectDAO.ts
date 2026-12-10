@@ -95,7 +95,11 @@ export class SupabaseProjectDAO
         subtitle: s.subtitle ?? null,
         description: s.description ?? {},
         images: s.images ?? [],
-        items: s.items ?? []
+        items: s.items ?? [],
+        title_pt: s.title_pt ?? null,
+        subtitle_pt: s.subtitle_pt ?? null,
+        description_pt: s.description_pt ?? null,
+        items_pt: s.items_pt ?? null
       }))
       const { error } = await supabase.from('project_sections').insert(rows)
       if (error) throw new Error(error.message)

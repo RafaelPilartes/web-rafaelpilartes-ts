@@ -4,13 +4,26 @@ import { useProjectViewModel } from '@/viewModels/project.viewmodel'
 import { DataTable, Column } from '@/components/admin/ui/DataTable'
 import { ConfirmDialog } from '@/components/admin/ui/ConfirmDialog'
 import { ProjectEntity } from '@/core/entities/portfolio/ProjectEntity'
-import { Plus, Pencil, Trash2, ExternalLink } from 'lucide-react'
+import { Plus, Pencil, Trash2, ExternalLink, Eye, EyeOff } from 'lucide-react'
 
 const PAGE_SIZE = 10
 
+type StatusFilter = 'all' | 'published' | 'draft'
+
+const STATUS_TABS: { value: StatusFilter; label: string }[] = [
+  { value: 'all', label: 'Todos' },
+  { value: 'published', label: 'Publicados' },
+  { value: 'draft', label: 'Rascunhos' }
+]
+
+const statusToFilter = (status: StatusFilter): Partial<ProjectEntity> | undefined =>
+  status === 'all' ? undefined : ({ is_published: status === 'published' } as Partial<ProjectEntity>)
+
 export default function ProjectsPage() {
   const navigate = useNavigate()
-  const { getAllProjects, deleteProject, isDeleting } = useProjectViewModel()
+  const { getAllProjects, deleteProject, isDeleting, setProjectPublished, isPublishing } =
+    useProjectViewModel()
+  const [status, setStatus] = useState<StatusFilter>('all')
   const [page, setPage] = useState(0)
   const [pageSize, setPageSize] = useState(PAGE_SIZE)
   const [search, setSearch] = useState('')
@@ -19,13 +32,14 @@ export default function ProjectsPage() {
   const { data, isLoading } = getAllProjects(
     pageSize,
     page * pageSize,
-    search || undefined
+    search || undefined,
+    statusToFilter(status)
   )
 
   const columns: Column<ProjectEntity>[] = [
     {
       key: 'title',
-      label: 'Project',
+      label: 'Projeto',
       render: item => (
         <div className="flex items-center gap-3">
           {item.thumbnail?.url && (
@@ -47,8 +61,18 @@ export default function ProjectsPage() {
       )
     },
     {
+      key: 'is_published',
+      label: 'Estado',
+      width: '120px',
+      render: item => (
+        <span className={`dash-badge ${item.is_published ? 'dash-badge-success' : 'dash-badge-neutral'}`}>
+          {item.is_published ? 'Publicado' : 'Rascunho'}
+        </span>
+      )
+    },
+    {
       key: 'category',
-      label: 'Category',
+      label: 'Categoria',
       width: '110px',
       render: item => (
         <span className="dash-badge dash-badge-info">{item.category || '—'}</span>
@@ -66,7 +90,7 @@ export default function ProjectsPage() {
     },
     {
       key: 'sections',
-      label: 'Sections',
+      label: 'Secções',
       width: '90px',
       render: item => (
         <span className="dash-badge dash-badge-neutral">
@@ -105,12 +129,29 @@ export default function ProjectsPage() {
     <div className="space-y-6">
       <div className="dash-page-header">
         <div>
-          <h1 className="dash-page-title">Projects</h1>
-          <p className="dash-page-subtitle">Manage portfolio projects</p>
+          <h1 className="dash-page-title">Projetos</h1>
+          <p className="dash-page-subtitle">Projetos do portfólio, publicados e rascunhos</p>
         </div>
         <Link to="/admin/projects/new" className="dash-btn dash-btn-primary dash-btn-sm">
-          <Plus size={16} /> New Project
+          <Plus size={16} /> Novo projeto
         </Link>
+      </div>
+
+      <div className="flex gap-2" role="tablist" aria-label="Filtrar por estado">
+        {STATUS_TABS.map(tab => (
+          <button
+            key={tab.value}
+            role="tab"
+            aria-selected={status === tab.value}
+            onClick={() => {
+              setStatus(tab.value)
+              setPage(0)
+            }}
+            className={`dash-btn dash-btn-sm ${status === tab.value ? 'dash-btn-primary' : 'dash-btn-ghost'}`}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
       <DataTable
@@ -127,6 +168,15 @@ export default function ProjectsPage() {
         onRowClick={item => navigate(`/admin/projects/${item.id}/edit`)}
         actions={item => (
           <>
+            <button
+              onClick={() => setProjectPublished({ id: item.id, isPublished: !item.is_published })}
+              disabled={isPublishing}
+              className="dash-btn dash-btn-ghost dash-btn-icon dash-btn-sm"
+              title={item.is_published ? 'Passar a rascunho' : 'Publicar'}
+              aria-label={item.is_published ? 'Passar a rascunho' : 'Publicar'}
+            >
+              {item.is_published ? <EyeOff size={14} /> : <Eye size={14} />}
+            </button>
             <button
               onClick={() => navigate(`/admin/projects/${item.id}/edit`)}
               className="dash-btn dash-btn-ghost dash-btn-icon dash-btn-sm"

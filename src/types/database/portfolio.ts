@@ -25,6 +25,11 @@ export interface ProjectSectionProps {
   }
   images?: ImageMediaProps[]
   items?: string[]
+  /** Portuguese versions; the base fields hold English. */
+  title_pt?: string | null
+  subtitle_pt?: string | null
+  description_pt?: { raw: any; text?: string } | null
+  items_pt?: string[] | null
   created_at?: Date
   updated_at?: Date
 }
@@ -50,6 +55,12 @@ export interface ProjectProps {
   play_store_url?: string
   app_store_url?: string
   highlight?: string
+  is_published?: boolean
+  /** Portuguese versions; the base fields hold English. */
+  title_pt?: string | null
+  highlight_pt?: string | null
+  short_description_pt?: string | null
+  description_pt?: { raw: any; text: string } | null
   created_at?: Date
   updated_at?: Date
 }

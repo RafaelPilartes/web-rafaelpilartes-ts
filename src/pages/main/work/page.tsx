@@ -55,7 +55,7 @@ const Projects = () => {
   const [activeFilter, setActiveFilter] = useState<string>('ALL')
   const [currentPage, setCurrentPage] = useState(1)
 
-  const { getAllProjects } = useProjectViewModel()
+  const { getPublishedProjects } = useProjectViewModel()
 
   const categoryLabels: Record<string, string> = {
     ALL: t('filter.all'),
@@ -84,7 +84,7 @@ const Projects = () => {
     data: response,
     isLoading,
     isError
-  } = getAllProjects(ITEMS_PER_PAGE, offset, undefined, filterParams)
+  } = getPublishedProjects(ITEMS_PER_PAGE, offset, filterParams)
 
   const projects = response?.data || []
   const totalCount = response?.pagination?.total || 0

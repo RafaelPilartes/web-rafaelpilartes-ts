@@ -89,8 +89,8 @@ const ProjectDetails = () => {
   const navigate = useNavigate()
   const { t } = useTranslation('work')
 
-  const { getProjectById } = useProjectViewModel()
-  const { data: project, isLoading, isError } = getProjectById(workId || '')
+  const { getPublishedProjectById } = useProjectViewModel()
+  const { data: project, isLoading, isError } = getPublishedProjectById(workId || '')
 
   if (isLoading) {
     return <ProjectDetailsSkeleton />

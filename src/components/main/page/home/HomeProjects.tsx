@@ -67,8 +67,8 @@ const ProjectCard = ({
 export const HomeProjects = () => {
   const { t } = useTranslation('home')
   const navigate = useNavigate()
-  const { getAllProjects } = useProjectViewModel()
-  const { data: response, isLoading, isError } = getAllProjects(3) // Top 3
+  const { getPublishedProjects } = useProjectViewModel()
+  const { data: response, isLoading, isError } = getPublishedProjects(3) // Top 3
 
   const projects = response?.data || []
 
