@@ -61,7 +61,7 @@ module.exports = {
         'spin-slow': 'spin 6s linear infinite'
       },
       fontFamily: {
-        mono: ['IBM Plex Mono', 'monospace'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
         poppins: [`Poppins`, 'sans-serif'],
         sora: [`Sora`, 'sans-serif']
       }
