@@ -183,6 +183,8 @@ def build() -> list[dict]:
     S = SRC
 
     # ACLM — identity
+    # logo.png sits on solid black and cutout() keeps it; the seal variation is clean.
+    # public/images/design/aclm/logo.webp is a copy of logo-seal.webp (round 5 fix).
     logo = cutout(load('ACLM/logo/logo.png'))
     line = cutout(load('ACLM/logo/Logo line.png'))
     out.append(case('aclm', background='#FFFFFF', pattern=pattern_svg('rings', '#2F6FB5', 0.16), logo=logo,
