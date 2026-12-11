@@ -135,7 +135,7 @@ export function Sidebar({ collapsed: collapsedPreference, onToggle, mobileOpen, 
       {/* Collapse toggle — discreet button on the sidebar edge */}
       <button
         onClick={onToggle}
-        className="dash-collapse-toggle"
+        className="dash-collapse-toggle !hidden lg:!flex"
         title={collapsed ? 'Expandir' : 'Recolher'}
         aria-label={collapsed ? 'Expandir a barra lateral' : 'Recolher a barra lateral'}
       >
