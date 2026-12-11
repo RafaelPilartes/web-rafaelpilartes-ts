@@ -8,6 +8,7 @@
   },
   "featured": "Featured Project",
   "livesite": "Live Site",
+  "see_more": "See more",
   "error": "Could not load the projects at this moment.",
   "empty": "No projects found for this category.",
   "details": {

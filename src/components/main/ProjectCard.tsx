@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { ProjectEntity } from '@/core/entities/portfolio/ProjectEntity'
-import { HiArrowTopRightOnSquare } from 'react-icons/hi2'
+import { HiArrowRight, HiArrowTopRightOnSquare } from 'react-icons/hi2'
 import { TbBrandGithub } from 'react-icons/tb'
 import { Link } from 'react-router-dom'
 
@@ -13,6 +13,7 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
   const { t } = useTranslation('work')
   const isReversed = index % 2 !== 0
   const projectNumber = (index + 1).toString().padStart(2, '0')
+  const detailsPath = `/works/details/${project.id}/${project.slug}`
 
   return (
     <div className="relative group py-4 lg:py-8 w-full">
@@ -41,7 +42,10 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
           {/* Title */}
           <h3 className="text-2xl lg:text-3xl xl:text-4xl font-bold text-white mb-5 group-hover:text-accent-text transition-colors">
-            <Link to={`/works/details/${project.id}/${project.slug}`}>
+            <Link
+              to={detailsPath}
+              className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
               {project.title}
             </Link>
           </h3>
@@ -72,8 +76,15 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
           {/* Links */}
           <div
-            className={`flex items-center gap-5 ${isReversed ? 'lg:justify-end' : 'lg:justify-start'}`}
+            className={`flex flex-wrap items-center gap-5 ${isReversed ? 'lg:flex-row-reverse lg:justify-start' : 'lg:justify-start'}`}
           >
+            <Link
+              to={detailsPath}
+              className="group/btn inline-flex min-h-[48px] items-center gap-2 rounded-full bg-accent px-6 py-3 text-base font-medium text-white transition-colors hover:bg-accent-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+              {t('see_more')}
+              <HiArrowRight className="transition-transform group-hover/btn:translate-x-1" />
+            </Link>
             {project.github_url && (
               <a
                 href={project.github_url}
@@ -106,7 +117,9 @@ export const ProjectCard = ({ project, index }: ProjectCardProps) => {
             rounded-sm overflow-hidden shadow-2xl transition-all duration-500 z-0 lg:z-10 bg-surface`}
         >
           <Link
-            to={`/works/details/${project.id}/${project.slug}`}
+            to={detailsPath}
+            tabIndex={-1}
+            aria-hidden
             className="block w-full h-full relative"
           >
             {/* Overlay for desktop tint */}

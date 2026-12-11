@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { getDateLocale } from '@/utils/dateLocale'
 import Circles from '../../../components/main/Circles'
 import { PageIntroduction } from '../../../components/main/PageIntroduction'
-import { LinkSimple } from '../../../components/main/Link'
+import { Link } from 'react-router-dom'
 import { AiOutlineArrowRight } from 'react-icons/ai'
 import { HiChevronLeft, HiChevronRight, HiMagnifyingGlass } from 'react-icons/hi2'
 import { useBlogCategoryViewModel } from '@/viewModels/blog-category.viewmodel'
@@ -164,8 +164,13 @@ const Blog = () => {
                 key={post.id || post.slug}
                 className="bg-[#55555525] rounded-xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 border border-transparent hover:border-accent/20 flex flex-col"
               >
-                {/* Cover Image */}
-                <div className="h-48 w-full bg-gray-700/50 relative overflow-hidden">
+                {/* Cover Image (opens the post) */}
+                <Link
+                  to={`/blog/${post.slug}`}
+                  tabIndex={-1}
+                  aria-hidden
+                  className="block h-48 w-full bg-gray-700/50 relative overflow-hidden"
+                >
                   {post.cover_image && (
                     <img
                       src={post.cover_image}
@@ -174,6 +179,10 @@ const Blog = () => {
                       height={600}
                       loading="lazy"
                       decoding="async"
+                      onError={e => {
+                        // Broken remote cover: fall back to the plain card background.
+                        e.currentTarget.style.display = 'none'
+                      }}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                   )}
@@ -185,7 +194,7 @@ const Blog = () => {
                       {post.category.name}
                     </span>
                   )}
-                </div>
+                </Link>
 
                 {/* Content */}
                 <div className="p-6 flex flex-col flex-1">
@@ -202,7 +211,12 @@ const Blog = () => {
 
                   {/* Title */}
                   <h3 className="text-lg font-bold mb-3 text-white group-hover:text-accent-text transition-colors line-clamp-2">
-                    {post.title}
+                    <Link
+                      to={`/blog/${post.slug}`}
+                      className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      {post.title}
+                    </Link>
                   </h3>
 
                   {/* Excerpt */}
@@ -213,7 +227,7 @@ const Blog = () => {
                   {/* Author + Read More */}
                   <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
                     {/* Author */}
-                    <div className="flex items-center gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
                       {post.author_avatar ? (
                         <img
                           src={post.author_avatar}
@@ -229,13 +243,13 @@ const Blog = () => {
                     </div>
 
                     {/* Read more */}
-                    <LinkSimple
+                    <Link
                       to={`/blog/${post.slug}`}
-                      className="text-xs text-gray-400 hover:text-accent-text transition-colors flex items-center gap-1"
+                      className="group/btn inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-accent/40 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-accent hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       {t('read_more')}
-                      <AiOutlineArrowRight className="group-hover:translate-x-1 transition-transform" />
-                    </LinkSimple>
+                      <AiOutlineArrowRight className="transition-transform group-hover/btn:translate-x-1" />
+                    </Link>
                   </div>
                 </div>
               </div>
