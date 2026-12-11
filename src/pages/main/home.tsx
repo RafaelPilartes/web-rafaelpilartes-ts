@@ -10,6 +10,7 @@ import { HomeCustomers } from '../../components/main/page/home/HomeCustomers'
 import { HomeTestimonials } from '../../components/main/page/home/HomeTestimonials'
 import { HomeRadar } from '../../components/main/page/home/HomeRadar'
 import { HomeDesign } from '../../components/main/page/home/HomeDesign'
+import { HomeBlog } from '../../components/main/page/home/HomeBlog'
 export default function Home() {
   useEffect(() => {
     const hash = window.location.hash
@@ -37,6 +38,7 @@ export default function Home() {
       <HomeProcess />
       <HomeProjects />
       <HomeDesign />
+      <HomeBlog />
       {/* <HomeComparison /> */}
 
       <HomeCustomers />

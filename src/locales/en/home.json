@@ -133,5 +133,12 @@
     "description": "Drag to compare the design with the final build.",
     "designLabel": "Design",
     "codeLabel": "Code"
+  },
+  "blog": {
+    "subtitle": "blog",
+    "title": "Latest articles",
+    "description": "What I have been writing about development, product and design.",
+    "seeAll": "See the whole blog",
+    "read": "Read article"
   }
 }

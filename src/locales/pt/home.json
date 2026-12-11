@@ -133,5 +133,12 @@
     "description": "Arrasta para comparar o design com o produto final.",
     "designLabel": "Design",
     "codeLabel": "Código"
+  },
+  "blog": {
+    "subtitle": "blog",
+    "title": "Últimos artigos",
+    "description": "O que tenho escrito sobre desenvolvimento, produto e design.",
+    "seeAll": "Ver o blog todo",
+    "read": "Ler artigo"
   }
 }
