@@ -1,10 +1,28 @@
-import { Bell, Search } from 'lucide-react'
-import { toast } from 'sonner'
+import { useNavigate } from 'react-router-dom'
+import { ExternalLink, Menu } from 'lucide-react'
+import { useAuthViewModel } from '@/viewModels/auth.viewmodel'
+import { Breadcrumbs } from './Breadcrumbs'
+import { UserMenu } from './UserMenu'
 
-export function Topbar() {
+type TopbarProps = {
+  /** Opens the sidebar drawer below lg. */
+  onOpenSidebar: () => void
+}
+
+/** Path on the left, "Ver site" and the account menu on the right. */
+export function Topbar({ onOpenSidebar }: TopbarProps) {
+  const navigate = useNavigate()
+  const { useCurrentUser, logout } = useAuthViewModel()
+  const { data: user } = useCurrentUser()
+
+  const handleSignOut = async () => {
+    await logout()
+    navigate('/admin/login', { replace: true })
+  }
+
   return (
     <header
-      className="sticky top-0 z-30 flex items-center justify-between px-6 shrink-0"
+      className="sticky top-0 z-30 flex shrink-0 items-center gap-3 px-4 sm:px-6"
       style={{
         height: 'var(--dash-topbar-h)',
         background: 'rgb(var(--color-canvas) / 0.85)',
@@ -13,41 +31,34 @@ export function Topbar() {
         borderBottom: '1px solid var(--dash-border-visible)'
       }}
     >
-      {/* Search */}
-      <div className="relative flex-1 max-w-md">
-        <Search
-          size={16}
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-          style={{ color: 'var(--dash-text-faint)' }}
-        />
-        <input
-          type="text"
-          placeholder="Search anything..."
-          className="dash-input"
-          onClick={() => toast('Função de pesquisa em desenvolvimento.')}
-          style={{
-            paddingLeft: '36px',
-            fontSize: '13px',
-            background: 'var(--dash-surface-hover)'
-          }}
-        />
+      <button
+        type="button"
+        onClick={onOpenSidebar}
+        aria-label="Abrir o menu"
+        className="dash-btn dash-btn-ghost dash-btn-icon lg:hidden"
+      >
+        <Menu size={18} />
+      </button>
+
+      <div className="min-w-0 flex-1">
+        <Breadcrumbs />
       </div>
 
-      {/* Right side */}
-      <div className="flex items-center gap-2">
-        <button
-          className="dash-btn dash-btn-ghost dash-btn-icon relative"
-          title="Notificações"
-          onClick={() =>
-            toast('O painel de notificações está em desenvolvimento.')
-          }
+      <div className="flex shrink-0 items-center gap-2">
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener"
+          className="dash-btn dash-btn-ghost dash-btn-sm hidden sm:inline-flex"
         >
-          <Bell size={18} />
-          <span
-            className="absolute top-1 right-1 w-2 h-2 rounded-full"
-            style={{ background: 'var(--dash-accent)' }}
-          />
-        </button>
+          Ver site <ExternalLink size={14} aria-hidden />
+        </a>
+        <UserMenu
+          name={user?.user_metadata?.name}
+          email={user?.email}
+          avatarUrl={user?.user_metadata?.avatar_url}
+          onSignOut={handleSignOut}
+        />
       </div>
     </header>
   )

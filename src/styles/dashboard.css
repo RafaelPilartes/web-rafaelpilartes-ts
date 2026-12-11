@@ -908,3 +908,44 @@ textarea.dash-textarea {
   border: none;
   margin: 0;
 }
+
+/* ---------- Account menu (top bar) ---------- */
+.dash-menu {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border-visible);
+  box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.6);
+}
+.dash-menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  font-size: 13px;
+  color: var(--dash-text-muted);
+  border-color: var(--dash-border-visible);
+  transition: background var(--dash-transition), color var(--dash-transition);
+}
+.dash-menu-item:hover,
+.dash-menu-item:focus-visible {
+  outline: none;
+  background: var(--dash-surface-hover);
+  color: var(--dash-text);
+}
+.dash-menu-item-danger:hover,
+.dash-menu-item-danger:focus-visible {
+  color: var(--dash-accent-text);
+}
+
+/* ---------- Panel preferences (Configurações) ---------- */
+.dash-density-compact .dash-table th,
+.dash-density-compact .dash-table td {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.dash-reduce-motion *,
+.dash-reduce-motion *::before,
+.dash-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
