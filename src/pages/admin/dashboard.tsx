@@ -1,298 +1,212 @@
-import { useQuery } from '@tanstack/react-query'
-import { StatsCard } from '@/components/admin/ui/StatsCard'
+import { Link } from 'react-router-dom'
 import {
+  ArrowUpRight,
+  ExternalLink,
   FileText,
   FolderOpen,
-  Award,
+  Layers,
   MessageSquare,
-  Users,
-  Code2,
-  Wrench,
-  Star
+  PenLine,
+  Plus,
+  RefreshCw,
+  type LucideIcon
 } from 'lucide-react'
-import { blogPostUseCase } from '@/domain/usecases/BlogPostUseCase'
-import { projectUseCase } from '@/domain/usecases/ProjectUseCase'
-import { certificateUseCase } from '@/domain/usecases/CertificateUseCase'
-import { testimonialUseCase } from '@/domain/usecases/TestimonialUseCase'
-import { technologyUseCase } from '@/domain/usecases/TechnologyUseCase'
-import { serviceUseCase } from '@/domain/usecases/ServiceUseCase'
-import { customerUseCase } from '@/domain/usecases/CustomerUseCase'
-import { qualityUseCase } from '@/domain/usecases/QualityUseCase'
-import { Link } from 'react-router-dom'
-import { Plus, ArrowUpRight } from 'lucide-react'
-import { semanticColors } from '@/styles/tokens/palette'
+import { useDashboardViewModel } from '@/viewModels/dashboard.viewmodel'
+import { useAuthViewModel } from '@/viewModels/auth.viewmodel'
+import { DashboardActivity } from '@/core/entities/DashboardSummaryEntity'
+
+const dateFormatter = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'short', year: 'numeric' })
+const formatDate = (value: string | null | undefined) => (value ? dateFormatter.format(new Date(value)) : '—')
+
+const ACTIVITY: Record<DashboardActivity['kind'], { label: string; path: (id: string) => string }> = {
+  project: { label: 'Projeto', path: id => `/admin/projects/${id}/edit` },
+  post: { label: 'Artigo', path: id => `/admin/blog/${id}/edit` },
+  testimonial: { label: 'Testemunho', path: () => '/admin/testimonials' }
+}
+
+const SHORTCUTS: { label: string; to: string; Icon: LucideIcon; external?: boolean }[] = [
+  { label: 'Escrever artigo', to: '/admin/blog/new', Icon: PenLine },
+  { label: 'Adicionar projeto', to: '/admin/projects/new', Icon: Plus },
+  { label: 'Novo testemunho', to: '/admin/testimonials', Icon: MessageSquare },
+  { label: 'Abrir o site', to: '/', Icon: ExternalLink, external: true }
+]
+
+function StatCard({
+  title,
+  Icon,
+  value,
+  caption,
+  to,
+  children
+}: {
+  title: string
+  Icon: LucideIcon
+  value: number | string
+  caption: string
+  to: string
+  children?: React.ReactNode
+}) {
+  return (
+    <Link to={to} className="dash-card group flex flex-col gap-3 p-5 no-underline">
+      <div className="flex items-center justify-between">
+        <span className="dash-kicker">{title}</span>
+        <Icon size={18} aria-hidden style={{ color: 'var(--dash-accent-text)' }} />
+      </div>
+      <span className="dash-value text-3xl font-semibold" style={{ color: 'var(--dash-text)' }}>{value}</span>
+      <span className="text-xs" style={{ color: 'var(--dash-text-muted)' }}>{caption}</span>
+      {children}
+    </Link>
+  )
+}
+
+function Bar({ value, total }: { value: number; total: number }) {
+  const percent = total > 0 ? Math.round((value / total) * 100) : 0
+  return (
+    <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ background: 'var(--dash-surface-hover)' }}>
+      <div className="h-full rounded-full" style={{ width: `${percent}%`, background: 'var(--dash-accent)' }} />
+    </div>
+  )
+}
+
+function DashboardSkeleton() {
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-busy="true" aria-label="A carregar">
+      {Array.from({ length: 4 }).map((_, i) => (
+        <div key={i} className="dash-card-static flex flex-col gap-3 p-5">
+          <div className="dash-skeleton h-3 w-20 rounded" />
+          <div className="dash-skeleton h-8 w-16 rounded" />
+          <div className="dash-skeleton h-3 w-32 rounded" />
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export default function AdminDashboardPage() {
-  const { data: posts } = useQuery({
-    queryKey: ['dash-stats-posts'],
-    queryFn: () => blogPostUseCase.executeGetAll(1, 0)
-  })
-  const { data: projects } = useQuery({
-    queryKey: ['dash-stats-projects'],
-    queryFn: () => projectUseCase.executeGetAll(1, 0)
-  })
-  const { data: certs } = useQuery({
-    queryKey: ['dash-stats-certs'],
-    queryFn: () => certificateUseCase.executeGetAll(1, 0)
-  })
-  const { data: testimonials } = useQuery({
-    queryKey: ['dash-stats-testimonials'],
-    queryFn: () => testimonialUseCase.executeGetAll(1, 0)
-  })
-  const { data: techs } = useQuery({
-    queryKey: ['dash-stats-techs'],
-    queryFn: () => technologyUseCase.executeGetAll(1, 0)
-  })
-  const { data: services } = useQuery({
-    queryKey: ['dash-stats-services'],
-    queryFn: () => serviceUseCase.executeGetAll(1, 0)
-  })
-  const { data: customers } = useQuery({
-    queryKey: ['dash-stats-customers'],
-    queryFn: () => customerUseCase.executeGetAll(1, 0)
-  })
-  const { data: qualities } = useQuery({
-    queryKey: ['dash-stats-qualities'],
-    queryFn: () => qualityUseCase.executeGetAll(1, 0)
-  })
+  const { summary } = useDashboardViewModel()
+  const { useCurrentUser } = useAuthViewModel()
+  const { data: user } = useCurrentUser()
+  const { data, isLoading, isError, refetch, isFetching } = summary
 
-  const recentPosts = useQuery({
-    queryKey: ['dash-recent-posts'],
-    queryFn: () => blogPostUseCase.executeGetAll(5, 0)
-  })
-
-  const recentProjects = useQuery({
-    queryKey: ['dash-recent-projects'],
-    queryFn: () => projectUseCase.executeGetAll(5, 0)
-  })
+  const firstName = (user?.user_metadata?.name as string | undefined)?.split(' ')[0]
+  const today = new Intl.DateTimeFormat('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6">
       {/* Header */}
-      <div className="dash-page-header">
-        <div>
-          <span className="dash-kicker">control_panel</span>
-          <h1 className="dash-page-title" style={{ marginTop: 8 }}>
-            Dashboard
-          </h1>
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="min-w-0">
+          <p className="dash-kicker capitalize">{today}</p>
+          <h1 className="dash-page-title">Olá{firstName ? `, ${firstName}` : ''}</h1>
           <p className="dash-page-subtitle">
-            {new Date().toISOString().slice(0, 10).replace(/-/g, '.')}
-            {' · '}
-            {new Date().toLocaleDateString('pt-PT', { weekday: 'long' })}
+            {data
+              ? `O site tem ${data.projects.published} projetos e ${data.posts.published} artigos no ar.`
+              : 'Resumo do que está no site.'}
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <span className="dash-status">
-            <span className="dash-status-dot" />
-            live
-          </span>
-          <Link
-            to="/admin/blog/new"
-            className="dash-btn dash-btn-primary dash-btn-sm"
-          >
-            <Plus size={16} />
-            New Post
+        <div className="flex flex-wrap gap-2">
+          <Link to="/admin/projects/new" className="dash-btn dash-btn-secondary dash-btn-sm">
+            <Plus size={14} /> Novo projeto
+          </Link>
+          <Link to="/admin/blog/new" className="dash-btn dash-btn-primary dash-btn-sm">
+            <PenLine size={14} /> Novo artigo
           </Link>
         </div>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatsCard
-          title="Blog Posts"
-          value={posts?.pagination?.total ?? 0}
-          icon={<FileText size={20} />}
-          color={semanticColors['accent-text']}
-        />
-        <StatsCard
-          title="Projects"
-          value={projects?.pagination?.total ?? 0}
-          icon={<FolderOpen size={20} />}
-          color="#3b82f6"
-        />
-        <StatsCard
-          title="Technologies"
-          value={techs?.pagination?.total ?? 0}
-          icon={<Code2 size={20} />}
-          color={semanticColors.highlight}
-        />
-        <StatsCard
-          title="Certificates"
-          value={certs?.pagination?.total ?? 0}
-          icon={<Award size={20} />}
-          color="#eab308"
-        />
-        <StatsCard
-          title="Testimonials"
-          value={testimonials?.pagination?.total ?? 0}
-          icon={<MessageSquare size={20} />}
-          color="#a855f7"
-        />
-        <StatsCard
-          title="Services"
-          value={services?.pagination?.total ?? 0}
-          icon={<Wrench size={20} />}
-          color="#06b6d4"
-        />
-        <StatsCard
-          title="Customers"
-          value={customers?.pagination?.total ?? 0}
-          icon={<Users size={20} />}
-          color="#f97316"
-        />
-        <StatsCard
-          title="Qualities"
-          value={qualities?.pagination?.total ?? 0}
-          icon={<Star size={20} />}
-          color="#ec4899"
-        />
-      </div>
-
-      {/* Recent Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Recent Posts */}
-        <div className="dash-card">
-          <div className="dash-card-header">
-            <h2>Recent Posts</h2>
-            <Link to="/admin/blog" className="dash-link-accent">
-              View all <ArrowUpRight size={12} />
-            </Link>
+      {isLoading ? (
+        <DashboardSkeleton />
+      ) : isError || !data ? (
+        <div className="dash-card-static flex flex-col items-start gap-3 p-6" role="alert">
+          <p className="font-medium" style={{ color: 'var(--dash-text)' }}>Não foi possível carregar o resumo.</p>
+          <p className="text-sm" style={{ color: 'var(--dash-text-muted)' }}>Verifica a ligação e tenta de novo.</p>
+          <button type="button" onClick={() => refetch()} className="dash-btn dash-btn-secondary dash-btn-sm" disabled={isFetching}>
+            <RefreshCw size={14} className={isFetching ? 'animate-spin' : ''} /> Tentar de novo
+          </button>
+        </div>
+      ) : (
+        <>
+          {/* Cards */}
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard
+              title="Projetos"
+              Icon={FolderOpen}
+              value={data.projects.published}
+              caption={`${data.projects.published} publicados · ${data.projects.drafts} rascunhos`}
+              to="/admin/projects"
+            >
+              <Bar value={data.projects.published} total={data.projects.published + data.projects.drafts} />
+            </StatCard>
+            <StatCard
+              title="Artigos"
+              Icon={FileText}
+              value={data.posts.published}
+              caption={`${data.posts.drafts} rascunhos · último publicado ${formatDate(data.posts.lastPublishedAt)}`}
+              to="/admin/blog"
+            >
+              <Bar value={data.posts.published} total={data.posts.published + data.posts.drafts} />
+            </StatCard>
+            <StatCard
+              title="Testemunhos"
+              Icon={MessageSquare}
+              value={data.testimonials.total}
+              caption={`Último a ${formatDate(data.testimonials.lastCreatedAt)}`}
+              to="/admin/testimonials"
+            />
+            <StatCard
+              title="Portefólio"
+              Icon={Layers}
+              value={data.portfolio.technologies}
+              caption={`tecnologias · ${data.portfolio.certificates} certificados · ${data.portfolio.experiences} experiências · ${data.portfolio.customers} clientes`}
+              to="/admin/technologies"
+            />
           </div>
-          <div>
-            {recentPosts.isLoading ? (
-              Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="px-5 py-3.5">
-                  <div className="dash-skeleton h-4 w-3/4 mb-2" />
-                  <div className="dash-skeleton h-3 w-1/2" />
-                </div>
-              ))
-            ) : recentPosts.data?.data.length === 0 ? (
-              <div className="px-5 py-8 text-center">
-                <p className="text-sm" style={{ color: 'var(--dash-text-muted)' }}>
-                  No posts yet
-                </p>
+
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            {/* Last updates */}
+            <section className="dash-card-static flex min-w-0 flex-col p-5" aria-labelledby="dash-recent">
+              <div className="mb-3 flex items-baseline justify-between gap-3">
+                <h2 id="dash-recent" className="text-base font-semibold" style={{ color: 'var(--dash-text)' }}>Última atualização</h2>
+                <span className="dash-mono text-xs" style={{ color: 'var(--dash-text-muted)' }}>{formatDate(data.lastUpdatedAt)}</span>
               </div>
-            ) : (
-              recentPosts.data?.data.map(post => (
-                <Link
-                  key={post.id}
-                  to={`/admin/blog/${post.id}/edit`}
-                  className="dash-list-row"
-                >
-                  <p className="text-sm font-medium" style={{ color: 'var(--dash-text)' }}>
-                    {post.title}
-                  </p>
-                  <p className="dash-mono text-xs mt-1" style={{ color: 'var(--dash-text-muted)' }}>
-                    {post.category?.name ?? 'Uncategorized'} •{' '}
-                    {post.published_at
-                      ? new Date(post.published_at).toLocaleDateString('pt-PT')
-                      : 'Rascunho'}
-                  </p>
-                </Link>
-              ))
-            )}
-          </div>
-        </div>
+              {data.recent.length === 0 ? (
+                <p className="dash-empty py-6 text-sm">Ainda não há alterações registadas.</p>
+              ) : (
+                <ul className="flex flex-col">
+                  {data.recent.map(item => (
+                    <li key={`${item.kind}-${item.id}`}>
+                      <Link to={ACTIVITY[item.kind].path(item.id)} className="dash-list-row flex items-center gap-3 no-underline">
+                        <span className="dash-badge dash-badge-neutral shrink-0">{ACTIVITY[item.kind].label}</span>
+                        <span className="min-w-0 flex-1 truncate text-sm" style={{ color: 'var(--dash-text)' }}>{item.title}</span>
+                        <span className="dash-mono hidden shrink-0 text-xs sm:block" style={{ color: 'var(--dash-text-muted)' }}>{formatDate(item.updatedAt)}</span>
+                        <ArrowUpRight size={14} aria-hidden style={{ color: 'var(--dash-text-faint)' }} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
 
-        {/* Recent Projects */}
-        <div className="dash-card">
-          <div className="dash-card-header">
-            <h2>Recent Projects</h2>
-            <Link to="/admin/projects" className="dash-link-accent">
-              View all <ArrowUpRight size={12} />
-            </Link>
-          </div>
-          <div>
-            {recentProjects.isLoading ? (
-              Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="px-5 py-3.5">
-                  <div className="dash-skeleton h-4 w-3/4 mb-2" />
-                  <div className="dash-skeleton h-3 w-1/2" />
-                </div>
-              ))
-            ) : recentProjects.data?.data.length === 0 ? (
-              <div className="px-5 py-8 text-center">
-                <p className="text-sm" style={{ color: 'var(--dash-text-muted)' }}>
-                  No projects yet
-                </p>
+            {/* Shortcuts */}
+            <section className="dash-card-static flex flex-col p-5" aria-labelledby="dash-shortcuts">
+              <h2 id="dash-shortcuts" className="mb-3 text-base font-semibold" style={{ color: 'var(--dash-text)' }}>Atalhos</h2>
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+                {SHORTCUTS.map(({ label, to, Icon, external }) =>
+                  external ? (
+                    <a key={label} href={to} target="_blank" rel="noopener" className="dash-quick-action">
+                      <Icon size={16} aria-hidden /> {label}
+                    </a>
+                  ) : (
+                    <Link key={label} to={to} className="dash-quick-action">
+                      <Icon size={16} aria-hidden /> {label}
+                    </Link>
+                  )
+                )}
               </div>
-            ) : (
-              recentProjects.data?.data.map(project => (
-                <Link
-                  key={project.id}
-                  to={`/admin/projects/${project.id}/edit`}
-                  className="dash-list-row"
-                >
-                  <p className="text-sm font-medium" style={{ color: 'var(--dash-text)' }}>
-                    {project.title}
-                  </p>
-                  <p className="dash-mono text-xs mt-1" style={{ color: 'var(--dash-text-muted)' }}>
-                    {project.category ?? 'Uncategorized'} •{' '}
-                    {project.client_name ?? 'Personal'}
-                  </p>
-                </Link>
-              ))
-            )}
+            </section>
           </div>
-        </div>
-
-        {/* Quick Actions */}
-        <div className="dash-card lg:col-span-2">
-          <div className="dash-card-header">
-            <h2>Quick Actions</h2>
-          </div>
-          <div className="p-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[
-              {
-                label: 'New Post',
-                path: '/admin/blog/new',
-                icon: FileText,
-                color: semanticColors['accent-text']
-              },
-              {
-                label: 'Add Project',
-                path: '/admin/projects/new',
-                icon: FolderOpen,
-                color: '#3b82f6'
-              },
-              {
-                label: 'Add Tech',
-                path: '/admin/technologies',
-                icon: Code2,
-                color: semanticColors.highlight
-              },
-              {
-                label: 'Add Certificate',
-                path: '/admin/certificates',
-                icon: Award,
-                color: '#eab308'
-              }
-            ].map(action => (
-              <Link
-                key={action.path}
-                to={action.path}
-                className="dash-quick-action"
-              >
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{
-                    background: `${action.color}18`,
-                    color: action.color
-                  }}
-                >
-                  <action.icon size={20} />
-                </div>
-                <span
-                  className="text-xs font-medium"
-                  style={{ color: 'var(--dash-text)' }}
-                >
-                  {action.label}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
+        </>
+      )}
     </div>
   )
 }

@@ -12,6 +12,7 @@ import { IServiceRepository } from '@/core/interfaces/IServiceRepository'
 import { ITestimonialRepository } from '@/core/interfaces/ITestimonialRepository'
 import { ICustomerRepository } from '@/core/interfaces/ICustomerRepository'
 import { IQualityRepository } from '@/core/interfaces/IQualityRepository'
+import { IDashboardRepository } from '@/core/interfaces/IDashboardRepository'
 
 // Supabase DAOs
 import { SupabaseAuthDAO } from './supabase/SupabaseAuthDAO'
@@ -28,6 +29,7 @@ import { SupabaseServiceDAO } from './supabase/SupabaseServiceDAO'
 import { SupabaseTestimonialDAO } from './supabase/SupabaseTestimonialDAO'
 import { SupabaseCustomerDAO } from './supabase/SupabaseCustomerDAO'
 import { SupabaseQualityDAO } from './supabase/SupabaseQualityDAO'
+import { SupabaseDashboardDAO } from './supabase/SupabaseDashboardDAO'
 
 export type ApiDriverType = 'supabase' | 'rest' | 'firebase'
 
@@ -95,6 +97,11 @@ class ApiFactory {
 
   get qualities(): IQualityRepository {
     return new SupabaseQualityDAO()
+  }
+
+  // Dashboard (aggregated read-only numbers)
+  get dashboard(): IDashboardRepository {
+    return new SupabaseDashboardDAO()
   }
 }
 
