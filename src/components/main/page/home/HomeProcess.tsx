@@ -26,7 +26,7 @@ const STEP_ICONS: LucideIcon[] = [MessagesSquare, FileText, PenTool, GitBranch, 
 /**
  * A wine line drawn with stroke-dashoffset. The path uses pathLength="1",
  * so the dash offset maps straight to scroll progress (1 = hidden, 0 = drawn).
- * Horizontal from md up, vertical on phones. The SVG is exactly 2px thick and
+ * Horizontal from lg up, vertical on phones and tablets. The SVG is exactly 2px thick and
  * the viewBox is 2 units thick, so the stretched stroke stays 2px wide.
  */
 const ScrollLine = ({
@@ -78,7 +78,7 @@ const StepNode = ({
   const number = String(index + 1).padStart(2, '0')
 
   return (
-    <li className="relative flex gap-5 md:flex-col md:items-center md:gap-0 md:text-center">
+    <li className="relative flex gap-5 lg:flex-col lg:items-center lg:gap-0 lg:text-center">
       {/* Node: sits on the line */}
       <div
         className={cn(
@@ -91,7 +91,7 @@ const StepNode = ({
         {number}
       </div>
 
-      <div className="flex min-w-0 flex-col gap-2 pb-10 md:mt-6 md:items-center md:px-2 md:pb-0">
+      <div className="flex min-w-0 flex-col gap-2 pb-10 lg:mt-6 lg:items-center lg:px-2 lg:pb-0">
         <Icon
           aria-hidden
           className={cn(
@@ -150,19 +150,19 @@ export const HomeProcess = () => {
       </div>
 
       <div className="relative mx-auto mt-14 max-w-6xl">
-        {/* Horizontal line between the first and last node centres (md+) */}
-        <div className="pointer-events-none absolute left-[10%] right-[10%] top-6 hidden h-0.5 -translate-y-1/2 md:block">
+        {/* Horizontal line between the first and last node centres (lg+) */}
+        <div className="pointer-events-none absolute left-[10%] right-[10%] top-6 hidden h-0.5 -translate-y-1/2 lg:block">
           <ScrollLine progress={drawn} orientation="horizontal" />
         </div>
         {/* Vertical line on phones, through the node centres */}
         <div
-          className="pointer-events-none absolute left-6 top-6 w-0.5 -translate-x-1/2 md:hidden"
+          className="pointer-events-none absolute left-6 top-6 w-0.5 -translate-x-1/2 lg:hidden"
           style={{ bottom: lineBottom }}
         >
           <ScrollLine progress={drawn} orientation="vertical" />
         </div>
 
-        <ol ref={listRef} className="relative grid grid-cols-1 md:grid-cols-5 md:gap-4">
+        <ol ref={listRef} className="relative grid grid-cols-1 lg:grid-cols-5 lg:gap-4">
           {steps.map((step, index) => (
             <StepNode key={step.title} step={step} index={index} active={index < reached} />
           ))}
