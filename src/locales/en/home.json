@@ -2,7 +2,11 @@
   "hero": {
     "titleLine1": "From your idea",
     "titleLine2": "to",
-    "rotating": ["deploy", "product", "user"],
+    "rotating": [
+      "deploy",
+      "product",
+      "user"
+    ],
     "role": "Full-Stack Developer",
     "tagline": "I build web and mobile apps, and the backend that makes them work.",
     "tagline2": "I like taking a fuzzy problem and handing back something simple to use. I work from Cape Town, with clients local and abroad.",
@@ -37,8 +41,7 @@
   },
   "quality": {
     "subtitle": "what to expect",
-    "title": "How I work",
-    "description": "Three things you'll notice if you work with me.",
+    "statement": "You'll work with someone who understands the problem before opening the editor, delivers what was promised and *doesn't disappear* after launch.",
     "cards": [
       {
         "name": "I solve the right problem",
@@ -65,7 +68,9 @@
     "titlePrefix": "What I can build for",
     "subtitle": "From the website to the app, with the backend behind it.",
     "viewAll": "View all services",
-    "empty": "Services being updated"
+    "empty": "Services being updated",
+    "previewLabel": "Preview",
+    "stackLabel": "What I use"
   },
   "projects": {
     "subtitle": "projects",
@@ -86,33 +91,28 @@
   },
   "process": {
     "subtitle": "how i work",
-    "title": "My process",
-    "description": "Every project follows a clear flow, from idea to launch. Click a node to explore each step.",
+    "title": "From the first call to launch",
+    "description": "Five steps, always the same. You know where we are and what comes next.",
     "steps": [
       {
         "title": "Discovery",
-        "date": "Step 01",
-        "content": "I understand your business, goals and requirements to define the right path."
+        "content": "We talk about the business, who will use it and what has to happen for the project to be worth it."
+      },
+      {
+        "title": "Proposal and architecture",
+        "content": "You get the scope, timeline and price in writing, with the technical structure worked out before we start."
       },
       {
         "title": "Design",
-        "date": "Step 02",
-        "content": "I design the interface and architecture, focused on UX and scalability."
+        "content": "I design the key screens and we sign them off together before any code is written."
       },
       {
-        "title": "Development",
-        "date": "Step 03",
-        "content": "I build the features and wire everything to the backend."
+        "title": "Development in releases",
+        "content": "I build in parts and show you each one working, instead of waiting for the end."
       },
       {
-        "title": "Testing & QA",
-        "date": "Step 04",
-        "content": "I validate everything with tests and fixes to ensure quality and stability."
-      },
-      {
-        "title": "Deploy & Delivery",
-        "date": "Step 05",
-        "content": "I ship to production and follow the launch with ongoing support."
+        "title": "Launch and follow-up",
+        "content": "I put it live, watch the first days closely and stay on to fix and improve."
       }
     ]
   },

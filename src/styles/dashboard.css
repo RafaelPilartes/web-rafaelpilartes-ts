@@ -908,3 +908,74 @@ textarea.dash-textarea {
   border: none;
   margin: 0;
 }
+
+/* ---------- Account menu (top bar) ---------- */
+.dash-menu {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-border-visible);
+  box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.6);
+}
+.dash-menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  font-size: 13px;
+  color: var(--dash-text-muted);
+  border-color: var(--dash-border-visible);
+  transition: background var(--dash-transition), color var(--dash-transition);
+}
+.dash-menu-item:hover,
+.dash-menu-item:focus-visible {
+  outline: none;
+  background: var(--dash-surface-hover);
+  color: var(--dash-text);
+}
+.dash-menu-item-danger:hover,
+.dash-menu-item-danger:focus-visible {
+  color: var(--dash-accent-text);
+}
+
+/* ---------- Panel preferences (Configurações) ---------- */
+.dash-density-compact .dash-table th,
+.dash-density-compact .dash-table td {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.dash-reduce-motion *,
+.dash-reduce-motion *::before,
+.dash-reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ---------- AdminModal sizes, discard bar and phone sheet ---------- */
+.dash-modal-overlay { z-index: 60; padding: 24px; }
+.dash-modal-sm { max-width: 420px; }
+.dash-modal-md { max-width: 640px; }
+.dash-modal-lg { max-width: 860px; }
+.dash-modal-header { align-items: flex-start; gap: 16px; }
+.dash-modal-discard {
+  flex-wrap: wrap;
+  background: var(--dash-danger-soft);
+}
+@media (max-width: 639px) {
+  .dash-modal-overlay { padding: 0; align-items: flex-end; }
+  .dash-modal {
+    max-width: none;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .dash-modal-sm { height: auto; border-radius: var(--dash-radius-lg) var(--dash-radius-lg) 0 0; }
+  .dash-modal-footer { flex-wrap: wrap; }
+}
+
+/* Disabled inputs stay on the dark surface (browsers default to light grey). */
+.dash-input:disabled,
+.dash-input[readonly] {
+  background: var(--dash-surface-hover);
+  color: var(--dash-text-muted);
+  cursor: not-allowed;
+}

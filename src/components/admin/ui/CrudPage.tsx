@@ -1,3 +1,4 @@
+import { AdminModal } from './AdminModal'
 import {
   useState,
   useEffect,
@@ -8,8 +9,7 @@ import {
 } from 'react'
 import { DataTable, Column } from '@/components/admin/ui/DataTable'
 import { ConfirmDialog } from '@/components/admin/ui/ConfirmDialog'
-import { Plus, Pencil, Trash2, X } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { Plus, Pencil, Trash2 } from 'lucide-react'
 import { ImageUploader } from '@/components/admin/ui/ImageUploader'
 import { semanticColors } from '@/styles/tokens/palette'
 
@@ -111,71 +111,54 @@ function CrudModalInner<T>({
     setRichValues(rich)
   }, [open, editingId]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Close on Escape
+  // Unsaved changes: any edit inside the form marks it dirty until it reopens.
+  const [dirty, setDirty] = useState(false)
   useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && open) onClose()
-    }
-    document.addEventListener('keydown', handleEscape)
-    return () => document.removeEventListener('keydown', handleEscape)
-  }, [open, onClose])
-
-  // Lock body scroll
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [open])
+    if (open) setDirty(false)
+  }, [open, editingId])
+  const markDirty = () => {
+    if (!dirty) setDirty(true)
+  }
 
   const handleSubmit = async () => {
     // Merge uncontrolled ref values with controlled rich values
     await onSubmit({ ...valuesRef.current, ...richValues })
   }
 
-  const entityName = title.replace(/s$/, '')
 
   // Unique key per session — forces remount of uncontrolled inputs when switching items
   const sessionKey = editingId ?? 'new'
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="dash-modal-overlay"
-          onClick={onClose}
-          style={{ zIndex: 60 }}
-        >
-          {/* Modal */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 8 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 8 }}
-            transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-            className="dash-modal"
-            onClick={e => e.stopPropagation()}
+    <AdminModal
+      open={open}
+      title={editingId ? `Editar · ${title}` : `Novo registo · ${title}`}
+      description={editingId ? 'Altera os campos e guarda.' : 'Preenche os campos e guarda.'}
+      dirty={dirty}
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" onClick={onClose} className="dash-btn dash-btn-secondary dash-btn-sm">
+            Cancelar
+          </button>
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={isCreating}
+            className="dash-btn dash-btn-primary dash-btn-sm"
           >
-            {/* Header */}
-            <div className="dash-modal-header">
-              <h2>{editingId ? `Edit ${entityName}` : `Create ${entityName}`}</h2>
-              <button
-                onClick={onClose}
-                className="dash-btn dash-btn-ghost dash-btn-icon"
-                aria-label="Fechar"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-              {/* Body — key forces remount of all uncontrolled inputs on session change */}
-              <div className="dash-modal-body">
+            {isCreating ? 'A guardar…' : editingId ? 'Guardar' : 'Criar'}
+          </button>
+        </>
+      }
+    >
+              {/* key forces remount of all uncontrolled inputs on session change */}
+              <div>
                 <div
                   key={sessionKey}
                   className="grid grid-cols-1 md:grid-cols-2 gap-5"
+                  onInput={markDirty}
+                  onChange={markDirty}
                 >
                   {fields.map(field => (
                     <div
@@ -190,6 +173,7 @@ function CrudModalInner<T>({
                           value={richValues[field.key] ?? ''}
                           onChange={val => {
                             valuesRef.current[field.key] = val
+                            markDirty()
                             setRichValues(prev => ({
                               ...prev,
                               [field.key]: val
@@ -217,6 +201,7 @@ function CrudModalInner<T>({
                             value={richValues[field.key] ?? semanticColors.accent}
                             onChange={e => {
                               valuesRef.current[field.key] = e.target.value
+                              markDirty()
                               setRichValues(prev => ({
                                 ...prev,
                                 [field.key]: e.target.value
@@ -276,26 +261,7 @@ function CrudModalInner<T>({
                 </div>
               </div>
 
-              {/* Footer */}
-              <div className="dash-modal-footer">
-                <button
-                  onClick={onClose}
-                  className="dash-btn dash-btn-secondary dash-btn-sm"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleSubmit}
-                  disabled={isCreating}
-                  className="dash-btn dash-btn-primary dash-btn-sm"
-                >
-                  {isCreating ? 'Saving...' : editingId ? 'Update' : 'Create'}
-                </button>
-              </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    </AdminModal>
   )
 }
 
@@ -386,7 +352,7 @@ export function CrudPage<T extends { id: string }>({
           }}
           className="dash-btn dash-btn-primary dash-btn-sm"
         >
-          <Plus size={16} /> Add New
+          <Plus size={16} /> Adicionar
         </button>
       </div>
 
@@ -435,9 +401,9 @@ export function CrudPage<T extends { id: string }>({
 
       <ConfirmDialog
         open={!!deleteTarget}
-        title={`Delete ${title.replace(/s$/, '')}`}
-        message="This action cannot be undone. Are you sure?"
-        confirmLabel="Delete"
+        title="Apagar registo"
+        message="Esta ação não pode ser desfeita. Queres mesmo apagar?"
+        confirmLabel="Apagar"
         onConfirm={async () => {
           if (deleteTarget) {
             await onDelete(deleteTarget)

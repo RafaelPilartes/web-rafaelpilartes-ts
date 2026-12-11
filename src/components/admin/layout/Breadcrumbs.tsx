@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ChevronRight, Home } from 'lucide-react'
 
 const routeLabels: Record<string, string> = {
-  admin: 'Dashboard',
+  admin: 'Painel',
   blog: 'Blog',
   new: 'Novo',
   edit: 'Editar',
@@ -17,7 +17,8 @@ const routeLabels: Record<string, string> = {
   customers: 'Clientes',
   qualities: 'Qualidades',
   admins: 'Administradores',
-  settings: 'Configurações'
+  settings: 'Configurações',
+  profile: 'Perfil'
 }
 
 export function Breadcrumbs() {
@@ -34,7 +35,7 @@ export function Breadcrumbs() {
   }, [location.pathname])
 
   return (
-    <nav className="flex items-center gap-1.5 text-sm mb-6">
+    <nav aria-label="Caminho" className="flex min-w-0 items-center gap-1.5 overflow-hidden whitespace-nowrap text-sm">
       <Link
         to="/admin"
         className="flex items-center gap-1 transition-colors"

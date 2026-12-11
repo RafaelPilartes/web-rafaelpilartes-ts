@@ -2,7 +2,11 @@
   "hero": {
     "titleLine1": "Da tua ideia",
     "titleLine2": "ao",
-    "rotating": ["deploy", "produto", "utilizador"],
+    "rotating": [
+      "deploy",
+      "produto",
+      "utilizador"
+    ],
     "role": "Full-Stack Developer",
     "tagline": "Construo aplicações web e mobile, e o backend que as faz funcionar.",
     "tagline2": "Gosto de pegar num problema mal definido e devolver algo simples de usar. Trabalho a partir de Cape Town, com clientes daqui e de fora.",
@@ -37,8 +41,7 @@
   },
   "quality": {
     "subtitle": "o que esperar",
-    "title": "Como trabalho",
-    "description": "Três coisas que vais notar se trabalhares comigo.",
+    "statement": "Vais trabalhar com alguém que percebe o problema antes de abrir o editor, entrega o que prometeu e *não desaparece* depois do lançamento.",
     "cards": [
       {
         "name": "Resolvo o problema certo",
@@ -65,7 +68,9 @@
     "titlePrefix": "O que posso construir para",
     "subtitle": "Do site à app, com o backend que a sustenta.",
     "viewAll": "Ver todos os serviços",
-    "empty": "Serviços em atualização"
+    "empty": "Serviços em atualização",
+    "previewLabel": "Pré-visualização",
+    "stackLabel": "Com que trabalho"
   },
   "projects": {
     "subtitle": "projetos",
@@ -85,34 +90,29 @@
     "title": "O que os clientes dizem"
   },
   "process": {
-    "subtitle": "como eu trabalho",
-    "title": "Meu processo",
-    "description": "Cada projeto segue um fluxo claro, da ideia ao lançamento. Clica num nó para explorar a etapa.",
+    "subtitle": "como trabalho",
+    "title": "Da primeira conversa ao lançamento",
+    "description": "Cinco passos, sempre os mesmos. Sabes em que ponto estamos e o que vem a seguir.",
     "steps": [
       {
         "title": "Descoberta",
-        "date": "Etapa 01",
-        "content": "Entendo o teu negócio, objetivos e requisitos para definir o caminho certo."
+        "content": "Conversamos sobre o negócio, quem vai usar e o que tem de acontecer para o projeto valer a pena."
+      },
+      {
+        "title": "Proposta e arquitetura",
+        "content": "Recebes por escrito o âmbito, o prazo e o preço, com a estrutura técnica pensada antes de começar."
       },
       {
         "title": "Design",
-        "date": "Etapa 02",
-        "content": "Desenho a interface e a arquitetura, focado em UX e escalabilidade."
+        "content": "Desenho os ecrãs principais e validamos juntos antes de escrever uma linha de código."
       },
       {
-        "title": "Desenvolvimento",
-        "date": "Etapa 03",
-        "content": "Construo as funcionalidades e ligo tudo ao backend."
+        "title": "Desenvolvimento com entregas",
+        "content": "Construo por partes e mostro-te cada uma a funcionar, sem esperar pelo fim."
       },
       {
-        "title": "Testes & QA",
-        "date": "Etapa 04",
-        "content": "Valido tudo com testes e correções para garantir qualidade e estabilidade."
-      },
-      {
-        "title": "Deploy & Entrega",
-        "date": "Etapa 05",
-        "content": "Publico em produção e acompanho o lançamento com suporte contínuo."
+        "title": "Lançamento e acompanhamento",
+        "content": "Ponho no ar, sigo os primeiros dias de perto e fico para corrigir e melhorar."
       }
     ]
   },

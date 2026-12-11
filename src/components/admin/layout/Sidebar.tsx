@@ -1,7 +1,6 @@
-import { useState } from 'react'
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useAuthViewModel } from '@/viewModels/auth.viewmodel'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import {
   LayoutDashboard,
@@ -18,13 +17,15 @@ import {
   ChevronLeft,
   ChevronDown,
   Tag,
-  Settings,
-  LogOut
+  Settings
 } from 'lucide-react'
 
 interface SidebarProps {
   collapsed: boolean
   onToggle: () => void
+  /** Drawer state below lg. */
+  mobileOpen: boolean
+  onCloseMobile: () => void
 }
 
 interface NavGroup {
@@ -41,69 +42,61 @@ interface NavItem {
 
 const navigation: NavGroup[] = [
   {
-    label: 'Overview',
-    items: [{ icon: LayoutDashboard, label: 'Dashboard', path: '/admin' }]
+    label: 'Geral',
+    items: [{ icon: LayoutDashboard, label: 'Painel', path: '/admin' }]
   },
   {
     label: 'Blog',
     items: [
       {
         icon: FileText,
-        label: 'Posts',
+        label: 'Artigos',
         path: '/admin/blog',
         children: [
-          { label: 'All Posts', path: '/admin/blog' },
-          { label: 'New Post', path: '/admin/blog/new' }
+          { label: 'Todos os artigos', path: '/admin/blog' },
+          { label: 'Novo artigo', path: '/admin/blog/new' }
         ]
       },
-      { icon: Tag, label: 'Categories', path: '/admin/categories' }
+      { icon: Tag, label: 'Categorias', path: '/admin/categories' }
     ]
   },
   {
-    label: 'Portfolio',
+    label: 'Portefólio',
     items: [
-      { icon: FolderOpen, label: 'Projects', path: '/admin/projects' },
-      { icon: Code2, label: 'Technologies', path: '/admin/technologies' },
-      { icon: Award, label: 'Certificates', path: '/admin/certificates' },
-      { icon: Briefcase, label: 'Experiences', path: '/admin/experiences' }
+      { icon: FolderOpen, label: 'Projetos', path: '/admin/projects' },
+      { icon: Code2, label: 'Tecnologias', path: '/admin/technologies' },
+      { icon: Award, label: 'Certificados', path: '/admin/certificates' },
+      { icon: Briefcase, label: 'Experiências', path: '/admin/experiences' }
     ]
   },
   {
-    label: 'Content',
+    label: 'Conteúdo',
     items: [
-      { icon: Wrench, label: 'Services', path: '/admin/services' },
+      { icon: Wrench, label: 'Serviços', path: '/admin/services' },
       {
         icon: MessageSquare,
-        label: 'Testimonials',
+        label: 'Testemunhos',
         path: '/admin/testimonials'
       },
-      { icon: Users, label: 'Customers', path: '/admin/customers' },
-      { icon: Star, label: 'Qualities', path: '/admin/qualities' }
+      { icon: Users, label: 'Clientes', path: '/admin/customers' },
+      { icon: Star, label: 'Qualidades', path: '/admin/qualities' }
     ]
   },
   {
-    label: 'System',
+    label: 'Sistema',
     items: [
-      { icon: Shield, label: 'Admins', path: '/admin/admins' },
-      { icon: Settings, label: 'Settings', path: '/admin/settings' }
+      { icon: Shield, label: 'Administradores', path: '/admin/admins' },
+      { icon: Settings, label: 'Configurações', path: '/admin/settings' }
     ]
   }
 ]
 
-export function Sidebar({ collapsed, onToggle }: SidebarProps) {
+export function Sidebar({ collapsed: collapsedPreference, onToggle, mobileOpen, onCloseMobile }: SidebarProps) {
   const location = useLocation()
-  const navigate = useNavigate()
-  const { useCurrentUser, logout } = useAuthViewModel()
-  const { data: user } = useCurrentUser()
   const [expandedMenus, setExpandedMenus] = useState<string[]>([])
-
-  const handleLogout = async () => {
-    await logout()
-    navigate('/admin/login', { replace: true })
-  }
-
-  const email = user?.email ?? ''
-  const initials = email ? email.slice(0, 2).toUpperCase() : 'RP'
+  const isDesktop = useIsDesktop()
+  // The drawer on small screens always shows labels.
+  const collapsed = isDesktop && collapsedPreference
 
   const toggleMenu = (path: string) => {
     setExpandedMenus(prev =>
@@ -117,8 +110,19 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
   }
 
   return (
+    <>
+    {/* Drawer backdrop (below lg) */}
+    {mobileOpen && (
+      <button
+        type="button"
+        aria-label="Fechar o menu"
+        onClick={onCloseMobile}
+        className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
+      />
+    )}
     <aside
-      className="fixed left-0 top-0 h-screen z-40 flex flex-col dash-scroll"
+      aria-label="Navegação do painel"
+      className={`fixed left-0 top-0 z-50 flex h-screen max-w-[85vw] flex-col dash-scroll transition-transform duration-200 lg:z-40 lg:translate-x-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}
       style={{
         width: collapsed
           ? 'var(--dash-sidebar-collapsed)'
@@ -131,9 +135,9 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
       {/* Collapse toggle — discreet button on the sidebar edge */}
       <button
         onClick={onToggle}
-        className="dash-collapse-toggle"
-        title={collapsed ? 'Expand' : 'Collapse'}
-        aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        className="dash-collapse-toggle !hidden lg:!flex"
+        title={collapsed ? 'Expandir' : 'Recolher'}
+        aria-label={collapsed ? 'Expandir a barra lateral' : 'Recolher a barra lateral'}
       >
         <ChevronLeft
           size={14}
@@ -265,53 +269,20 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
         ))}
       </nav>
 
-      {/* Account */}
-      <div
-        className="px-3 py-3 shrink-0"
-        style={{ borderTop: '1px solid var(--dash-border-visible)' }}
-      >
-        {collapsed ? (
-          <div className="flex flex-col items-center gap-1">
-            <div className="dash-avatar" title={email}>
-              {initials}
-            </div>
-            <button
-              onClick={handleLogout}
-              className="dash-nav-item justify-center"
-              title="Sign out"
-              aria-label="Sign out"
-            >
-              <LogOut size={18} />
-            </button>
-          </div>
-        ) : (
-          <div className="dash-sidebar-account">
-            <div className="dash-avatar">{initials}</div>
-            <div className="flex-1 min-w-0">
-              <p
-                className="text-sm font-medium truncate"
-                style={{ color: 'var(--dash-text)' }}
-              >
-                Admin
-              </p>
-              <p
-                className="text-xs truncate"
-                style={{ color: 'var(--dash-text-muted)' }}
-              >
-                {email || '—'}
-              </p>
-            </div>
-            <button
-              onClick={handleLogout}
-              className="dash-btn dash-btn-ghost dash-btn-icon dash-btn-sm"
-              title="Sign out"
-              aria-label="Sign out"
-            >
-              <LogOut size={16} />
-            </button>
-          </div>
-        )}
-      </div>
     </aside>
+    </>
   )
+}
+
+/** True from the lg breakpoint (1024px) up. */
+function useIsDesktop() {
+  const query = '(min-width: 1024px)'
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const media = window.matchMedia(query)
+    const onChange = () => setMatches(media.matches)
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+  return matches
 }
