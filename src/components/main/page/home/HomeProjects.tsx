@@ -83,14 +83,14 @@ export const HomeProjects = () => {
         title={t('projects.sectionTitle')}
       />
 
-      <div className="mt-10 flex flex-col gap-x-10 lg:flex-row">
+      <div className="mt-2 flex flex-col gap-x-10 lg:flex-row">
         <div className="mb-10 flex flex-1 flex-col gap-y-12 lg:mb-0">
           {/* Text */}
           <div className="flex-1">
-            <h3 className="h2 leading-tight text-accent-text">
+            <h3 className="h2 !leading-tight text-accent-text">
               {t('projects.heading')}
             </h3>
-            <p className="mb-6 mt-6 max-w-lg">{t('projects.description')}</p>
+            <p className="mb-6 mt-4 max-w-lg !leading-relaxed">{t('projects.description')}</p>
             <ButtonBase onClick={() => navigate('/works')}>
               {t('projects.viewAll')}
             </ButtonBase>
