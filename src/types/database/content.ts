@@ -67,3 +67,46 @@ export interface BlogPostProps {
   created_at?: Date
   updated_at?: Date
 }
+
+export interface DesignColor {
+  name: string
+  hex: string
+}
+
+export interface DesignTypeface {
+  role: string
+  family: string
+}
+
+export interface DesignApplication {
+  url: string
+  caption?: string
+}
+
+export interface DesignWorkProps {
+  id?: string
+  slug: string
+  title: string
+  title_pt?: string | null
+  client_name?: string | null
+  year?: number | null
+  category?: string | null
+  summary?: string | null
+  summary_pt?: string | null
+  cover_url?: string | null
+  brief?: string | null
+  brief_pt?: string | null
+  inspiration?: string | null
+  inspiration_pt?: string | null
+  inspiration_images?: string[]
+  logo_svg?: string | null
+  construction_notes?: string | null
+  construction_notes_pt?: string | null
+  palette?: DesignColor[]
+  typography?: DesignTypeface[]
+  applications?: DesignApplication[]
+  is_published?: boolean
+  sort_order?: number
+  created_at?: Date
+  updated_at?: Date
+}

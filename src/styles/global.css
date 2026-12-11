@@ -23,8 +23,29 @@
   }
 }
 
+/* Space taken by the fixed side nav (xl+: a pill at right 2vw, 4rem wide).
+   Below xl the nav is a bottom bar, so nothing is reserved on the side. */
+:root {
+  --nav-safe: 0px;
+}
+@media (min-width: 1200px) {
+  :root {
+    --nav-safe: calc(2vw + 4rem + 1.25rem);
+  }
+}
+
 .container {
   @apply mx-auto w-full max-w-[1200px] px-6;
+}
+/* xl+: keep section content clear of the side nav. The right padding only
+   grows when the viewport margin is smaller than the nav, and the left side
+   gets a lighter share so the content stays centred-looking. */
+@media (min-width: 1200px) {
+  .container {
+    --safe-right: max(1.5rem, calc(var(--nav-safe) - (100vw - 1200px) / 2));
+    padding-right: var(--safe-right);
+    padding-left: max(1.5rem, calc(var(--safe-right) * 0.6));
+  }
 }
 
 *::-webkit-scrollbar {
@@ -114,4 +135,43 @@
 .swiper-button-next:after,
 .swiper-rtl .swiper-button-prev:after {
   color: rgb(var(--color-accent-text));
+}
+
+/* ── Home hero in depth ─────────────────────────────────────────────
+   --px/--py come from usePointerParallax ([-1, 1]); with touch or
+   reduced motion they stay 0 and the light rests at its default spot. */
+.hero-depth {
+  --px: 0;
+  --py: 0;
+  --lx: 72%;
+  --ly: 38%;
+  background: rgb(var(--color-canvas));
+}
+.hero-backdrop {
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -9px), 0);
+  will-change: transform;
+}
+.hero-light {
+  background:
+    radial-gradient(520px circle at var(--lx) var(--ly), rgb(var(--color-accent) / 0.2), transparent 65%),
+    linear-gradient(90deg, rgb(var(--color-canvas) / 0.92) 0%, rgb(var(--color-canvas) / 0.55) 38%, transparent 62%);
+}
+.hero-halo {
+  background: radial-gradient(closest-side, rgb(var(--color-accent-deep) / 0.75), transparent);
+  filter: blur(40px);
+  transform: translate3d(calc(var(--px) * 6px), calc(var(--py) * 4px), 0);
+}
+.hero-subject {
+  transform: translate3d(calc(var(--px) * 12px), calc(var(--py) * 7px), 0);
+  will-change: transform;
+}
+@media (max-width: 767px) {
+  .hero-light {
+    background:
+      radial-gradient(420px circle at 50% 78%, rgb(var(--color-accent) / 0.22), transparent 65%),
+      linear-gradient(180deg, rgb(var(--color-canvas) / 0.85) 0%, rgb(var(--color-canvas) / 0.35) 45%, transparent 70%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-backdrop, .hero-halo, .hero-subject { transform: none; will-change: auto; }
 }

@@ -4,11 +4,13 @@ import {
   HiRectangleGroup,
   HiViewColumns,
   HiDocumentText,
-  HiEnvelope
+  HiEnvelope,
+  HiPaintBrush
 } from 'react-icons/hi2'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { routsNameMain } from '../../data/routsName'
+import { useHasPublishedDesign } from '@/viewModels/design-work.viewmodel'
 
 interface navDataInterface {
   name: string
@@ -19,12 +21,15 @@ interface navDataInterface {
 const Nav = () => {
   const { pathname } = useLocation()
   const { t } = useTranslation('nav')
+  const hasDesign = useHasPublishedDesign()
 
   const navData: navDataInterface[] = [
     { name: t('home'), path: routsNameMain.home, icon: <HiHome /> },
     { name: t('about'), path: routsNameMain.about, icon: <HiUser /> },
     { name: t('services'), path: routsNameMain.services, icon: <HiRectangleGroup /> },
     { name: t('works'), path: routsNameMain.works, icon: <HiViewColumns /> },
+    // The design link only shows once at least one design work is published.
+    ...(hasDesign ? [{ name: t('design'), path: routsNameMain.design, icon: <HiPaintBrush /> }] : []),
     { name: t('blog'), path: routsNameMain.blog, icon: <HiDocumentText /> },
     { name: t('contacts'), path: routsNameMain.contacts, icon: <HiEnvelope /> }
   ]

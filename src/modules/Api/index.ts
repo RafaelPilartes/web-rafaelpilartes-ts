@@ -12,6 +12,7 @@ import { IServiceRepository } from '@/core/interfaces/IServiceRepository'
 import { ITestimonialRepository } from '@/core/interfaces/ITestimonialRepository'
 import { ICustomerRepository } from '@/core/interfaces/ICustomerRepository'
 import { IQualityRepository } from '@/core/interfaces/IQualityRepository'
+import { IDesignWorkRepository } from '@/core/interfaces/IDesignWorkRepository'
 import { IDashboardRepository } from '@/core/interfaces/IDashboardRepository'
 import { IAccountRepository } from '@/core/interfaces/IAccountRepository'
 
@@ -30,6 +31,7 @@ import { SupabaseServiceDAO } from './supabase/SupabaseServiceDAO'
 import { SupabaseTestimonialDAO } from './supabase/SupabaseTestimonialDAO'
 import { SupabaseCustomerDAO } from './supabase/SupabaseCustomerDAO'
 import { SupabaseQualityDAO } from './supabase/SupabaseQualityDAO'
+import { SupabaseDesignWorkDAO } from './supabase/SupabaseDesignWorkDAO'
 import { SupabaseDashboardDAO } from './supabase/SupabaseDashboardDAO'
 import { SupabaseAccountDAO } from './supabase/SupabaseAccountDAO'
 
@@ -99,6 +101,11 @@ class ApiFactory {
 
   get qualities(): IQualityRepository {
     return new SupabaseQualityDAO()
+  }
+
+  // Designer side: brand / identity case studies
+  get designWorks(): IDesignWorkRepository {
+    return new SupabaseDesignWorkDAO()
   }
 
   // Dashboard (aggregated read-only numbers)

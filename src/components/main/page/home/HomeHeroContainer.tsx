@@ -1,44 +1,61 @@
+import { useRef } from 'react'
 import HomeContentText from './HomeContentText'
-import HomeCodeWindow from './HomeCodeWindow'
+import { usePointerParallax } from '@/lib/hooks/usePointerParallax'
 import ParticlesContainer from '../../ParticlesContainer'
 
+/**
+ * Hero in depth: a studio backdrop, a wine light that follows the pointer and
+ * the cut-out portrait in front, each moving a few pixels in opposite
+ * directions. The portrait is solid (no blend modes or masks on the person).
+ * - < md: portrait sits below the text.
+ * - md: portrait drops to the bottom-right corner, beside the text.
+ * - lg+: portrait fills the right half, anchored to the bottom.
+ */
 export const HomeHeroContainer = () => {
+  const heroRef = useRef<HTMLElement>(null)
+  usePointerParallax(heroRef)
+
   return (
-    <section
-      id="home"
-      className="relative flex min-h-screen w-full items-center overflow-hidden"
-    >
-      {/* Dotted grid */}
-      <div className="hero-grid pointer-events-none absolute inset-0 opacity-50" />
+    <section ref={heroRef} id="home" className="hero-depth relative w-full overflow-hidden md:min-h-screen">
+      {/* Backdrop (slightly oversized so the offset never shows an edge) */}
+      <div aria-hidden="true" className="hero-backdrop pointer-events-none absolute -inset-[4%]">
+        <img
+          src="/images/hero/backdrop.webp"
+          srcSet="/images/hero/backdrop-960w.webp 960w, /images/hero/backdrop.webp 1920w"
+          sizes="100vw"
+          alt=""
+          className="h-full w-full object-cover"
+        />
+      </div>
+      <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 opacity-40" />
+
+      {/* Wine light that follows the pointer */}
+      <div aria-hidden="true" className="hero-light pointer-events-none absolute inset-0" />
 
       {/* Accent glow */}
       <div className="pointer-events-none absolute -right-20 top-1/4 h-[500px] w-[500px] rounded-full bg-accent/20 blur-[150px]" />
 
-      {/* Particles */}
+      {/* Particles (behind the portrait layers) */}
       <ParticlesContainer />
 
-      {/* Avatar fallback for small screens (right column hidden) */}
-      <img
-        src="/rafaelPilarte.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 -bottom-24 z-0 h-[560px] w-auto -translate-x-1/2 select-none object-contain opacity-35 mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black,transparent)] sm:h-[720px] md:h-[860px] lg:hidden"
-      />
-
-      <div className="container relative z-10 mx-auto grid grid-cols-1 items-center gap-14 py-28 lg:grid-cols-2">
-        {/* Text */}
-        <HomeContentText />
-
-        {/* Code window + dimmed avatar */}
-        <div className="pointer-events-none relative hidden justify-center lg:flex">
-          <img
-            src="/rafaelPilarte.png"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-60 right-0 h-[820px] w-auto select-none object-contain opacity-70 mix-blend-luminosity [mask-image:linear-gradient(to_bottom,black,transparent)]"
-          />
-          <HomeCodeWindow />
+      <div className="container relative z-10 mx-auto flex items-center pb-6 pt-28 md:min-h-screen md:pb-40 lg:pb-28">
+        <div className="w-full md:max-w-[60%] lg:max-w-[50%]">
+          <HomeContentText />
         </div>
+      </div>
+
+      {/* Portrait */}
+      <div className="hero-portrait pointer-events-none relative z-[5] mx-auto w-[min(86vw,420px)] md:absolute md:bottom-0 md:right-[var(--nav-safe)] md:mx-0 md:w-[42vw] lg:w-[min(44vw,600px)] xl:w-[min(40vw,660px)]">
+        <div aria-hidden="true" className="hero-halo absolute inset-x-[8%] bottom-[10%] top-[6%] rounded-full" />
+        <img
+          src="/images/hero/rafael-cutout-1100w.webp"
+          srcSet="/images/hero/rafael-cutout-680w.webp 680w, /images/hero/rafael-cutout-1100w.webp 1100w"
+          sizes="(min-width: 960px) 44vw, (min-width: 768px) 42vw, 86vw"
+          width={1100}
+          height={1398}
+          alt="Rafael Pilartes"
+          className="hero-subject relative block h-auto w-full select-none"
+        />
       </div>
 
       {/* Scroll indicator */}
@@ -48,6 +65,9 @@ export const HomeHeroContainer = () => {
         </span>
         <span className="h-10 w-px bg-gradient-to-b from-accent to-transparent" />
       </div>
+
+      {/* Blend the bottom of the hero into the next section */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[6] h-24 bg-gradient-to-t from-canvas to-transparent" />
     </section>
   )
 }

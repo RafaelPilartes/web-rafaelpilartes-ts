@@ -59,7 +59,7 @@ export default function HomeContentText() {
   }
 
   return (
-    <div className="flex flex-col gap-6 text-center xl:text-left">
+    <div className="flex flex-col gap-6 text-center md:text-left">
       {/* JSX-style eyebrow */}
       <motion.p
         {...fadeUp}
@@ -71,6 +71,7 @@ export default function HomeContentText() {
         <span className="text-[#79c0ff]">stack</span>
         <span className="text-white/55">=</span>
         <span className="text-[#7ee787]">"full-stack"</span>{' '}
+        <span className="text-[#79c0ff]">design</span>{' '}
         <span className="text-[#79c0ff]">available</span>
         <span className="text-white/55">{' />'}</span>
       </motion.p>
@@ -94,21 +95,20 @@ export default function HomeContentText() {
         </span>
       </motion.h1>
 
-      {/* Tagline (two paragraphs) */}
+      {/* Tagline */}
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="mx-auto flex max-w-lg flex-col gap-3 text-base text-white/60 xl:mx-0"
+        className="mx-auto flex max-w-lg flex-col gap-3 text-base text-white/60 md:mx-0"
       >
         <p className="!leading-relaxed">{t('hero.tagline')}</p>
-        <p className="!leading-relaxed">{t('hero.tagline2')}</p>
       </motion.div>
 
       {/* Pills */}
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.5, delay: 0.15 }}
-        className="flex flex-wrap justify-center gap-3 xl:justify-start"
+        className="flex flex-wrap justify-center gap-3 md:justify-start"
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 font-mono text-sm text-white/70">
           <TbCode className="text-accent-text" />
@@ -118,20 +118,13 @@ export default function HomeContentText() {
           <TbMapPin className="text-accent-text" />
           Cape Town
         </span>
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 font-mono text-sm text-white/70">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-          </span>
-          {t('hero.status')}
-        </span>
       </motion.div>
 
       {/* Actions */}
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="mt-2 flex flex-col items-center gap-5 sm:flex-row xl:justify-start"
+        className="mt-2 flex flex-col items-center gap-5 sm:flex-row sm:justify-center md:justify-start"
       >
         <ButtonBase className="w-max shadow-button" onClick={handleContact}>
           {t('hero.contactCta')}
@@ -151,7 +144,7 @@ export default function HomeContentText() {
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.5, delay: 0.25 }}
-        className="mt-2 flex items-center justify-center gap-5 text-xl text-white/40 xl:justify-start"
+        className="mt-2 flex items-center justify-center gap-5 text-xl text-white/40 md:justify-start"
       >
         {socials.map(social => (
           <a
