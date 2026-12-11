@@ -127,7 +127,7 @@ export const DesignCase = ({ work, blocks }: { work: DesignWorkEntity; blocks: D
             aria-label={label}
             className={cn('case-band scroll-mt-0', tone === 'light' ? 'case-light' : 'case-dark', block.type === 'cover' && 'pt-16')}
           >
-            <div className="container py-20 lg:py-28">
+            <div className={cn('container py-20 lg:py-28', block.type === 'cover' && 'lg:pb-16')}>
               <div className="case-content">
                 <ToneProvider value={tone}>
                   <Block block={block} work={work} isPt={isPt} label={label} tone={tone} />

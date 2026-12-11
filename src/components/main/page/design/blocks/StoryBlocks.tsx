@@ -28,6 +28,7 @@ export const CoverBlock = ({ block, work, isPt }: BlockProps) => {
   const image = blockString(data, 'image')
   const background = blockString(data, 'background')
   const graphic = blockString(data, 'graphic_svg')
+  const application = blockString(data, 'application')
 
   return (
     <div className="flex flex-col gap-8">
@@ -52,6 +53,7 @@ export const CoverBlock = ({ block, work, isPt }: BlockProps) => {
           </dl>
         </div>
         {(logo || logoImage || image) && (
+          <div className="relative">
           <div
             className="relative flex aspect-[4/3] max-h-[calc(100svh-16rem)] w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10"
             style={{ background: background || 'rgb(var(--color-surface))' }}
@@ -66,6 +68,15 @@ export const CoverBlock = ({ block, work, isPt }: BlockProps) => {
             ) : (
               <img src={image} alt={blockText(data, 'image_alt', isPt)} className="h-full w-full object-cover" />
             )}
+          </div>
+          {/* One application of the brand, overlapping the panel corner. */}
+          {application && (
+            <img
+              src={application}
+              alt={blockText(data, 'application_alt', isPt)}
+              className="absolute -bottom-6 -left-6 hidden w-[38%] rounded-xl border border-white/15 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.6)] sm:block"
+            />
+          )}
           </div>
         )}
       </div>
