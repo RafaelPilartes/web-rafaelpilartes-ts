@@ -7,6 +7,7 @@ import { BeforeAfterSlider } from '../BeforeAfterSlider'
 import { ConstructionDrawing } from '../ConstructionDrawing'
 import { blockString, blockText } from '@/lib/design/blocks'
 import { pickLocalized } from '@/lib/design/localize'
+import { cn } from '@/lib/tailwind-merge'
 import { usePublishedDesignWorks } from '@/viewModels/design-work.viewmodel'
 import { BlockHeading, BlockProps, Caption, Prose } from './shared'
 
@@ -60,11 +61,11 @@ export const CoverBlock = ({ block, work, isPt }: BlockProps) => {
           >
             {graphic && <SafeSvg markup={graphic} className="pointer-events-none absolute inset-0 [&>svg]:h-full [&>svg]:w-full" />}
             {logo ? (
-              <div className="relative h-[62%] w-[62%]">
+              <div className={cn('relative h-[62%] w-[62%]', application && 'h-[54%] w-[54%] translate-x-[10%] -translate-y-[6%]')}>
                 <LogoConstruction svg={logo} label={title} />
               </div>
             ) : logoImage ? (
-              <img src={logoImage} alt={title} className="relative max-h-[58%] max-w-[62%] object-contain" />
+              <img src={logoImage} alt={title} className={cn('relative max-h-[58%] max-w-[62%] object-contain', application && 'max-h-[50%] max-w-[54%] translate-x-[10%] -translate-y-[6%]')} />
             ) : (
               <img src={image} alt={blockText(data, 'image_alt', isPt)} className="h-full w-full object-cover" />
             )}
