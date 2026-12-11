@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { ExternalLink, Menu } from 'lucide-react'
 import { useAuthViewModel } from '@/viewModels/auth.viewmodel'
+import { useAccountViewModel } from '@/viewModels/account.viewmodel'
 import { Breadcrumbs } from './Breadcrumbs'
 import { UserMenu } from './UserMenu'
 
@@ -14,6 +15,7 @@ export function Topbar({ onOpenSidebar }: TopbarProps) {
   const navigate = useNavigate()
   const { useCurrentUser, logout } = useAuthViewModel()
   const { data: user } = useCurrentUser()
+  const { profile } = useAccountViewModel()
 
   const handleSignOut = async () => {
     await logout()
@@ -54,9 +56,9 @@ export function Topbar({ onOpenSidebar }: TopbarProps) {
           Ver site <ExternalLink size={14} aria-hidden />
         </a>
         <UserMenu
-          name={user?.user_metadata?.name}
+          name={profile.data?.name || user?.user_metadata?.name}
           email={user?.email}
-          avatarUrl={user?.user_metadata?.avatar_url}
+          avatarUrl={profile.data?.avatarUrl || user?.user_metadata?.avatar_url}
           onSignOut={handleSignOut}
         />
       </div>

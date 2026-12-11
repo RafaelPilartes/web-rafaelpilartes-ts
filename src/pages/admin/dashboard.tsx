@@ -12,7 +12,7 @@ import {
   type LucideIcon
 } from 'lucide-react'
 import { useDashboardViewModel } from '@/viewModels/dashboard.viewmodel'
-import { useAuthViewModel } from '@/viewModels/auth.viewmodel'
+import { useAccountViewModel } from '@/viewModels/account.viewmodel'
 import { DashboardActivity } from '@/core/entities/DashboardSummaryEntity'
 
 const dateFormatter = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -84,11 +84,10 @@ function DashboardSkeleton() {
 
 export default function AdminDashboardPage() {
   const { summary } = useDashboardViewModel()
-  const { useCurrentUser } = useAuthViewModel()
-  const { data: user } = useCurrentUser()
+  const { profile } = useAccountViewModel()
   const { data, isLoading, isError, refetch, isFetching } = summary
 
-  const firstName = (user?.user_metadata?.name as string | undefined)?.split(' ')[0]
+  const firstName = profile.data?.name?.split(' ')[0]
   const today = new Intl.DateTimeFormat('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
 
   return (

@@ -63,6 +63,7 @@ const QualitiesPage = React.lazy(
 )
 const AdminsPage = React.lazy(() => import('@/pages/admin/admins/index'))
 const SettingsPage = React.lazy(() => import('@/pages/admin/settings'))
+const ProfilePage = React.lazy(() => import('@/pages/admin/profile'))
 
 function AdminLoading() {
   return (
@@ -332,6 +333,14 @@ export function Router() {
             element={
               <React.Suspense fallback={<AdminLoading />}>
                 <SettingsPage />
+              </React.Suspense>
+            }
+          />
+          <Route
+            path="profile"
+            element={
+              <React.Suspense fallback={<AdminLoading />}>
+                <ProfilePage />
               </React.Suspense>
             }
           />
