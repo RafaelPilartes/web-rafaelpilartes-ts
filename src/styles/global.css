@@ -37,6 +37,16 @@
 .container {
   @apply mx-auto w-full max-w-[1200px] px-6;
 }
+/* xl+: keep section content clear of the side nav. The right padding only
+   grows when the viewport margin is smaller than the nav, and the left side
+   gets a lighter share so the content stays centred-looking. */
+@media (min-width: 1200px) {
+  .container {
+    --safe-right: max(1.5rem, calc(var(--nav-safe) - (100vw - 1200px) / 2));
+    padding-right: var(--safe-right);
+    padding-left: max(1.5rem, calc(var(--safe-right) * 0.6));
+  }
+}
 
 *::-webkit-scrollbar {
   width: 8px;
