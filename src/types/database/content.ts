@@ -86,6 +86,11 @@ export interface DesignApplication {
 /** Category of a design work: filters /design and picks the preset of blocks. */
 export type DesignWorkKind = 'identity' | 'logo' | 'logo_redraw' | 'rebrand' | 'social'
 
+/** Sector a project or design work belongs to (home orbit). */
+export type Sector = 'recruitment' | 'mobility' | 'security' | 'education' | 'health' | 'commerce' | 'media' | 'tourism' | 'events' | 'food' | 'community' | 'accessibility'
+
+export const SECTORS: Sector[] = ['recruitment', 'mobility', 'security', 'education', 'health', 'commerce', 'media', 'tourism', 'events', 'food', 'community', 'accessibility']
+
 export const DESIGN_WORK_KINDS: DesignWorkKind[] = ['identity', 'logo', 'logo_redraw', 'rebrand', 'social']
 
 export type DesignBlockType =
@@ -124,6 +129,7 @@ export interface DesignWorkProps {
   id?: string
   slug: string
   kind?: DesignWorkKind
+  sector?: Sector | null
   title: string
   title_pt?: string | null
   client_name?: string | null

@@ -4,6 +4,7 @@ import {
   DesignColor,
   DesignTypeface,
   DesignWorkKind,
+  Sector,
   DesignWorkProps
 } from '@/types/database/content'
 
@@ -11,6 +12,7 @@ import {
 export class DesignWorkEntity extends BaseEntity {
   public readonly slug: string
   public readonly kind: DesignWorkKind
+  public readonly sector: Sector | null
   public readonly title: string
   public readonly title_pt: string | null
   public readonly client_name: string | null
@@ -37,6 +39,7 @@ export class DesignWorkEntity extends BaseEntity {
     super(props.id ?? '', props.created_at, props.updated_at)
     this.slug = props.slug
     this.kind = props.kind ?? 'identity'
+    this.sector = props.sector ?? null
     this.title = props.title
     this.title_pt = props.title_pt ?? null
     this.client_name = props.client_name ?? null

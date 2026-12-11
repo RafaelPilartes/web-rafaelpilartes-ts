@@ -8,9 +8,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 /**
  * Radial orbital timeline (restored from e50cc88^, same orbit, auto-rotation,
- * pulse and click-to-open card). Round 4 repurposes the card for the home
- * "Stack and tools": what each technology is used for, the projects on the
- * site that use it (with links) and the technologies it was used with.
+ * pulse and click-to-open card). On the home it shows "Sectors I have worked
+ * in": each card lists the real projects and design works of that sector,
+ * with links, and the nearby sectors.
  */
 export interface TimelineItem {
   id: number
@@ -23,13 +23,13 @@ export interface TimelineItem {
   relatedIds: number[]
   /** Glow size around the node (0-100). */
   energy: number
-  projects?: { label: string; href: string }[]
+  /** Link groups shown in the card (e.g. Projects, Design). */
+  groups?: { title: string; items: { label: string; href: string }[] }[]
 }
 
 export interface TimelineLabels {
   related: string
-  projects: string
-  noProjects: string
+  empty: string
 }
 
 interface RadialOrbitalTimelineProps {
@@ -38,7 +38,7 @@ interface RadialOrbitalTimelineProps {
   labels?: TimelineLabels
 }
 
-const DEFAULT_LABELS: TimelineLabels = { related: 'Connected nodes', projects: 'Projects', noProjects: 'No published project yet.' }
+const DEFAULT_LABELS: TimelineLabels = { related: 'Connected nodes', empty: 'Nothing published yet.' }
 
 export default function RadialOrbitalTimeline({ timelineData, center, labels = DEFAULT_LABELS }: RadialOrbitalTimelineProps) {
   const reduceMotion = useReducedMotion()
@@ -195,27 +195,31 @@ export default function RadialOrbitalTimeline({ timelineData, center, labels = D
                       <CardTitle className="mt-2 text-sm text-white">{item.title}</CardTitle>
                     </CardHeader>
                     <CardContent className="text-xs text-white/80">
-                      <p className="leading-relaxed">{item.content}</p>
+                      {item.content && <p className="mb-4 leading-relaxed">{item.content}</p>}
 
-                      <div className="mt-4 border-t border-white/10 pt-3">
-                        <div className="mb-2 flex items-center">
-                          <FolderGit2 size={10} className="mr-1 text-white/70" />
-                          <h4 className="text-xs font-medium uppercase tracking-wider text-white/70">{labels.projects}</h4>
-                        </div>
-                        {item.projects && item.projects.length > 0 ? (
-                          <ul className="flex flex-col gap-1">
-                            {item.projects.map(project => (
-                              <li key={project.href}>
-                                <RouterLink to={project.href} className="inline-flex items-center gap-1 text-white hover:text-accent-text">
-                                  {project.label} <ArrowUpRight size={10} />
-                                </RouterLink>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <p className="text-white/50">{labels.noProjects}</p>
-                        )}
-                      </div>
+                      {item.groups && item.groups.some(group => group.items.length > 0) ? (
+                        item.groups
+                          .filter(group => group.items.length > 0)
+                          .map(group => (
+                            <div key={group.title} className="mt-4 border-t border-white/10 pt-3 first:mt-0 first:border-t-0 first:pt-0">
+                              <div className="mb-2 flex items-center">
+                                <FolderGit2 size={10} className="mr-1 text-white/70" />
+                                <h4 className="text-xs font-medium uppercase tracking-wider text-white/70">{group.title}</h4>
+                              </div>
+                              <ul className="flex flex-col gap-1">
+                                {group.items.map(link => (
+                                  <li key={link.href}>
+                                    <RouterLink to={link.href} className="inline-flex items-center gap-1 text-white hover:text-accent-text">
+                                      {link.label} <ArrowUpRight size={10} />
+                                    </RouterLink>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))
+                      ) : (
+                        labels.empty && <p className="text-white/50">{labels.empty}</p>
+                      )}
 
                       {item.relatedIds.length > 0 && (
                         <div className="mt-4 border-t border-white/10 pt-3">

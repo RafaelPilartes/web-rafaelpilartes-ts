@@ -141,56 +141,28 @@
     "seeAll": "Ver o blog todo",
     "read": "Ler artigo"
   },
-  "stack": {
-    "subtitle": "stack",
-    "title": "Stack e ferramentas",
-    "description": "O que uso no dia a dia. Clica numa tecnologia para ver para que a uso e em que projetos do site entrou.",
-    "projects": "Projetos no site",
-    "related": "Usada com",
-    "noProjects": "Ainda não há projeto publicado no site com esta tecnologia.",
-    "projectCount_one": "{{count}} projeto",
-    "projectCount_other": "{{count}} projetos",
-    "items": {
-      "reactNative": {
-        "category": "Mobile",
-        "use": "Apps Android e iOS com o mesmo código, quase sempre com Expo. É a minha escolha para apps de clientes e de estafetas."
-      },
-      "react": {
-        "category": "Frontend",
-        "use": "Sites, painéis de administração e plataformas web. Uso-o com TypeScript e camadas bem separadas."
-      },
-      "node": {
-        "category": "Backend",
-        "use": "APIs e serviços que ficam por trás das apps, por exemplo com Fastify."
-      },
-      "supabase": {
-        "category": "Backend",
-        "use": "Base de dados Postgres, autenticação, armazenamento e Edge Functions, com RLS em todas as tabelas."
-      },
-      "firebase": {
-        "category": "Backend",
-        "use": "Dados em tempo real e notificações push, quando a app precisa de reagir no momento."
-      },
-      "mongodb": {
-        "category": "Base de dados",
-        "use": "Documentos flexíveis, para dados que mudam de forma com frequência."
-      },
-      "sql": {
-        "category": "Base de dados",
-        "use": "Esquemas relacionais em Postgres e MySQL, com migrações versionadas; Prisma quando o projeto é em Node."
-      },
-      "php": {
-        "category": "Backend",
-        "use": "Sites e sistemas que já vivem em PHP, incluindo WordPress."
-      },
-      "python": {
-        "category": "Automação",
-        "use": "Scripts, tratamento de dados e automações à volta dos projetos."
-      },
-      "figma": {
-        "category": "Design",
-        "use": "Interfaces, protótipos e identidades visuais antes de escrever código."
-      }
+  "sectors": {
+    "subtitle": "sectores",
+    "title": "Sectores onde já trabalhei",
+    "description": "Clica num sector para ver os projetos e os trabalhos de design que fiz nele.",
+    "projects": "Projetos",
+    "design": "Design",
+    "related": "Sectores próximos",
+    "count_one": "{{count}} trabalho",
+    "count_other": "{{count}} trabalhos",
+    "names": {
+      "recruitment": "Recrutamento",
+      "mobility": "Mobilidade",
+      "security": "Segurança e fraude",
+      "education": "Educação",
+      "health": "Saúde",
+      "commerce": "Comércio e e-commerce",
+      "media": "Notícias e media",
+      "tourism": "Turismo",
+      "events": "Eventos",
+      "food": "Alimentação",
+      "community": "Comunidade e fé",
+      "accessibility": "Acessibilidade"
     }
   }
 }

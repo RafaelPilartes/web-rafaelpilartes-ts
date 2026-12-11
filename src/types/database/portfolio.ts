@@ -1,3 +1,4 @@
+import type { Sector } from './content'
 import { ProjectCategory, ProjectSectionType } from '../enum/portfolio'
 
 export interface ImageMediaProps {
@@ -58,6 +59,7 @@ export interface ProjectProps {
   is_published?: boolean
   /** Portuguese versions; the base fields hold English. */
   title_pt?: string | null
+  sector?: Sector | null
   highlight_pt?: string | null
   short_description_pt?: string | null
   description_pt?: { raw: any; text: string } | null

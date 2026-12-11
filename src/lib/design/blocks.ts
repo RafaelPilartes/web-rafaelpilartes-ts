@@ -1,4 +1,4 @@
-import { DesignBlockData, DesignBlockType, DesignWorkKind } from '@/types/database/content'
+import { DesignBlockData, DesignBlockType, DesignWorkKind, Sector } from '@/types/database/content'
 
 /**
  * Catalogue of design case blocks: the fields the admin edits for each type
@@ -208,6 +208,13 @@ export const BLOCK_DEFINITIONS: BlockDefinition[] = [
 
 export const blockDefinition = (type: DesignBlockType) =>
   BLOCK_DEFINITIONS.find(definition => definition.type === type) as BlockDefinition
+
+/** Admin labels for sectors (PT). Public labels live in locales/home.json (`sectors.names`). */
+export const SECTOR_LABELS: Record<Sector, string> = {
+  recruitment: 'Recrutamento', mobility: 'Mobilidade', security: 'Segurança e fraude', education: 'Educação',
+  health: 'Saúde', commerce: 'Comércio e e-commerce', media: 'Notícias e media', tourism: 'Turismo',
+  events: 'Eventos', food: 'Alimentação', community: 'Comunidade e fé', accessibility: 'Acessibilidade'
+}
 
 /** Admin labels (PT). Public labels live in locales/design.json (`kinds`). */
 export const WORK_KIND_LABELS: Record<DesignWorkKind, string> = {

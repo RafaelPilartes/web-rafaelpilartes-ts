@@ -1,3 +1,4 @@
+import type { Sector } from '@/types/database/content'
 import { BaseEntity } from '@/core/entities/BaseEntity'
 import { ProjectProps, ProjectSectionProps, ImageMediaProps } from '@/types/database/portfolio'
 import { ProjectCategory } from '@/types/enum/portfolio'
@@ -25,6 +26,7 @@ export class ProjectEntity extends BaseEntity {
   public readonly highlight?: string
   public readonly is_published: boolean
   public readonly title_pt?: string | null
+  public readonly sector: Sector | null
   public readonly highlight_pt?: string | null
   public readonly short_description_pt?: string | null
   public readonly description_pt?: { raw: any; text: string } | null
@@ -53,6 +55,7 @@ export class ProjectEntity extends BaseEntity {
     this.highlight = props.highlight
     this.is_published = props.is_published ?? false
     this.title_pt = props.title_pt
+    this.sector = props.sector ?? null
     this.highlight_pt = props.highlight_pt
     this.short_description_pt = props.short_description_pt
     this.description_pt = props.description_pt
