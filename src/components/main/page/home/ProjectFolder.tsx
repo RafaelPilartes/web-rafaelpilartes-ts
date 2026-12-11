@@ -5,9 +5,12 @@ import { ProjectEntity } from '@/core/entities/portfolio/ProjectEntity'
 import { fadeUpItem } from '@/lib/animations'
 import { cn } from '@/lib/tailwind-merge'
 
-/** Up to three distinct screens: cover, page capture, first gallery image. */
+/**
+ * Up to three distinct screens: the cover in front, then the gallery (real app/site
+ * screens). page_thumbnail is only a fallback, it is usually the cover again.
+ */
 const folderScreens = (project: ProjectEntity): string[] => {
-  const candidates = [project.thumbnail?.url, project.page_thumbnail?.url, ...(project.images ?? [])]
+  const candidates = [project.thumbnail?.url, ...(project.images ?? []), project.page_thumbnail?.url]
   return [...new Set(candidates.filter((url): url is string => Boolean(url)))].slice(0, 3)
 }
 
