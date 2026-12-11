@@ -50,8 +50,11 @@ export const BLOCK_DEFINITIONS: BlockDefinition[] = [
       { key: 'eyebrow', label: 'Etiqueta', kind: 'text', localized: true, placeholder: 'Identidade visual' },
       { key: 'title', label: 'Título (vazio = título do trabalho)', kind: 'text', localized: true },
       { key: 'lead', label: 'Frase de abertura', kind: 'textarea', localized: true },
-      { key: 'logo_svg', label: 'Logo (SVG, desenhado pelo site)', kind: 'svg' },
-      { key: 'image', label: 'Imagem (foto ou mockup)', kind: 'image' },
+      { key: 'logo_svg', label: 'Logo (SVG, forma-se ao abrir)', kind: 'svg' },
+      { key: 'logo_image', label: 'Ou o logo em imagem (PNG sem fundo)', kind: 'image' },
+      { key: 'background', label: 'Cor de fundo do painel (cor da marca)', kind: 'hex' },
+      { key: 'graphic_svg', label: 'Elemento gráfico de fundo (SVG)', kind: 'svg' },
+      { key: 'image', label: 'Ou uma imagem para o painel', kind: 'image' },
       { key: 'image_alt', label: 'Descrição da imagem', kind: 'text', localized: true }
     ]
   },

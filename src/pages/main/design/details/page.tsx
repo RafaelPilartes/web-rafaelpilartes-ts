@@ -128,7 +128,7 @@ export default function DesignWorkDetails() {
           <Section label={t('sections.construction')}>
             <div className="grid items-center gap-10 md:grid-cols-2">
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 [background-image:linear-gradient(rgb(255_255_255/0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.04)_1px,transparent_1px)] [background-size:24px_24px]">
-                <LogoConstruction svg={work.logo_svg} label={title} />
+                <div className="mx-auto aspect-square w-full max-w-sm"><LogoConstruction svg={work.logo_svg} label={title} /></div>
               </div>
               {construction && <Prose text={construction} />}
             </div>

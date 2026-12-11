@@ -48,7 +48,7 @@ export const VariationsBlock = ({ block, isPt, label }: BlockProps) => {
     <>
       <BlockHeading label={label} />
       <Prose text={blockText(block.data, 'intro', isPt)} className="mb-12" />
-      <ul className="grid gap-6 md:grid-cols-2">
+      <ul className="grid max-w-[1064px] gap-6 sm:grid-cols-2">
         {items.map((item, index) => {
           const background = blockString(item, 'background')
           const name = blockText(item, 'label', isPt)
@@ -56,7 +56,7 @@ export const VariationsBlock = ({ block, isPt, label }: BlockProps) => {
             <li key={`${blockString(item, 'image')}-${index}`}>
               <figure>
                 <div
-                  className="case-line flex aspect-[16/9] items-center justify-center border p-[12%]"
+                  className="case-line flex aspect-[16/9] max-w-[520px] items-center justify-center border p-[12%]"
                   style={{ background: isHex(background) ? background : undefined }}
                 >
                   <img src={blockString(item, 'image')} alt={name} loading="lazy" className="max-h-full max-w-full object-contain" />
