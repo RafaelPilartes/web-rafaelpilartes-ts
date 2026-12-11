@@ -76,6 +76,13 @@ export const useDesignWorkViewModel = () => {
     onError: (error: Error) => toast.error(`Erro: ${error.message}`)
   })
 
+  const moveMutation = useMutation({
+    mutationFn: ({ id, direction }: { id: string; direction: 'up' | 'down' }) =>
+      designWorkUseCase.executeMove(id, direction),
+    onSuccess: () => invalidate(),
+    onError: (error: Error) => toast.error(`Erro ao mudar a ordem: ${error.message}`)
+  })
+
   const deleteMutation = useMutation({
     mutationFn: (id: string) => designWorkUseCase.executeDelete(id),
     onSuccess: () => {
@@ -90,6 +97,8 @@ export const useDesignWorkViewModel = () => {
     createDesignWork: createMutation.mutateAsync,
     isCreating: createMutation.isPending,
     updateDesignWork: updateMutation.mutateAsync,
+    moveDesignWork: moveMutation.mutateAsync,
+    isMoving: moveMutation.isPending,
     deleteDesignWork: deleteMutation.mutateAsync,
     isDeleting: deleteMutation.isPending
   }

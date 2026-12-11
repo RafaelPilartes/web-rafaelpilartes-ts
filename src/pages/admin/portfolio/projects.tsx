@@ -7,6 +7,7 @@ import { DataTable, Column } from '@/components/admin/ui/DataTable'
 import { ConfirmDialog } from '@/components/admin/ui/ConfirmDialog'
 import { ProjectEntity } from '@/core/entities/portfolio/ProjectEntity'
 import { Plus, Pencil, Trash2, ExternalLink, Eye, EyeOff } from 'lucide-react'
+import { OrderButtons } from '@/components/admin/ui/OrderButtons'
 
 const PAGE_SIZE = 10
 
@@ -23,7 +24,7 @@ const statusToFilter = (status: StatusFilter): Partial<ProjectEntity> | undefine
 
 export default function ProjectsPage() {
   const navigate = useNavigate()
-  const { getAllProjects, deleteProject, isDeleting, setProjectPublished, isPublishing } =
+  const { getAllProjects, deleteProject, isDeleting, setProjectPublished, isPublishing, moveProject, isMoving } =
     useProjectViewModel()
   const { page, pageSize, search, setPage, setPageSize, setSearch } =
     useListUrlState(PAGE_SIZE)
@@ -39,6 +40,9 @@ export default function ProjectsPage() {
     search || undefined,
     statusToFilter(status)
   )
+
+  // Arrows only on the full list, so neighbours are the real neighbours on the site.
+  const canReorder = !search && status === 'all'
 
   const columns: Column<ProjectEntity>[] = [
     {
@@ -134,7 +138,7 @@ export default function ProjectsPage() {
       <div className="dash-page-header">
         <div>
           <h1 className="dash-page-title">Projetos</h1>
-          <p className="dash-page-subtitle">Projetos do portfólio, publicados e rascunhos</p>
+          <p className="dash-page-subtitle">Projetos do portfólio, publicados e rascunhos. As setas mudam a ordem no site (só com a lista completa, sem pesquisa nem filtro).</p>
         </div>
         <Link to="/admin/projects/new" className="dash-btn dash-btn-primary dash-btn-sm">
           <Plus size={16} /> Novo projeto
@@ -169,6 +173,14 @@ export default function ProjectsPage() {
         onRowClick={item => navigate(`/admin/projects/${item.id}/edit`)}
         actions={item => (
           <>
+            {canReorder && (
+              <OrderButtons
+                position={page * pageSize + (data?.data ?? []).indexOf(item)}
+                total={data?.pagination?.total ?? 0}
+                disabled={isMoving}
+                onMove={direction => moveProject({ id: item.id, direction })}
+              />
+            )}
             <button
               onClick={() => setProjectPublished({ id: item.id, isPublished: !item.is_published })}
               disabled={isPublishing}

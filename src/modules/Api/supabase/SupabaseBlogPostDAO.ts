@@ -11,7 +11,11 @@ export class SupabaseBlogPostDAO
     super(
       'blog_posts',
       ['title', 'slug', 'excerpt'],
-      '*, category:blog_categories(*), author:users(*)'
+      '*, category:blog_categories(*), author:users(*)',
+      [
+        { column: 'sort_order', ascending: true },
+        { column: 'published_at', ascending: false }
+      ]
     )
   }
 
@@ -34,6 +38,7 @@ export class SupabaseBlogPostDAO
       .select(this.selectQuery)
       .not('published_at', 'is', null)
       .lte('published_at', new Date().toISOString())
+      .order('sort_order', { ascending: true })
       .order('published_at', { ascending: false })
       .limit(limit)
     if (error) throw new Error(error.message)

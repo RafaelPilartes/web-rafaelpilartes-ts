@@ -6,12 +6,13 @@ import { DataTable, Column } from '@/components/admin/ui/DataTable'
 import { ConfirmDialog } from '@/components/admin/ui/ConfirmDialog'
 import { BlogPostEntity } from '@/core/entities/content/BlogPostEntity'
 import { Plus, Pencil, Trash2 } from 'lucide-react'
+import { OrderButtons } from '@/components/admin/ui/OrderButtons'
 
 const PAGE_SIZE = 10
 
 export default function BlogPostsPage() {
   const navigate = useNavigate()
-  const { getAllPosts, deletePost, isDeleting } = useBlogPostViewModel()
+  const { getAllPosts, deletePost, isDeleting, movePost, isMoving } = useBlogPostViewModel()
   const { page, pageSize, search, setPage, setPageSize, setSearch } =
     useListUrlState(PAGE_SIZE)
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null)
@@ -69,7 +70,7 @@ export default function BlogPostsPage() {
       <div className="dash-page-header">
         <div>
           <h1 className="dash-page-title">Blog Posts</h1>
-          <p className="dash-page-subtitle">Manage your blog content</p>
+          <p className="dash-page-subtitle">Artigos do blog. As setas mudam a ordem no site (sem pesquisa).</p>
         </div>
         <Link to="/admin/blog/new" className="dash-btn dash-btn-primary dash-btn-sm">
           <Plus size={16} /> New Post
@@ -90,6 +91,14 @@ export default function BlogPostsPage() {
         onRowClick={item => navigate(`/admin/blog/${item.id}/edit`)}
         actions={item => (
           <>
+            {!search && (
+              <OrderButtons
+                position={page * pageSize + (data?.data ?? []).indexOf(item)}
+                total={data?.pagination?.total ?? 0}
+                disabled={isMoving}
+                onMove={direction => movePost({ id: item.id, direction })}
+              />
+            )}
             <button
               onClick={() => navigate(`/admin/blog/${item.id}/edit`)}
               className="dash-btn dash-btn-ghost dash-btn-icon dash-btn-sm"

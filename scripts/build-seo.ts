@@ -193,7 +193,7 @@ async function main() {
     }
   ]
 
-  const projects = await fetchRows<ProjectRow>('projects', 'select=id,slug,title,short_description,title_pt,short_description_pt,thumbnail,page_thumbnail,updated_at&is_published=eq.true&order=created_at.desc')
+  const projects = await fetchRows<ProjectRow>('projects', 'select=id,slug,title,short_description,title_pt,short_description_pt,thumbnail,page_thumbnail,updated_at&is_published=eq.true&order=sort_order.asc,created_at.desc')
   for (const row of projects) {
     // Static head is Portuguese; fall back to English when the PT field is empty.
     const p = { ...row, title: row.title_pt?.trim() || row.title, short_description: row.short_description_pt?.trim() || row.short_description }
@@ -211,7 +211,7 @@ async function main() {
     })
   }
 
-  const posts = await fetchRows<PostRow>('blog_posts', 'select=slug,title,excerpt,cover_image,published_at,updated_at&published_at=not.is.null&order=published_at.desc')
+  const posts = await fetchRows<PostRow>('blog_posts', 'select=slug,title,excerpt,cover_image,published_at,updated_at&published_at=not.is.null&order=sort_order.asc,published_at.desc')
   for (const p of posts) {
     const path = `/blog/${p.slug}`
     routes.push({

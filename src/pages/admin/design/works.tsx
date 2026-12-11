@@ -5,6 +5,7 @@ import { Blocks } from 'lucide-react'
 import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useDesignWorkViewModel } from '@/viewModels/design-work.viewmodel'
 import { CrudPage } from '@/components/admin/ui/CrudPage'
+import { OrderButtons } from '@/components/admin/ui/OrderButtons'
 import { Column } from '@/components/admin/ui/DataTable'
 import { DesignWorkFormRow, fromDesignWorkForm, toDesignWorkFormRow } from '@/lib/design/designWorkForm'
 import { SECTOR_LABELS, WORK_KIND_LABELS } from '@/lib/design/blocks'
@@ -78,7 +79,7 @@ export default function DesignWorksPage() {
     </label>
     <CrudPage
       title="Design"
-      subtitle="Identidades e trabalhos de design. A página de cada caso faz-se em Blocos. Só os publicados aparecem no site; o menu e a secção da home ficam escondidos até haver um. Publicar ou editar atualiza o site em poucos minutos."
+      subtitle="Identidades e trabalhos de design. A página de cada caso faz-se em Blocos. Só os publicados aparecem no site; o menu e a secção da home ficam escondidos até haver um. Publicar ou editar atualiza o site em poucos minutos. As setas mudam a ordem no site (sem pesquisa nem filtro de categoria)."
       columns={columns}
       data={rows}
       total={data?.pagination?.total ?? 0}
@@ -138,6 +139,16 @@ export default function DesignWorksPage() {
       onDelete={vm.deleteDesignWork}
       isCreating={vm.isCreating}
       isDeleting={vm.isDeleting}
+      extraActions={(item, index) =>
+        !search && !kind ? (
+          <OrderButtons
+            position={page * pageSize + index}
+            total={data?.pagination?.total ?? 0}
+            disabled={vm.isMoving}
+            onMove={direction => vm.moveDesignWork({ id: item.id, direction })}
+          />
+        ) : null
+      }
     />
     </div>
   )

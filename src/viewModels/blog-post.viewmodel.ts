@@ -87,6 +87,13 @@ export const useBlogPostViewModel = () => {
     }
   })
 
+  const moveMutation = useMutation({
+    mutationFn: ({ id, direction }: { id: string; direction: 'up' | 'down' }) =>
+      blogPostUseCase.executeMove(id, direction),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: BLOG_POST_KEYS.all }),
+    onError: (error: Error) => toast.error(`Erro ao mudar a ordem: ${error.message}`)
+  })
+
   const deleteMutation = useMutation({
     mutationFn: (id: string) => blogPostUseCase.executeDelete(id),
     onSuccess: () => {
@@ -106,6 +113,8 @@ export const useBlogPostViewModel = () => {
     isCreating: createMutation.isPending,
     updatePost: updateMutation.mutateAsync,
     isUpdating: updateMutation.isPending,
+    movePost: moveMutation.mutateAsync,
+    isMoving: moveMutation.isPending,
     deletePost: deleteMutation.mutateAsync,
     isDeleting: deleteMutation.isPending
   }

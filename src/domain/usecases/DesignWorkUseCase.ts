@@ -33,6 +33,11 @@ export class DesignWorkUseCase {
     return this.repository.update(id, data)
   }
 
+  /** Moves an item one place up or down in the manual site order. */
+  executeMove(id: string, direction: 'up' | 'down'): Promise<void> {
+    return this.repository.move(id, direction)
+  }
+
   executeDelete(id: string): Promise<void> {
     return this.repository.delete(id)
   }

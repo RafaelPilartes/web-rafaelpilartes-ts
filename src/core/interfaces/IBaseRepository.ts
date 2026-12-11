@@ -25,6 +25,9 @@ export interface IBaseRepository<T> {
 
   delete(id: string): Promise<void>
 
+  /** Moves a row in the manual order. Only for tables with `sort_order`. */
+  move(id: string, direction: 'up' | 'down'): Promise<void>
+
   listenById(
     id: string,
     onUpdate: (data: T) => void,
