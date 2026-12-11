@@ -10,6 +10,7 @@ import ParticlesContainer from '../../ParticlesContainer'
  * - < md: portrait sits below the text.
  * - md: portrait drops to the bottom-right corner, beside the text.
  * - lg+: portrait fills the right half, anchored to the bottom.
+ * Sizing (height capped to the viewport, nav-safe offset) lives in global.css.
  */
 export const HomeHeroContainer = () => {
   const heroRef = useRef<HTMLElement>(null)
@@ -45,14 +46,14 @@ export const HomeHeroContainer = () => {
       </div>
 
       {/* Portrait */}
-      <div className="hero-portrait pointer-events-none relative z-[5] mx-auto w-[min(86vw,420px)] md:absolute md:bottom-0 md:right-[var(--nav-safe)] md:mx-0 md:w-[42vw] lg:w-[min(44vw,600px)] xl:w-[min(40vw,660px)]">
+      <div className="hero-portrait pointer-events-none relative z-[5] mx-auto w-[min(86vw,420px)] md:absolute md:bottom-0 md:mx-0">
         <div aria-hidden="true" className="hero-halo absolute inset-x-[8%] bottom-[10%] top-[6%] rounded-full" />
         <img
-          src="/images/hero/rafael-cutout-1100w.webp"
-          srcSet="/images/hero/rafael-cutout-680w.webp 680w, /images/hero/rafael-cutout-1100w.webp 1100w"
-          sizes="(min-width: 960px) 44vw, (min-width: 768px) 42vw, 86vw"
-          width={1100}
-          height={1398}
+          src="/images/hero/rafael-turtleneck-978w.webp"
+          srcSet="/images/hero/rafael-turtleneck-680w.webp 680w, /images/hero/rafael-turtleneck-978w.webp 978w"
+          sizes="(min-width: 1200px) min(40vw, 960px), (min-width: 960px) 44vw, (min-width: 768px) 42vw, 86vw"
+          width={978}
+          height={1236}
           alt="Rafael Pilartes"
           className="hero-subject relative block h-auto w-full select-none"
         />

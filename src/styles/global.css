@@ -165,6 +165,26 @@
   transform: translate3d(calc(var(--px) * 12px), calc(var(--py) * 7px), 0);
   will-change: transform;
 }
+/* Portrait size: never taller than the viewport minus the header (6rem),
+   width capped per breakpoint, anchored to the bottom. The right offset adds
+   the parallax travel (12px) so the person never slides under the side nav. */
+.hero-portrait {
+  --portrait-ratio: 0.79; /* width / height of rafael-turtleneck-*.webp */
+  --portrait-max-h: calc(100svh - 6rem);
+}
+@media (min-width: 768px) {
+  .hero-portrait {
+    right: calc(var(--nav-safe) + 12px);
+    width: min(42vw, calc(var(--portrait-max-h) * var(--portrait-ratio)));
+  }
+}
+@media (min-width: 960px) {
+  .hero-portrait { width: min(44vw, 600px, calc(var(--portrait-max-h) * var(--portrait-ratio))); }
+}
+@media (min-width: 1200px) {
+  /* 960px ≈ the cut-out's native width, so it is never upscaled much. */
+  .hero-portrait { width: min(40vw, 960px, calc(var(--portrait-max-h) * var(--portrait-ratio))); }
+}
 @media (max-width: 767px) {
   .hero-light {
     background:
