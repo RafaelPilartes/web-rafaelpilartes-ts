@@ -100,6 +100,11 @@ export const STATIC_PAGES = {
     title: 'Projetos | Rafael Pilartes',
     description: 'Projetos web, mobile e de design feitos por Rafael Pilartes para clientes em Angola e fora.'
   },
+  design: {
+    path: '/design',
+    title: 'Design | Rafael Pilartes',
+    description: 'Identidades visuais e design de Rafael Pilartes: logo, cores, tipografia e aplicações.'
+  },
   blog: {
     path: '/blog',
     title: 'Blog | Rafael Pilartes',

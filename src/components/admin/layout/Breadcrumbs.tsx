@@ -15,6 +15,7 @@ const routeLabels: Record<string, string> = {
   services: 'Serviços',
   testimonials: 'Testemunhos',
   customers: 'Clientes',
+  design: 'Design',
   qualities: 'Qualidades',
   admins: 'Administradores',
   settings: 'Configurações',

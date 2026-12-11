@@ -8,6 +8,7 @@ import ptHome from '../locales/pt/home.json'
 import ptAbout from '../locales/pt/about.json'
 import ptServices from '../locales/pt/services.json'
 import ptWork from '../locales/pt/work.json'
+import ptDesign from '../locales/pt/design.json'
 import ptBlog from '../locales/pt/blog.json'
 import ptContact from '../locales/pt/contact.json'
 import ptFooter from '../locales/pt/footer.json'
@@ -19,6 +20,7 @@ import enHome from '../locales/en/home.json'
 import enAbout from '../locales/en/about.json'
 import enServices from '../locales/en/services.json'
 import enWork from '../locales/en/work.json'
+import enDesign from '../locales/en/design.json'
 import enBlog from '../locales/en/blog.json'
 import enContact from '../locales/en/contact.json'
 import enFooter from '../locales/en/footer.json'
@@ -31,6 +33,7 @@ export const NAMESPACES = [
   'about',
   'services',
   'work',
+  'design',
   'blog',
   'contact',
   'footer',
@@ -45,6 +48,7 @@ const resources = {
     about: ptAbout,
     services: ptServices,
     work: ptWork,
+    design: ptDesign,
     blog: ptBlog,
     contact: ptContact,
     footer: ptFooter,
@@ -57,6 +61,7 @@ const resources = {
     about: enAbout,
     services: enServices,
     work: enWork,
+    design: enDesign,
     blog: enBlog,
     contact: enContact,
     footer: enFooter,

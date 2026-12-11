@@ -1,0 +1,24 @@
+{
+  "subtitle": "design",
+  "title": "Identidade e design",
+  "description": "Além do código, também desenho marcas: o logo, as cores, a tipografia e as peças onde tudo isso vive.",
+  "homeTitle": "Também desenho marcas",
+  "homeDescription": "Quando o projeto pede, faço a identidade visual de raiz. O mesmo cuidado que ponho no código, aplicado ao logo e a tudo à volta dele.",
+  "seeAll": "Ver trabalhos de design",
+  "open": "Ver o processo",
+  "empty": "Ainda não há trabalhos de design publicados.",
+  "notFound": "Este trabalho não existe ou ainda não foi publicado.",
+  "back": "Todos os trabalhos de design",
+  "client": "Cliente",
+  "year": "Ano",
+  "sections": {
+    "brief": "O pedido",
+    "inspiration": "Inspiração",
+    "construction": "Construção do logo",
+    "palette": "Paleta",
+    "typography": "Tipografia",
+    "applications": "Aplicações"
+  },
+  "copyHex": "Copiar {{hex}}",
+  "copied": "{{hex}} copiado"
+}

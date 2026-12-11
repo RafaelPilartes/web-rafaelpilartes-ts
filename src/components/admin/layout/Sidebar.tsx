@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { BrandLogo } from '@/components/common/BrandLogo'
 import {
+  PenTool,
   LayoutDashboard,
   FileText,
   FolderOpen,
@@ -64,6 +65,7 @@ const navigation: NavGroup[] = [
     label: 'Portefólio',
     items: [
       { icon: FolderOpen, label: 'Projetos', path: '/admin/projects' },
+      { icon: PenTool, label: 'Design', path: '/admin/design' },
       { icon: Code2, label: 'Tecnologias', path: '/admin/technologies' },
       { icon: Award, label: 'Certificados', path: '/admin/certificates' },
       { icon: Briefcase, label: 'Experiências', path: '/admin/experiences' }

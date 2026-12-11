@@ -1,0 +1,24 @@
+{
+  "subtitle": "design",
+  "title": "Identity and design",
+  "description": "Beyond code, I also design brands: the logo, the colours, the type and the pieces where all of it lives.",
+  "homeTitle": "I also design brands",
+  "homeDescription": "When a project needs it, I build the visual identity from scratch. The same care I put into code, applied to the logo and everything around it.",
+  "seeAll": "See design work",
+  "open": "See the process",
+  "empty": "No design work published yet.",
+  "notFound": "This work does not exist or has not been published yet.",
+  "back": "All design work",
+  "client": "Client",
+  "year": "Year",
+  "sections": {
+    "brief": "The brief",
+    "inspiration": "Inspiration",
+    "construction": "Building the logo",
+    "palette": "Palette",
+    "typography": "Typography",
+    "applications": "Applications"
+  },
+  "copyHex": "Copy {{hex}}",
+  "copied": "{{hex}} copied"
+}

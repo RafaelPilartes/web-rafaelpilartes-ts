@@ -71,6 +71,7 @@ export default function HomeContentText() {
         <span className="text-[#79c0ff]">stack</span>
         <span className="text-white/55">=</span>
         <span className="text-[#7ee787]">"full-stack"</span>{' '}
+        <span className="text-[#79c0ff]">design</span>{' '}
         <span className="text-[#79c0ff]">available</span>
         <span className="text-white/55">{' />'}</span>
       </motion.p>

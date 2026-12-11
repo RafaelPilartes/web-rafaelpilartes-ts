@@ -1,0 +1,37 @@
+import { DesignWorkEntity } from '@/core/entities/content/DesignWorkEntity'
+import { ApiRepository } from '@/modules/Api'
+import { ListResponseType } from '@/types/IApiResponse'
+
+export class DesignWorkUseCase {
+  private repository = ApiRepository.designWorks
+
+  executeGetAll(limit?: number, offset?: number, searchTerm?: string): Promise<ListResponseType<DesignWorkEntity[]>> {
+    return this.repository.getAll(limit, offset, searchTerm)
+  }
+
+  executeGetPublished(limit?: number): Promise<DesignWorkEntity[]> {
+    return this.repository.getPublished(limit)
+  }
+
+  executeGetPublishedBySlug(slug: string): Promise<DesignWorkEntity | null> {
+    return this.repository.getPublishedBySlug(slug)
+  }
+
+  executeCountPublished(): Promise<number> {
+    return this.repository.countPublished()
+  }
+
+  executeCreate(data: Omit<DesignWorkEntity, 'id' | 'created_at' | 'updated_at'>): Promise<DesignWorkEntity> {
+    return this.repository.create(data)
+  }
+
+  executeUpdate(id: string, data: Partial<DesignWorkEntity>): Promise<DesignWorkEntity> {
+    return this.repository.update(id, data)
+  }
+
+  executeDelete(id: string): Promise<void> {
+    return this.repository.delete(id)
+  }
+}
+
+export const designWorkUseCase = new DesignWorkUseCase()
