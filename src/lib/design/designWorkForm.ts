@@ -1,5 +1,5 @@
 import { DesignWorkEntity } from '@/core/entities/content/DesignWorkEntity'
-import { DESIGN_WORK_KINDS, DesignApplication, DesignColor, DesignTypeface } from '@/types/database/content'
+import { DESIGN_WORK_KINDS, SECTORS, DesignApplication, DesignColor, DesignTypeface } from '@/types/database/content'
 
 /**
  * The admin form edits the structured fields as plain lines:
@@ -40,6 +40,7 @@ export const toDesignWorkFormRow = (work: DesignWorkEntity): DesignWorkFormRow =
   title_pt: work.title_pt ?? '',
   slug: work.slug,
   kind: work.kind,
+  sector: work.sector ?? '',
   client_name: work.client_name ?? '',
   year: work.year ? String(work.year) : '',
   category: work.category ?? '',
@@ -68,6 +69,7 @@ export const fromDesignWorkForm = (values: Record<string, any>) => ({
   title_pt: orNull(values.title_pt),
   slug: String(values.slug ?? '').trim(),
   kind: DESIGN_WORK_KINDS.includes(values.kind) ? values.kind : 'identity',
+  sector: SECTORS.includes(values.sector) ? values.sector : null,
   client_name: orNull(values.client_name),
   year: values.year ? Number.parseInt(values.year, 10) || null : null,
   category: orNull(values.category),

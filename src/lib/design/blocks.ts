@@ -1,4 +1,4 @@
-import { DesignBlockData, DesignBlockType, DesignWorkKind } from '@/types/database/content'
+import { DesignBlockData, DesignBlockType, DesignWorkKind, Sector } from '@/types/database/content'
 
 /**
  * Catalogue of design case blocks: the fields the admin edits for each type
@@ -50,8 +50,11 @@ export const BLOCK_DEFINITIONS: BlockDefinition[] = [
       { key: 'eyebrow', label: 'Etiqueta', kind: 'text', localized: true, placeholder: 'Identidade visual' },
       { key: 'title', label: 'Título (vazio = título do trabalho)', kind: 'text', localized: true },
       { key: 'lead', label: 'Frase de abertura', kind: 'textarea', localized: true },
-      { key: 'logo_svg', label: 'Logo (SVG, desenhado pelo site)', kind: 'svg' },
-      { key: 'image', label: 'Imagem (foto ou mockup)', kind: 'image' },
+      { key: 'logo_svg', label: 'Logo (SVG, forma-se ao abrir)', kind: 'svg' },
+      { key: 'logo_image', label: 'Ou o logo em imagem (PNG sem fundo)', kind: 'image' },
+      { key: 'background', label: 'Cor de fundo do painel (cor da marca)', kind: 'hex' },
+      { key: 'graphic_svg', label: 'Elemento gráfico de fundo (SVG)', kind: 'svg' },
+      { key: 'image', label: 'Ou uma imagem para o painel', kind: 'image' },
       { key: 'image_alt', label: 'Descrição da imagem', kind: 'text', localized: true }
     ]
   },
@@ -205,6 +208,13 @@ export const BLOCK_DEFINITIONS: BlockDefinition[] = [
 
 export const blockDefinition = (type: DesignBlockType) =>
   BLOCK_DEFINITIONS.find(definition => definition.type === type) as BlockDefinition
+
+/** Admin labels for sectors (PT). Public labels live in locales/home.json (`sectors.names`). */
+export const SECTOR_LABELS: Record<Sector, string> = {
+  recruitment: 'Recrutamento', mobility: 'Mobilidade', security: 'Segurança e fraude', education: 'Educação',
+  health: 'Saúde', commerce: 'Comércio e e-commerce', media: 'Notícias e media', tourism: 'Turismo',
+  events: 'Eventos', food: 'Alimentação', community: 'Comunidade e fé', accessibility: 'Acessibilidade'
+}
 
 /** Admin labels (PT). Public labels live in locales/design.json (`kinds`). */
 export const WORK_KIND_LABELS: Record<DesignWorkKind, string> = {

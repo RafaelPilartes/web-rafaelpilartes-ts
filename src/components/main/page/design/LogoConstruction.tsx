@@ -50,5 +50,5 @@ export const LogoConstruction = ({ svg, label }: { svg: string; label: string })
   }, [inView, reduceMotion])
 
   if (!clean) return null
-  return <div ref={ref} className="mx-auto aspect-square w-full max-w-sm text-cream" />
+  return <div ref={ref} className="mx-auto h-full w-full text-cream [&>svg]:h-full [&>svg]:w-full" />
 }

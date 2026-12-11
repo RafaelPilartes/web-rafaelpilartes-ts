@@ -38,9 +38,10 @@ export const MockupsBlock = (props: BlockProps) => {
     <>
       <BlockHeading label={props.label} />
       <Prose text={blockText(props.block.data, 'intro', props.isPt)} className="mb-12" />
-      <div className="grid gap-x-6 gap-y-10 md:grid-cols-2">
+      {/* Thumbnails only (max ~520 px each on desktop); the lightbox shows them large. */}
+      <div className="grid max-w-[1064px] gap-x-6 gap-y-10 sm:grid-cols-2">
         {images.map((image, index) => (
-          <Thumb key={`${image.url}-${index}`} image={image} onOpen={() => setOpen(index)} className={cn(index === 0 && 'md:col-span-2')} imgClassName="h-auto object-cover" />
+          <Thumb key={`${image.url}-${index}`} image={image} onOpen={() => setOpen(index)} className="max-w-[520px]" imgClassName="aspect-[4/3] object-cover" />
         ))}
       </div>
       <Lightbox images={images} index={open} onChange={setOpen} />
@@ -58,7 +59,8 @@ export const PostsBlock = (props: BlockProps) => {
     <>
       <BlockHeading label={props.label} />
       <Prose text={blockText(props.block.data, 'intro', props.isPt)} className="mb-12" />
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+      {/* Small 4:5 thumbnails, like the feed; click opens the lightbox. */}
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:gap-3 lg:grid-cols-6">
         {images.map((image, index) => (
           <Thumb key={`${image.url}-${index}`} image={image} onOpen={() => setOpen(index)} imgClassName="aspect-[4/5] object-cover" />
         ))}

@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { DESIGN_WORK_KINDS, DesignWorkKind } from '@/types/database/content'
+import { DESIGN_WORK_KINDS, DesignWorkKind, SECTORS } from '@/types/database/content'
 import { Blocks } from 'lucide-react'
 import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useDesignWorkViewModel } from '@/viewModels/design-work.viewmodel'
 import { CrudPage } from '@/components/admin/ui/CrudPage'
 import { Column } from '@/components/admin/ui/DataTable'
 import { DesignWorkFormRow, fromDesignWorkForm, toDesignWorkFormRow } from '@/lib/design/designWorkForm'
-import { WORK_KIND_LABELS } from '@/lib/design/blocks'
+import { SECTOR_LABELS, WORK_KIND_LABELS } from '@/lib/design/blocks'
 
 const PAGE_SIZE = 10
 
@@ -98,6 +98,12 @@ export default function DesignWorksPage() {
           label: 'Categoria (filtro no site; define os blocos da predefinição)',
           type: 'select',
           options: DESIGN_WORK_KINDS.map(value => ({ label: WORK_KIND_LABELS[value], value }))
+        },
+        {
+          key: 'sector',
+          label: 'Sector (órbita da home)',
+          type: 'select',
+          options: [{ label: 'Sem sector', value: '' }, ...SECTORS.map(value => ({ label: SECTOR_LABELS[value], value }))]
         },
         { key: 'client_name', label: 'Cliente', placeholder: 'Nome do cliente' },
         { key: 'year', label: 'Ano', placeholder: '2026' },

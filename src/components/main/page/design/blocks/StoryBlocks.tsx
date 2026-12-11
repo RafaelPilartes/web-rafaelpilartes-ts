@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi'
 import { LogoConstruction } from '../LogoConstruction'
+import { SafeSvg } from '../SafeSvg'
 import { BeforeAfterSlider } from '../BeforeAfterSlider'
 import { ConstructionDrawing } from '../ConstructionDrawing'
 import { blockString, blockText } from '@/lib/design/blocks'
@@ -9,7 +10,13 @@ import { pickLocalized } from '@/lib/design/localize'
 import { usePublishedDesignWorks } from '@/viewModels/design-work.viewmodel'
 import { BlockHeading, BlockProps, Caption, Prose } from './shared'
 
-/** Opening band: title, lead, client/year and the logo (drawn by the site) or an image. */
+/**
+ * Opening band. Top-aligned: "all works" button, category, title, lead and
+ * client/year on the left; on the right a composed panel in the brand colour
+ * with its graphic element and the logo (SVG logos draw themselves on open,
+ * like the Rafael case; a PNG logo is shown centred). The panel is capped to
+ * the viewport so the whole hero sits above the fold on desktop.
+ */
 export const CoverBlock = ({ block, work, isPt }: BlockProps) => {
   const { t } = useTranslation('design')
   const data = block.data
@@ -17,19 +24,24 @@ export const CoverBlock = ({ block, work, isPt }: BlockProps) => {
   const eyebrow = blockText(data, 'eyebrow', isPt) || t(`kinds.${work.kind}`)
   const lead = blockText(data, 'lead', isPt) || pickLocalized(isPt, work.summary, work.summary_pt)
   const logo = blockString(data, 'logo_svg')
-  // The work's cover image is the fallback only when there is no logo to show.
-  const image = blockString(data, 'image') || (logo ? '' : work.cover_url || '')
+  const logoImage = blockString(data, 'logo_image')
+  const image = blockString(data, 'image')
+  const background = blockString(data, 'background')
+  const graphic = blockString(data, 'graphic_svg')
 
   return (
-    <div className="flex flex-col gap-14">
-      <Link to="/design" className="case-faint inline-flex w-fit items-center gap-2 font-mono text-sm hover:text-accent-text">
+    <div className="flex flex-col gap-8">
+      <Link
+        to="/design"
+        className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-4 py-2 font-mono text-xs text-white/70 transition-colors hover:border-accent/60 hover:text-white"
+      >
         <HiArrowNarrowLeft aria-hidden /> {t('back')}
       </Link>
-      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        <div className="flex flex-col gap-5">
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-14">
+        <div className="flex flex-col gap-4">
           <span className="case-accent font-mono text-sm">{eyebrow}</span>
-          <h1 className="case-fg text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.05] text-balance tracking-tight">{title}</h1>
-          {lead && <p className="case-muted max-w-xl text-lg !leading-relaxed">{lead}</p>}
+          <h1 className="case-fg text-balance text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.05] tracking-tight">{title}</h1>
+          {lead && <p className="case-muted max-w-xl !leading-relaxed lg:text-lg">{lead}</p>}
           <dl className="mt-2 flex flex-wrap gap-x-10 gap-y-3 font-mono text-sm">
             {work.client_name && (
               <div className="flex flex-col gap-1"><dt className="case-faint">{t('client')}</dt><dd className="case-fg">{work.client_name}</dd></div>
@@ -39,17 +51,24 @@ export const CoverBlock = ({ block, work, isPt }: BlockProps) => {
             )}
           </dl>
         </div>
-        {logo ? (
-          <div className="flex items-center justify-center px-4 py-10">
-            <LogoConstruction svg={logo} label={title} />
+        {(logo || logoImage || image) && (
+          <div
+            className="relative flex aspect-[4/3] max-h-[calc(100svh-16rem)] w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10"
+            style={{ background: background || 'rgb(var(--color-surface))' }}
+          >
+            {graphic && <SafeSvg markup={graphic} className="pointer-events-none absolute inset-0 [&>svg]:h-full [&>svg]:w-full" />}
+            {logo ? (
+              <div className="relative h-[62%] w-[62%]">
+                <LogoConstruction svg={logo} label={title} />
+              </div>
+            ) : logoImage ? (
+              <img src={logoImage} alt={title} className="relative max-h-[58%] max-w-[62%] object-contain" />
+            ) : (
+              <img src={image} alt={blockText(data, 'image_alt', isPt)} className="h-full w-full object-cover" />
+            )}
           </div>
-        ) : image ? (
-          <img src={image} alt={blockText(data, 'image_alt', isPt)} className="aspect-[4/5] w-full object-cover lg:aspect-[4/5]" />
-        ) : null}
+        )}
       </div>
-      {logo && image && (
-        <img src={image} alt={blockText(data, 'image_alt', isPt)} loading="lazy" className="aspect-[16/9] w-full object-cover" />
-      )}
     </div>
   )
 }
@@ -105,7 +124,7 @@ export const BeforeAfterBlock = ({ block, isPt, label }: BlockProps) => {
   return (
     <>
       <BlockHeading label={label} />
-      <figure>
+      <figure className="max-w-[880px]">
         <BeforeAfterSlider
           before={before}
           after={after}

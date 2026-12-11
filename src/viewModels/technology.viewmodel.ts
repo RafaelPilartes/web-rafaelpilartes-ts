@@ -55,11 +55,3 @@ export const useTechnologyViewModel = () => {
     deleteTechnology: deleteMutation.mutateAsync, isDeleting: deleteMutation.isPending
   }
 }
-
-/** Home "Stack and tools": each technology with the published projects that use it. */
-export const useTechnologyUsage = () =>
-  useQuery({
-    queryKey: ['technologies', 'usage'],
-    queryFn: () => technologyUseCase.executeGetUsage(),
-    staleTime: 10 * 60 * 1000
-  })

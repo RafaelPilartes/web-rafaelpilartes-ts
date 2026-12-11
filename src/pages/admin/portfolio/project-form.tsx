@@ -1,3 +1,5 @@
+import { SECTORS } from '@/types/database/content'
+import { SECTOR_LABELS } from '@/lib/design/blocks'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useForm, Controller } from 'react-hook-form'
@@ -23,6 +25,7 @@ const schema = z.object({
   title: z.string().min(2, 'Mínimo 2 caracteres'),
   slug: z.string().min(2, 'Mínimo 2 caracteres'),
   category: z.string().optional(),
+  sector: z.string().optional(),
   highlight: z.string().optional(),
   client_name: z.string().optional(),
   duration: z.string().optional(),
@@ -120,6 +123,7 @@ export default function ProjectFormPage() {
     setValue('title', p.title)
     setValue('slug', p.slug)
     setValue('category', p.category ?? '')
+    setValue('sector', p.sector ?? '')
     setValue('highlight', p.highlight ?? '')
     setValue('client_name', p.client_name ?? '')
     setValue('duration', p.duration ?? '')
@@ -190,6 +194,7 @@ export default function ProjectFormPage() {
       title: data.title,
       slug: data.slug,
       category: data.category || null,
+      sector: (data.sector || null) as any,
       highlight: data.highlight || null,
       client_name: data.client_name || null,
       duration: data.duration || null,
@@ -285,6 +290,15 @@ export default function ProjectFormPage() {
               {errors.slug && (
                 <p className="dash-error-text">{errors.slug.message}</p>
               )}
+            </div>
+            <div className="dash-form-group">
+              <label className="dash-label">Sector (órbita da home)</label>
+              <select {...register('sector')} className="dash-select">
+                <option value="">Sem sector</option>
+                {SECTORS.map(value => (
+                  <option key={value} value={value}>{SECTOR_LABELS[value]}</option>
+                ))}
+              </select>
             </div>
             <div className="dash-form-group">
               <label className="dash-label">Category</label>
