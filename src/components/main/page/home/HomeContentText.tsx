@@ -59,7 +59,7 @@ export default function HomeContentText() {
   }
 
   return (
-    <div className="flex flex-col gap-6 text-center xl:text-left">
+    <div className="flex flex-col gap-6 text-center md:text-left">
       {/* JSX-style eyebrow */}
       <motion.p
         {...fadeUp}
@@ -98,7 +98,7 @@ export default function HomeContentText() {
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.5, delay: 0.1 }}
-        className="mx-auto flex max-w-lg flex-col gap-3 text-base text-white/60 xl:mx-0"
+        className="mx-auto flex max-w-lg flex-col gap-3 text-base text-white/60 md:mx-0"
       >
         <p className="!leading-relaxed">{t('hero.tagline')}</p>
         <p className="!leading-relaxed">{t('hero.tagline2')}</p>
@@ -108,7 +108,7 @@ export default function HomeContentText() {
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.5, delay: 0.15 }}
-        className="flex flex-wrap justify-center gap-3 xl:justify-start"
+        className="flex flex-wrap justify-center gap-3 md:justify-start"
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 font-mono text-sm text-white/70">
           <TbCode className="text-accent-text" />
@@ -131,7 +131,7 @@ export default function HomeContentText() {
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.5, delay: 0.2 }}
-        className="mt-2 flex flex-col items-center gap-5 sm:flex-row xl:justify-start"
+        className="mt-2 flex flex-col items-center gap-5 sm:flex-row sm:justify-center md:justify-start"
       >
         <ButtonBase className="w-max shadow-button" onClick={handleContact}>
           {t('hero.contactCta')}
@@ -151,7 +151,7 @@ export default function HomeContentText() {
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.5, delay: 0.25 }}
-        className="mt-2 flex items-center justify-center gap-5 text-xl text-white/40 xl:justify-start"
+        className="mt-2 flex items-center justify-center gap-5 text-xl text-white/40 md:justify-start"
       >
         {socials.map(social => (
           <a
