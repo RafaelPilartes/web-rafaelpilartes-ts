@@ -69,7 +69,9 @@
     "titlePrefix": "O que posso construir para",
     "subtitle": "Do site à app, com o backend que a sustenta.",
     "viewAll": "Ver todos os serviços",
-    "empty": "Serviços em atualização"
+    "empty": "Serviços em atualização",
+    "previewLabel": "Pré-visualização",
+    "stackLabel": "Com que trabalho"
   },
   "projects": {
     "subtitle": "projetos",

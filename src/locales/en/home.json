@@ -69,7 +69,9 @@
     "titlePrefix": "What I can build for",
     "subtitle": "From the website to the app, with the backend behind it.",
     "viewAll": "View all services",
-    "empty": "Services being updated"
+    "empty": "Services being updated",
+    "previewLabel": "Preview",
+    "stackLabel": "What I use"
   },
   "projects": {
     "subtitle": "projects",
