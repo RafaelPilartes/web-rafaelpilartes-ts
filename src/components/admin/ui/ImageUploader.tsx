@@ -15,7 +15,7 @@ export function ImageUploader({
   onChange,
   bucket = 'images',
   path = '',
-  label = 'Upload image'
+  label = ''
 }: ImageUploaderProps) {
   const { uploadFile, loading } = useStorageViewModel()
   const [dragActive, setDragActive] = useState(false)
@@ -106,10 +106,10 @@ export function ImageUploader({
               </div>
               <div className="text-center">
                 <p className="text-sm font-medium" style={{ color: 'var(--dash-text)' }}>
-                  <span style={{ color: 'var(--dash-accent)' }}>Click to upload</span> or drag & drop
+                  <span style={{ color: 'var(--dash-accent-text)' }}>Clica para carregar</span> ou arrasta para aqui
                 </p>
                 <p className="text-xs mt-1" style={{ color: 'var(--dash-text-faint)' }}>
-                  PNG, JPG, WebP up to 5MB
+                  PNG, JPG ou WebP até 5 MB
                 </p>
               </div>
             </>

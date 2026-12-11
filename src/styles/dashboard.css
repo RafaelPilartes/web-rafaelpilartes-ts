@@ -971,3 +971,11 @@ textarea.dash-textarea {
   .dash-modal-sm { height: auto; border-radius: var(--dash-radius-lg) var(--dash-radius-lg) 0 0; }
   .dash-modal-footer { flex-wrap: wrap; }
 }
+
+/* Disabled inputs stay on the dark surface (browsers default to light grey). */
+.dash-input:disabled,
+.dash-input[readonly] {
+  background: var(--dash-surface-hover);
+  color: var(--dash-text-muted);
+  cursor: not-allowed;
+}
