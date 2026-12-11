@@ -16,8 +16,7 @@ export class SupabaseAccountDAO implements IAccountRepository {
       name: row.name ?? '',
       avatarUrl: row.avatar_url ?? '',
       bio: row.bio ?? '',
-      links: row.links ?? {},
-      supportsBioAndLinks: Object.prototype.hasOwnProperty.call(row, 'bio')
+      links: row.links ?? {}
     }
   }
 
@@ -30,16 +29,18 @@ export class SupabaseAccountDAO implements IAccountRepository {
 
   async updateMyProfile(update: AccountProfileUpdate): Promise<AccountProfileEntity> {
     const user = await this.currentAuthUser()
-    const current = await this.getMyProfile()
+    const links = Object.fromEntries(
+      Object.entries(update.links)
+        .map(([key, value]) => [key, value?.trim()])
+        .filter(([, value]) => !!value)
+    )
 
-    const payload: Record<string, unknown> = {
+    const payload = {
       name: update.name.trim(),
       avatar_url: update.avatarUrl || null,
+      bio: update.bio.trim() || null,
+      links,
       updated_at: new Date().toISOString()
-    }
-    if (current.supportsBioAndLinks) {
-      payload.bio = update.bio.trim() || null
-      payload.links = update.links
     }
 
     const { data, error } = await supabase.from('users').update(payload).eq('id', user.id).select('*').single()

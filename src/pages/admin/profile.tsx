@@ -24,7 +24,6 @@ export default function ProfilePage() {
   }, [data])
 
   const dirty = !!data && JSON.stringify(form) !== JSON.stringify({ name: data.name, avatarUrl: data.avatarUrl, bio: data.bio, links: data.links })
-  const extendedDisabled = !data?.supportsBioAndLinks
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault()
@@ -84,14 +83,8 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {extendedDisabled && (
-            <p className="dash-badge dash-badge-warning self-start !whitespace-normal !py-2 text-left leading-relaxed">
-              Bio e links ficam disponíveis depois de aplicar a migração pendente
-              (supabase/pending/users-profile-bio-links.sql).
-            </p>
-          )}
 
-          <fieldset disabled={extendedDisabled} className="flex flex-col gap-5 disabled:opacity-60">
+          <div className="flex flex-col gap-5">
             <div className="dash-form-group">
               <label htmlFor="profile-bio" className="dash-label">
                 Bio <span style={{ color: 'var(--dash-text-faint)' }}>(opcional)</span>
@@ -124,7 +117,7 @@ export default function ProfilePage() {
                 </div>
               ))}
             </div>
-          </fieldset>
+          </div>
 
           <div className="flex justify-end gap-2 border-t pt-5" style={{ borderColor: 'var(--dash-border-visible)' }}>
             <button

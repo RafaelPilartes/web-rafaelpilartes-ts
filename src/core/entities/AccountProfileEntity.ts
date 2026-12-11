@@ -13,8 +13,6 @@ export interface AccountProfileEntity {
   avatarUrl: string
   bio: string
   links: AccountProfileLinks
-  /** False until the pending `bio`/`links` columns exist in public.users. */
-  supportsBioAndLinks: boolean
 }
 
 export type AccountProfileUpdate = Pick<AccountProfileEntity, 'name' | 'avatarUrl' | 'bio' | 'links'>
