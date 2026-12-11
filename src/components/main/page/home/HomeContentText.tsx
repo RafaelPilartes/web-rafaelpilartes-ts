@@ -94,14 +94,13 @@ export default function HomeContentText() {
         </span>
       </motion.h1>
 
-      {/* Tagline (two paragraphs) */}
+      {/* Tagline */}
       <motion.div
         {...fadeUp}
         transition={{ duration: 0.5, delay: 0.1 }}
         className="mx-auto flex max-w-lg flex-col gap-3 text-base text-white/60 md:mx-0"
       >
         <p className="!leading-relaxed">{t('hero.tagline')}</p>
-        <p className="!leading-relaxed">{t('hero.tagline2')}</p>
       </motion.div>
 
       {/* Pills */}
@@ -117,13 +116,6 @@ export default function HomeContentText() {
         <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 font-mono text-sm text-white/70">
           <TbMapPin className="text-accent-text" />
           Cape Town
-        </span>
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-1.5 font-mono text-sm text-white/70">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-          </span>
-          {t('hero.status')}
         </span>
       </motion.div>
 

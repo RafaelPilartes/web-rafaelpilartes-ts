@@ -39,13 +39,13 @@ export const HomeHeroContainer = () => {
       <ParticlesContainer />
 
       <div className="container relative z-10 mx-auto flex items-center pb-6 pt-28 md:min-h-screen md:pb-40 lg:pb-28">
-        <div className="w-full md:max-w-[60%] lg:max-w-[52%]">
+        <div className="w-full md:max-w-[60%] lg:max-w-[50%]">
           <HomeContentText />
         </div>
       </div>
 
       {/* Portrait */}
-      <div className="hero-portrait pointer-events-none relative z-[5] mx-auto w-[min(86vw,420px)] md:absolute md:bottom-0 md:right-0 md:mx-0 md:w-[42vw] lg:w-[min(44vw,600px)] xl:w-[min(40vw,660px)]">
+      <div className="hero-portrait pointer-events-none relative z-[5] mx-auto w-[min(86vw,420px)] md:absolute md:bottom-0 md:right-[var(--nav-safe)] md:mx-0 md:w-[42vw] lg:w-[min(44vw,600px)] xl:w-[min(40vw,660px)]">
         <div aria-hidden="true" className="hero-halo absolute inset-x-[8%] bottom-[10%] top-[6%] rounded-full" />
         <img
           src="/images/hero/rafael-cutout-1100w.webp"
