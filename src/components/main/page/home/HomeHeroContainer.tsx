@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import HomeContentText from './HomeContentText'
 import { usePointerParallax } from '@/lib/hooks/usePointerParallax'
+import ParticlesContainer from '../../ParticlesContainer'
 
 /**
  * Hero in depth: a studio backdrop, a wine light that follows the pointer and
@@ -31,6 +32,12 @@ export const HomeHeroContainer = () => {
       {/* Wine light that follows the pointer */}
       <div aria-hidden="true" className="hero-light pointer-events-none absolute inset-0" />
 
+      {/* Accent glow */}
+      <div className="pointer-events-none absolute -right-20 top-1/4 h-[500px] w-[500px] rounded-full bg-accent/20 blur-[150px]" />
+
+      {/* Particles (behind the portrait layers) */}
+      <ParticlesContainer />
+
       <div className="container relative z-10 mx-auto flex items-center pb-6 pt-28 md:min-h-screen md:pb-40 lg:pb-28">
         <div className="w-full md:max-w-[60%] lg:max-w-[52%]">
           <HomeContentText />
@@ -49,6 +56,14 @@ export const HomeHeroContainer = () => {
           alt="Rafael Pilartes"
           className="hero-subject relative block h-auto w-full select-none"
         />
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex">
+        <span className="font-mono text-[10px] tracking-[0.3em] text-white/40">
+          SCROLL
+        </span>
+        <span className="h-10 w-px bg-gradient-to-b from-accent to-transparent" />
       </div>
 
       {/* Blend the bottom of the hero into the next section */}
