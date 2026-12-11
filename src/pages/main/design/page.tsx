@@ -1,20 +1,30 @@
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router-dom'
 import { DESIGN_WORK_KINDS, DesignWorkKind } from '@/types/database/content'
 import { cn } from '@/lib/tailwind-merge'
+import { parsePage, useUrlState } from '@/lib/hooks/useUrlState'
+import { Pagination } from '@/components/main/ui/Pagination'
+
+const PAGE_SIZE = 9
 import { usePublishedDesignWorks } from '@/viewModels/design-work.viewmodel'
 import { DesignWorkCard } from '@/components/main/page/design/DesignWorkCard'
 
 export default function DesignPage() {
   const { t } = useTranslation('design')
   const { data: allWorks = [], isLoading } = usePublishedDesignWorks()
-  // The category lives in the URL (?category=identity) so a filtered list can be shared.
-  const [params, setParams] = useSearchParams()
-  const requested = params.get('category') as DesignWorkKind | null
-  const active = requested && DESIGN_WORK_KINDS.includes(requested) ? requested : null
+  // Category and page live in the URL (?category=identity&page=2) so a view can be shared.
+  const [urlState, setUrlState] = useUrlState({ category: '', page: '1' })
+  const requested = urlState.category as DesignWorkKind
+  const active = DESIGN_WORK_KINDS.includes(requested) ? requested : null
   const available = DESIGN_WORK_KINDS.filter(kind => allWorks.some(work => work.kind === kind))
-  const works = active ? allWorks.filter(work => work.kind === active) : allWorks
-  const select = (kind: DesignWorkKind | null) => setParams(kind ? { category: kind } : {}, { replace: true })
+  const filtered = active ? allWorks.filter(work => work.kind === active) : allWorks
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
+  const page = Math.min(parsePage(urlState.page), totalPages)
+  const works = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+  const select = (kind: DesignWorkKind | null) => setUrlState({ category: kind, page: null })
+  const goTo = (next: number) => {
+    setUrlState({ page: next })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   return (
     <main className="container relative pb-28 pt-32">
@@ -61,6 +71,7 @@ export default function DesignPage() {
           ))}
         </div>
       )}
+      <Pagination page={page} totalPages={totalPages} onChange={goTo} disabled={isLoading} />
     </main>
   )
 }
