@@ -62,8 +62,7 @@ module.exports = {
       },
       fontFamily: {
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-        poppins: [`Poppins`, 'sans-serif'],
-        sora: [`Sora`, 'sans-serif']
+        poppins: [`Poppins`, 'sans-serif']
       }
     }
   },
