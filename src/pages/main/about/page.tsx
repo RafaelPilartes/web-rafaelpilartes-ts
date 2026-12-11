@@ -23,12 +23,12 @@ import {
   SiVercel
 } from 'react-icons/si'
 import { BiLogoVisualStudio } from 'react-icons/bi'
-import { HiAcademicCap, HiStar } from 'react-icons/hi2'
 import { useTranslation } from 'react-i18next'
 
 import Circles from '../../../components/main/Circles'
 import { ExperienceItem } from '../../../components/main/page/AboutExperienceItem'
 import { CertificateItem } from '../../../components/main/page/AboutCertificateItem'
+import { AboutTabHeading } from '../../../components/main/page/AboutTabHeading'
 import { PageIntroduction } from '../../../components/main/PageIntroduction'
 import { useWorkExperienceViewModel } from '@/viewModels/work-experience.viewmodel'
 import { useCertificateViewModel } from '@/viewModels/certificate.viewmodel'
@@ -89,14 +89,10 @@ const ExperienceTabWrapper = () => {
       transition={{ duration: 0.3 }}
       className="flex flex-col gap-2"
     >
-      <div className="hidden md:flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent-text">
-          <HiStar size={20} />
-        </div>
-        <h3 className="text-2xl font-bold text-white">
-          {t('experience.heading')}
-        </h3>
-      </div>
+      <AboutTabHeading
+        label={t('tabs.experience').toLowerCase()}
+        title={t('experience.heading')}
+      />
 
       {isLoading ? (
         <div className="flex flex-col gap-8 w-full mt-4">
@@ -147,14 +143,10 @@ const CertificatesTabWrapper = () => {
       transition={{ duration: 0.3 }}
       className="flex flex-col gap-4"
     >
-      <div className="hidden md:flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent-text">
-          <HiAcademicCap size={22} />
-        </div>
-        <h3 className="text-2xl font-bold text-white">
-          {t('certificates.heading')}
-        </h3>
-      </div>
+      <AboutTabHeading
+        label={t('tabs.certificates').toLowerCase()}
+        title={t('certificates.heading')}
+      />
 
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">

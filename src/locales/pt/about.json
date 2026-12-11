@@ -21,7 +21,7 @@
     "certificates": "Certificados"
   },
   "experience": {
-    "heading": "Trajetória Profissional",
+    "heading": "Trajetória profissional",
     "empty": "Nenhuma experiência registada ainda.",
     "present": "Presente",
     "company_logo_alt": "Logo da empresa {{name}}",
@@ -34,7 +34,7 @@
     }
   },
   "certificates": {
-    "heading": "Educação e Certificados",
+    "heading": "Educação e certificados",
     "empty": "Nenhum certificado registado ainda.",
     "view_credential": "Ver Credencial"
   },
