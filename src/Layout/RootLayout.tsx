@@ -8,8 +8,9 @@ import Transition from '../components/main/Transition'
 import { Outlet, useLocation } from 'react-router-dom'
 
 function RootLayout() {
-  const { key } = useLocation()
-  const pathNameKey = key
+  // Re-run the page transition only when the route changes, not when the
+  // query string changes (filters, search and pagination live in the URL).
+  const { pathname } = useLocation()
 
   return (
     <MotionConfig reducedMotion="user">
@@ -18,7 +19,7 @@ function RootLayout() {
 
         <TopLeftImg />
         <Header />
-        <motion.div key={pathNameKey} className="h-full">
+        <motion.div key={pathname} className="h-full">
           <Transition />
           <Outlet />
         </motion.div>

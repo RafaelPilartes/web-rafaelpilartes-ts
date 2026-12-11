@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useAdminProfileViewModel } from '@/viewModels/admin-profile.viewmodel'
 import { CrudPage } from '@/components/admin/ui/CrudPage'
 import { AdminProfileEntity } from '@/core/entities/AdminProfileEntity'
@@ -9,9 +9,8 @@ const PAGE_SIZE = 10
 
 export default function AdminsPage() {
   const vm = useAdminProfileViewModel()
-  const [page, setPage] = useState(0)
-  const [pageSize, setPageSize] = useState(PAGE_SIZE)
-  const [search, setSearch] = useState('')
+  const { page, pageSize, search, setPage, setPageSize, setSearch } =
+    useListUrlState(PAGE_SIZE)
 
   const { data, isLoading } = vm.getAllAdminProfiles(pageSize, page * pageSize, search || undefined)
 

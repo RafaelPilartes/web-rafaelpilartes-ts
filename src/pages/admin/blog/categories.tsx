@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useBlogCategoryViewModel } from '@/viewModels/blog-category.viewmodel'
 import { CrudPage } from '@/components/admin/ui/CrudPage'
 import { Column } from '@/components/admin/ui/DataTable'
@@ -13,9 +13,8 @@ export default function BlogCategoriesPage() {
     isCreating,
     isDeleting
   } = useBlogCategoryViewModel()
-  const [page, setPage] = useState(0)
-  const [pageSize, setPageSize] = useState(20)
-  const [search, setSearch] = useState('')
+  const { page, pageSize, search, setPage, setPageSize, setSearch } =
+    useListUrlState(20)
 
   const { data, isLoading } = getAllCategories(
     pageSize,

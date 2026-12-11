@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useTechnologyViewModel } from '@/viewModels/technology.viewmodel'
 import { CrudPage } from '@/components/admin/ui/CrudPage'
 import { TechnologyEntity } from '@/core/entities/portfolio/TechnologyEntity'
@@ -8,9 +8,8 @@ const PAGE_SIZE = 20
 
 export default function TechnologiesPage() {
   const vm = useTechnologyViewModel()
-  const [page, setPage] = useState(0)
-  const [pageSize, setPageSize] = useState(PAGE_SIZE)
-  const [search, setSearch] = useState('')
+  const { page, pageSize, search, setPage, setPageSize, setSearch } =
+    useListUrlState(PAGE_SIZE)
   const { data, isLoading } = vm.getAllTechnologies(
     pageSize,
     page * pageSize,

@@ -4,6 +4,7 @@ import { getDateLocale } from '@/utils/dateLocale'
 import Circles from '../../../components/main/Circles'
 import { PageIntroduction } from '../../../components/main/PageIntroduction'
 import { Link } from 'react-router-dom'
+import { parsePage, useUrlState } from '@/lib/hooks/useUrlState'
 import { AiOutlineArrowRight } from 'react-icons/ai'
 import { HiChevronLeft, HiChevronRight, HiMagnifyingGlass } from 'react-icons/hi2'
 import { useBlogCategoryViewModel } from '@/viewModels/blog-category.viewmodel'
@@ -49,9 +50,13 @@ const BlogPostSkeleton = () => (
 
 const Blog = () => {
   const { t, i18n } = useTranslation('blog')
-  const [activeFilterId, setActiveFilterId] = useState<string>('ALL')
-  const [searchQuery, setSearchQuery] = useState('')
-  const [currentPage, setCurrentPage] = useState(1)
+  const [urlState, setUrlState] = useUrlState({ q: '', category: '', page: '1' })
+  const searchQuery = urlState.q
+  const currentPage = parsePage(urlState.page)
+  const setCurrentPage = (page: number) => {
+    setUrlState({ page })
+    document.getElementById('blog-list')?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   const debouncedSearch = useDebounce(searchQuery, 500)
 
@@ -61,6 +66,10 @@ const Blog = () => {
 
   const { data: catResponse, isLoading: isLoadingCats } = getAllCategories()
   const categories = catResponse?.data || []
+  // The URL carries the category slug; the API filters by id.
+  const activeCategory = categories.find(cat => cat.slug === urlState.category)
+  const activeFilterId = activeCategory?.id ?? 'ALL'
+  const waitingForCategory = Boolean(urlState.category) && isLoadingCats
 
   // Setup Filters
   const filters = activeFilterId !== 'ALL' ? { category_id: activeFilterId } : undefined
@@ -72,14 +81,12 @@ const Blog = () => {
   const totalCount = postResponse?.pagination?.total || 0
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE)
 
-  const handleFilterChange = (categoryId: string) => {
-    setActiveFilterId(categoryId)
-    setCurrentPage(1)
+  const handleFilterChange = (categorySlug: string) => {
+    setUrlState({ category: categorySlug === 'ALL' ? null : categorySlug, page: null })
   }
 
   const handleSearch = (value: string) => {
-    setSearchQuery(value)
-    setCurrentPage(1)
+    setUrlState({ q: value, page: null }, { replace: true })
   }
 
   const introductionData = {
@@ -95,7 +102,7 @@ const Blog = () => {
     <main className="flex flex-col gap-6 items-center justify-center">
       <PageIntroduction {...introductionData} />
 
-      <section className="container py-4">
+      <section id="blog-list" className="container scroll-mt-24 py-4">
         {/* Search + Filter Bar */}
         <div className="flex flex-col gap-4 mb-10">
           {/* Search */}
@@ -130,7 +137,7 @@ const Blog = () => {
             ) : categories.map((cat) => (
               <button
                 key={cat.id}
-                onClick={() => handleFilterChange(cat.id)}
+                onClick={() => handleFilterChange(cat.slug)}
                 className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 border
                   ${
                     activeFilterId === cat.id
@@ -149,7 +156,7 @@ const Blog = () => {
            <p className="text-center text-accent-text py-20 bg-accent/10 rounded-2xl">
               {t('error')}
            </p>
-        ) : isLoadingPosts ? (
+        ) : isLoadingPosts || waitingForCategory ? (
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {Array.from({ length: 3 }).map((_, i) => <BlogPostSkeleton key={i} />)}
            </div>
@@ -261,7 +268,7 @@ const Blog = () => {
         {totalPages > 1 && (
           <div className="flex items-center justify-center gap-4 pt-12 pb-4">
             <button
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
               disabled={currentPage === 1 || isLoadingPosts}
               className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent-text transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
@@ -289,7 +296,7 @@ const Blog = () => {
             </div>
 
             <button
-              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
               disabled={currentPage === totalPages || isLoadingPosts}
               className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent-text transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
