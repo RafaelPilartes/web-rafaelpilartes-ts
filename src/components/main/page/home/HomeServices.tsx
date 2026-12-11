@@ -6,7 +6,6 @@ import { RxArrowTopRight } from 'react-icons/rx'
 import { Globe, Plus, Server, Smartphone, PenTool, Wrench, type LucideIcon } from 'lucide-react'
 import { ButtonBase } from '../../../../components/main/ButtonBase'
 import { useServiceViewModel } from '@/viewModels/service.viewmodel'
-import { useProjectViewModel } from '@/viewModels/project.viewmodel'
 import { ServiceEntity } from '@/core/entities/content/ServiceEntity'
 import { Skeleton } from '../../ui/Skeleton'
 import { cn } from '@/lib/tailwind-merge'
@@ -21,6 +20,8 @@ const SERVICE_DETAILS: Record<string, ServiceDetails> = {
   Server: { Icon: Server, tags: ['Node.js', 'Fastify', 'PostgreSQL', 'Supabase', 'REST'], preview: 'api' },
   PenTool: { Icon: PenTool, tags: ['Figma', 'Design system', 'UI/UX', 'Branding'], preview: 'design' }
 }
+/** Real web screen (Portal dos Intérpretes landing) for the web preview. */
+const WEB_SCREEN = '/images/projects/screens/portal-2.webp'
 const FALLBACK_DETAILS: ServiceDetails = { Icon: Wrench, tags: [], preview: 'browser' }
 
 const detailsFor = (service: ServiceEntity): ServiceDetails =>
@@ -31,14 +32,10 @@ export const HomeServices = () => {
   const navigate = useNavigate()
   const baseId = useId()
   const { getAllServices } = useServiceViewModel()
-  const { getPublishedProjects } = useProjectViewModel()
   const { data: response, isLoading, isError } = getAllServices(4)
-  // Same query as the projects section, so it is served from cache.
-  const { data: projectsResponse } = getPublishedProjects(3)
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   const services = response?.data || []
-  const projectScreens = (projectsResponse?.data || []).map(project => project.thumbnail?.url)
 
   if (isError) return null
 
@@ -76,7 +73,7 @@ export const HomeServices = () => {
               const isOpen = openIndex === index
               const panelId = `${baseId}-panel-${index}`
               const buttonId = `${baseId}-button-${index}`
-              const image = preview === 'phone' ? projectScreens[1] ?? projectScreens[0] : projectScreens[0]
+              const image = preview === 'browser' ? WEB_SCREEN : undefined
 
               return (
                 <div key={service.id ?? index} className="border-b border-white/10">

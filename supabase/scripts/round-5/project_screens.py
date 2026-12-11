@@ -102,3 +102,16 @@ if __name__ == '__main__':
     for name, job in JOBS.items():
         job().save(OUT / f'{name}.webp', quality=82, method=6)
         print(name)
+
+
+def service_frames() -> None:
+    """Home 'What I do' mobile preview: three real Kandengue app screens."""
+    out = ROOT / 'public/images/services'
+    out.mkdir(parents=True, exist_ok=True)
+    for i, frame in enumerate(('kandengue-5', 'kandengue-4', 'kandengue-6'), start=1):
+        im = Image.open(FRAMES / f'{frame}.png').convert('RGB')
+        im.resize((360, round(360 * im.height / im.width)), Image.LANCZOS).save(out / f'kandengue-app-{i}.webp', quality=82, method=6)
+
+
+if __name__ == '__main__' and '--services' in sys.argv:
+    service_frames()
