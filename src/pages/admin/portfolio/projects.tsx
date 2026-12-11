@@ -1,3 +1,5 @@
+import { useListUrlState } from '@/lib/hooks/useListUrlState'
+import { useUrlState } from '@/lib/hooks/useUrlState'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useProjectViewModel } from '@/viewModels/project.viewmodel'
@@ -23,10 +25,12 @@ export default function ProjectsPage() {
   const navigate = useNavigate()
   const { getAllProjects, deleteProject, isDeleting, setProjectPublished, isPublishing } =
     useProjectViewModel()
-  const [status, setStatus] = useState<StatusFilter>('all')
-  const [page, setPage] = useState(0)
-  const [pageSize, setPageSize] = useState(PAGE_SIZE)
-  const [search, setSearch] = useState('')
+  const { page, pageSize, search, setPage, setPageSize, setSearch } =
+    useListUrlState(PAGE_SIZE)
+  const [{ status: statusParam }, setUrlState] = useUrlState({ status: 'all', page: '1' })
+  const status: StatusFilter = STATUS_TABS.some(tab => tab.value === statusParam)
+    ? (statusParam as StatusFilter)
+    : 'all'
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null)
 
   const { data, isLoading } = getAllProjects(
@@ -143,10 +147,7 @@ export default function ProjectsPage() {
             key={tab.value}
             role="tab"
             aria-selected={status === tab.value}
-            onClick={() => {
-              setStatus(tab.value)
-              setPage(0)
-            }}
+            onClick={() => setUrlState({ status: tab.value, page: null })}
             className={`dash-btn dash-btn-sm ${status === tab.value ? 'dash-btn-primary' : 'dash-btn-ghost'}`}
           >
             {tab.label}

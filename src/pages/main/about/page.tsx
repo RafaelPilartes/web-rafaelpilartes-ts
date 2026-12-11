@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useUrlState } from '@/lib/hooks/useUrlState'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaReact, FaWordpress, FaFigma } from 'react-icons/fa'
 import {
@@ -73,6 +73,14 @@ const toolsItems = [
 ]
 
 const statsValues = ['5+', '18+', '24+']
+
+const TAB_KEYS = ['experience', 'skills', 'certificates'] as const
+type TabKey = (typeof TAB_KEYS)[number]
+const TAB_BY_KEY: Record<TabKey, string> = {
+  experience: 'Experience',
+  skills: 'Skills',
+  certificates: 'Certificates'
+}
 
 const ExperienceTabWrapper = () => {
   const { t } = useTranslation('about')
@@ -178,14 +186,17 @@ const CertificatesTabWrapper = () => {
 
 const About = () => {
   const { t } = useTranslation('about')
-  const [activeTab, setActiveTab] = useState<string>('Experience')
-
-  useEffect(() => {
-    const hash = window.location.hash.toLowerCase()
-    if (hash === '#skills') setActiveTab('Skills')
-    else if (hash === '#certificates') setActiveTab('Certificates')
-    else if (hash === '#experience') setActiveTab('Experience')
-  }, [])
+  const [{ tab: tabParam }, setUrlState] = useUrlState({ tab: 'experience' })
+  // Legacy links used #skills / #certificates; the query param wins when present.
+  const legacyHash = window.location.hash.slice(1).toLowerCase()
+  const tabKey = TAB_KEYS.includes(tabParam as TabKey)
+    ? (tabParam as TabKey)
+    : TAB_KEYS.includes(legacyHash as TabKey)
+      ? (legacyHash as TabKey)
+      : 'experience'
+  const activeTab = TAB_BY_KEY[tabKey]
+  const setActiveTab = (tab: string) =>
+    setUrlState({ tab: tab.toLowerCase() })
 
   const skillsData = [
     {

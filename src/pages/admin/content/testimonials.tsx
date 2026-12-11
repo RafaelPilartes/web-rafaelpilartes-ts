@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useTestimonialViewModel } from '@/viewModels/testimonial.viewmodel'
 import { CrudPage } from '@/components/admin/ui/CrudPage'
 import { TestimonialEntity } from '@/core/entities/content/TestimonialEntity'
@@ -7,9 +7,8 @@ import { Column } from '@/components/admin/ui/DataTable'
 const PAGE_SIZE = 10
 export default function TestimonialsPage() {
   const vm = useTestimonialViewModel()
-  const [page, setPage] = useState(0)
-  const [pageSize, setPageSize] = useState(PAGE_SIZE)
-  const [search, setSearch] = useState('')
+  const { page, pageSize, search, setPage, setPageSize, setSearch } =
+    useListUrlState(PAGE_SIZE)
   const { data, isLoading } = vm.getAllTestimonials(pageSize, page * pageSize, search || undefined)
 
   const columns: Column<TestimonialEntity>[] = [

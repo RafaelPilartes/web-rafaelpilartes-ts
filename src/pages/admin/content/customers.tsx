@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useCustomerViewModel } from '@/viewModels/customer.viewmodel'
 import { CrudPage } from '@/components/admin/ui/CrudPage'
 import { CustomerEntity } from '@/core/entities/content/CustomerEntity'
@@ -7,9 +7,8 @@ import { Column } from '@/components/admin/ui/DataTable'
 const PAGE_SIZE = 10
 export default function CustomersPage() {
   const vm = useCustomerViewModel()
-  const [page, setPage] = useState(0)
-  const [pageSize, setPageSize] = useState(PAGE_SIZE)
-  const [search, setSearch] = useState('')
+  const { page, pageSize, search, setPage, setPageSize, setSearch } =
+    useListUrlState(PAGE_SIZE)
   const { data, isLoading } = vm.getAllCustomers(pageSize, page * pageSize, search || undefined)
 
   const columns: Column<CustomerEntity>[] = [

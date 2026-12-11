@@ -1,20 +1,23 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
 /**
- * Componente que força o scroll para o topo (0,0) sempre que a rota muda.
- * Requisito: Instantâneo e funciona mesmo se clicar no link da mesma página.
+ * Scrolls to the top when the route changes, and when a link to the current
+ * page is clicked again. Query-string-only changes (filters, search,
+ * pagination kept in the URL) do not reset the scroll position.
  */
 function ScrollToTop() {
-  const { pathname, key } = useLocation()
+  const { pathname, search, key } = useLocation()
+  const previous = useRef({ pathname, search })
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'auto',
-    })
-  }, [pathname, key])
+    const queryOnlyChange =
+      previous.current.pathname === pathname && previous.current.search !== search
+    previous.current = { pathname, search }
+    if (queryOnlyChange) return
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [pathname, search, key])
 
   return null
 }

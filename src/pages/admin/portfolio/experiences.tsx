@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useListUrlState } from '@/lib/hooks/useListUrlState'
+import { useEffect } from 'react'
 import { useWorkExperienceViewModel } from '@/viewModels/work-experience.viewmodel'
 import { CrudPage } from '@/components/admin/ui/CrudPage'
 import { WorkExperienceEntity } from '@/core/entities/portfolio/WorkExperienceEntity'
@@ -8,9 +9,8 @@ const PAGE_SIZE = 10
 
 export default function ExperiencesPage() {
   const vm = useWorkExperienceViewModel()
-  const [page, setPage] = useState(0)
-  const [pageSize, setPageSize] = useState(PAGE_SIZE)
-  const [search, setSearch] = useState('')
+  const { page, pageSize, search, setPage, setPageSize, setSearch } =
+    useListUrlState(PAGE_SIZE)
   const { data, isLoading } = vm.getAllExperiences(
     pageSize,
     page * pageSize,

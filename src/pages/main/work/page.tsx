@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { parsePage, useUrlState } from '@/lib/hooks/useUrlState'
 import { useTranslation } from 'react-i18next'
 import { ProjectCard } from '../../../components/main/ProjectCard'
 import { PageIntroduction } from '../../../components/main/PageIntroduction'
@@ -52,8 +52,13 @@ const ProjectCardSkeleton = ({ index = 0 }: { index?: number }) => {
 
 const Projects = () => {
   const { t } = useTranslation('work')
-  const [activeFilter, setActiveFilter] = useState<string>('ALL')
-  const [currentPage, setCurrentPage] = useState(1)
+  const [urlState, setUrlState] = useUrlState({ category: '', page: '1' })
+  const activeFilter = urlState.category || 'ALL'
+  const currentPage = parsePage(urlState.page)
+  const setCurrentPage = (page: number) => {
+    setUrlState({ page })
+    document.getElementById('works-list')?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   const { getPublishedProjects } = useProjectViewModel()
 
@@ -91,15 +96,14 @@ const Projects = () => {
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE)
 
   const handleFilterChange = (filter: string) => {
-    setActiveFilter(filter)
-    setCurrentPage(1)
+    setUrlState({ category: filter === 'ALL' ? null : filter, page: null })
   }
 
   return (
     <main className="flex flex-col gap-6 w-full">
       <PageIntroduction {...introductionData} />
 
-      <div className="container flex flex-col gap-8 pb-12">
+      <div id="works-list" className="container flex scroll-mt-24 flex-col gap-8 pb-12">
         {/* Filters */}
         <div className="w-full flex flex-wrap items-center justify-center gap-3">
           {Object.entries(categoryLabels).map(([key, label]) => {
@@ -151,7 +155,7 @@ const Projects = () => {
         {totalPages > 1 && (
           <div className="flex items-center justify-center gap-4">
             <button
-              onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+              onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
               disabled={currentPage === 1 || isLoading}
               className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent-text transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >
@@ -177,7 +181,7 @@ const Projects = () => {
             </div>
 
             <button
-              onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+              onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
               disabled={currentPage === totalPages || isLoading}
               className="p-2.5 rounded-lg border border-gray-700 text-gray-400 hover:border-accent hover:text-accent-text transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             >

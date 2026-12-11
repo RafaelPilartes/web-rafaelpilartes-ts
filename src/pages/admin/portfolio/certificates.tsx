@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useCertificateViewModel } from '@/viewModels/certificate.viewmodel'
 import { CrudPage } from '@/components/admin/ui/CrudPage'
 import { CertificateEntity } from '@/core/entities/portfolio/CertificateEntity'
@@ -8,9 +8,8 @@ const PAGE_SIZE = 10
 
 export default function CertificatesPage() {
   const vm = useCertificateViewModel()
-  const [page, setPage] = useState(0)
-  const [pageSize, setPageSize] = useState(PAGE_SIZE)
-  const [search, setSearch] = useState('')
+  const { page, pageSize, search, setPage, setPageSize, setSearch } =
+    useListUrlState(PAGE_SIZE)
   const { data, isLoading } = vm.getAllCertificates(pageSize, page * pageSize, search || undefined)
 
   const columns: Column<CertificateEntity>[] = [

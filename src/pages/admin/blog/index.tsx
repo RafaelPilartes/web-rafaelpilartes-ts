@@ -1,3 +1,4 @@
+import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useBlogPostViewModel } from '@/viewModels/blog-post.viewmodel'
@@ -11,9 +12,8 @@ const PAGE_SIZE = 10
 export default function BlogPostsPage() {
   const navigate = useNavigate()
   const { getAllPosts, deletePost, isDeleting } = useBlogPostViewModel()
-  const [page, setPage] = useState(0)
-  const [pageSize, setPageSize] = useState(PAGE_SIZE)
-  const [search, setSearch] = useState('')
+  const { page, pageSize, search, setPage, setPageSize, setSearch } =
+    useListUrlState(PAGE_SIZE)
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null)
 
   const { data, isLoading } = getAllPosts(pageSize, page * pageSize, search || undefined)
