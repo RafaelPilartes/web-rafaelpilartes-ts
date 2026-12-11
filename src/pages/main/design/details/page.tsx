@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { HiArrowNarrowLeft } from 'react-icons/hi'
 import { usePublishedDesignWork } from '@/viewModels/design-work.viewmodel'
+import { useDesignWorkBlocks } from '@/viewModels/design-work-block.viewmodel'
+import { DesignCase } from '@/components/main/page/design/DesignCase'
 import { LogoConstruction } from '@/components/main/page/design/LogoConstruction'
 import { PageHead } from '@/components/common/PageHead'
 import { pickLocalized } from '@/lib/design/localize'
@@ -24,17 +26,20 @@ const Prose = ({ text }: { text: string }) => (
 )
 
 /**
- * Design case study. Every block is optional and only renders when the work
- * has content for it: brief, inspiration, logo construction (drawn on scroll),
- * palette, typography and applications.
+ * Design case study.
+ * - Works with blocks (design_work_blocks) render as modular bands (DesignCase).
+ * - Works without blocks keep the original layout from the work's own fields:
+ *   brief, inspiration, logo construction, palette, typography, applications,
+ *   each shown only when it has content.
  */
 export default function DesignWorkDetails() {
   const { slug } = useParams()
   const { t, i18n } = useTranslation('design')
   const isPt = i18n.language?.startsWith('pt')
   const { data: work, isLoading } = usePublishedDesignWork(slug)
+  const { data: blocks = [], isLoading: blocksLoading } = useDesignWorkBlocks(work?.id)
 
-  if (isLoading) {
+  if (isLoading || (work && blocksLoading)) {
     return <main className="container min-h-screen pt-32" aria-busy="true" />
   }
 
@@ -54,6 +59,15 @@ export default function DesignWorkDetails() {
   const brief = pickLocalized(isPt, work.brief, work.brief_pt)
   const inspiration = pickLocalized(isPt, work.inspiration, work.inspiration_pt)
   const construction = pickLocalized(isPt, work.construction_notes, work.construction_notes_pt)
+
+  if (blocks.length > 0) {
+    return (
+      <main className="relative">
+        <PageHead title={`${title} | Design | Rafael Pilartes`} description={summary || t('description')} path={`/design/${work.slug}`} image={work.cover_url ? { url: work.cover_url, alt: title } : undefined} />
+        <DesignCase work={work} blocks={blocks} />
+      </main>
+    )
+  }
 
   const copyHex = async (hex: string) => {
     try {

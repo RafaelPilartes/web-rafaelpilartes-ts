@@ -1,8 +1,11 @@
+import { Link } from 'react-router-dom'
+import { Blocks } from 'lucide-react'
 import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useDesignWorkViewModel } from '@/viewModels/design-work.viewmodel'
 import { CrudPage } from '@/components/admin/ui/CrudPage'
 import { Column } from '@/components/admin/ui/DataTable'
 import { DesignWorkFormRow, fromDesignWorkForm, toDesignWorkFormRow } from '@/lib/design/designWorkForm'
+import { WORK_KIND_LABELS } from '@/lib/design/blocks'
 
 const PAGE_SIZE = 10
 
@@ -28,6 +31,20 @@ export default function DesignWorksPage() {
       render: item => <span className="text-sm" style={{ color: 'var(--dash-text-muted)' }}>{item.client_name || '—'}</span>
     },
     {
+      key: 'kind',
+      label: 'Tipo',
+      render: item => <span className="text-sm" style={{ color: 'var(--dash-text-muted)' }}>{WORK_KIND_LABELS[item.kind as keyof typeof WORK_KIND_LABELS] ?? '—'}</span>
+    },
+    {
+      key: 'id',
+      label: 'Página',
+      render: item => (
+        <Link to={`/admin/design/${item.id}/blocks`} className="dash-btn dash-btn-secondary dash-btn-sm" onClick={event => event.stopPropagation()}>
+          <Blocks size={14} /> Blocos
+        </Link>
+      )
+    },
+    {
       key: 'is_published',
       label: 'Estado',
       render: item => (
@@ -41,7 +58,7 @@ export default function DesignWorksPage() {
   return (
     <CrudPage
       title="Design"
-      subtitle="Identidades e trabalhos de design. Só os publicados aparecem no site; o menu e a secção da home ficam escondidos até haver um."
+      subtitle="Identidades e trabalhos de design. A página de cada caso faz-se em Blocos. Só os publicados aparecem no site; o menu e a secção da home ficam escondidos até haver um. Publicar ou editar atualiza o site em poucos minutos."
       columns={columns}
       data={rows}
       total={data?.pagination?.total ?? 0}
@@ -56,6 +73,16 @@ export default function DesignWorksPage() {
         { key: 'title', label: 'Título (EN)', placeholder: 'Brand identity for …' },
         { key: 'title_pt', label: 'Título (PT)', placeholder: 'Identidade visual para …' },
         { key: 'slug', label: 'Slug', placeholder: 'nome-do-cliente', autoFillSlugFrom: 'title' },
+        {
+          key: 'kind',
+          label: 'Tipo de trabalho (define os blocos da predefinição)',
+          type: 'select',
+          options: [
+            { label: 'Identidade (todos os blocos)', value: 'identity' },
+            { label: 'Logo', value: 'logo' },
+            { label: 'Posts', value: 'posts' }
+          ]
+        },
         { key: 'client_name', label: 'Cliente', placeholder: 'Nome do cliente' },
         { key: 'year', label: 'Ano', placeholder: '2026' },
         { key: 'category', label: 'Categoria', placeholder: 'Identidade visual' },

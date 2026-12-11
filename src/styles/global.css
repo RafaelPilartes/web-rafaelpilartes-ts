@@ -195,3 +195,33 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-backdrop, .hero-halo, .hero-subject { transform: none; will-change: auto; }
 }
+
+/* ── Design case bands (src/components/main/page/design/DesignCase.tsx) ──
+   Full-width bands alternate dark and light; text colours come from the band
+   so every block reads on both. Content leaves room for the fixed section
+   index on the left (lg+) and for the side nav on the right (.container). */
+.case-dark {
+  --case-fg: 244 239 234;
+  --case-muted: 244 239 234 / 0.68;
+  --case-faint: 244 239 234 / 0.45;
+  --case-line: 255 255 255 / 0.1;
+  --case-accent: 224 73 90;
+  background: rgb(var(--color-canvas));
+}
+.case-light {
+  --case-fg: 10 11 19;
+  --case-muted: 10 11 19 / 0.7;
+  --case-faint: 10 11 19 / 0.5;
+  --case-line: 10 11 19 / 0.12;
+  --case-accent: 194 42 58;
+  background: #ffffff;
+}
+.case-fg { color: rgb(var(--case-fg)); }
+.case-muted { color: rgb(var(--case-muted)); }
+.case-faint { color: rgb(var(--case-faint)); }
+.case-accent { color: rgb(var(--case-accent)); }
+.case-line { border-color: rgb(var(--case-line)); }
+.case-index { left: max(1.25rem, calc((100vw - 1200px) / 2 - 8rem)); }
+@media (min-width: 960px) {
+  .case-content { padding-left: 11.5rem; }
+}

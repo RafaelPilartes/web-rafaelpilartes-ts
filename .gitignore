@@ -32,3 +32,4 @@ supabase/vfncmbcjpypsdkayojcf/
 # Local reports and session handoff (not versioned)
 docs/handoff.md
 docs/reports/
+supabase/.temp/

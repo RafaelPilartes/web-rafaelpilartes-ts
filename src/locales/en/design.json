@@ -20,5 +20,56 @@
     "applications": "Applications"
   },
   "copyHex": "Copy {{hex}}",
-  "copied": "{{hex}} copied"
+  "copied": "{{hex}} copied",
+  "index": "Case sections",
+  "copyHint": "Click to copy",
+  "blocks": {
+    "cover": "Cover",
+    "brief": "Brief and challenge",
+    "before_after": "Before and after",
+    "construction": "Logo construction",
+    "rejected": "Rejected routes",
+    "variations": "Logo variations",
+    "icon": "Icon and sizes",
+    "color": "Colour",
+    "typography": "Typography",
+    "graphic": "Graphic element",
+    "mockups": "Mockups",
+    "posts": "Posts",
+    "closing": "Closing"
+  },
+  "brief": {
+    "asked": "The brief",
+    "challenge": "The challenge",
+    "deliverables": "Deliverables"
+  },
+  "beforeAfter": {
+    "before": "Before",
+    "after": "After",
+    "handle": "Divider between before and after",
+    "value": "{{value}}% of the after visible",
+    "hint": "Drag the divider, or use the arrow keys."
+  },
+  "rejected": {
+    "badge": "Rejected"
+  },
+  "icon": {
+    "alt": "Icon",
+    "min": "{{size}}px · minimum"
+  },
+  "typography": {
+    "sample": "From problem to product, without losing the detail."
+  },
+  "lightbox": {
+    "label": "Enlarged image",
+    "open": "Enlarge {{name}}",
+    "close": "Close",
+    "previous": "Previous image",
+    "next": "Next image"
+  },
+  "closing": {
+    "next": "Next work",
+    "ctaEyebrow": "Got a brand to design?",
+    "cta": "Let's talk"
+  }
 }
