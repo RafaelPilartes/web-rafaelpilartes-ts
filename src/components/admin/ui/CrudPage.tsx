@@ -352,7 +352,7 @@ export function CrudPage<T extends { id: string }>({
           }}
           className="dash-btn dash-btn-primary dash-btn-sm"
         >
-          <Plus size={16} /> Add New
+          <Plus size={16} /> Adicionar
         </button>
       </div>
 

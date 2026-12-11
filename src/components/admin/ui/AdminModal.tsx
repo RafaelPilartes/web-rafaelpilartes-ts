@@ -104,7 +104,8 @@ export function AdminModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="dash-modal-overlay"
+          // Portalled to <body>, outside the panel wrapper: set the panel font here.
+          className="dash-modal-overlay font-poppins"
           onMouseDown={event => {
             if (event.target === event.currentTarget) requestClose()
           }}
