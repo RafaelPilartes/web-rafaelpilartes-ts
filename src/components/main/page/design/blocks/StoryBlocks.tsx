@@ -1,0 +1,181 @@
+import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { HiArrowNarrowLeft, HiArrowNarrowRight } from 'react-icons/hi'
+import { LogoConstruction } from '../LogoConstruction'
+import { BeforeAfterSlider } from '../BeforeAfterSlider'
+import { ConstructionDrawing } from '../ConstructionDrawing'
+import { blockString, blockText } from '@/lib/design/blocks'
+import { pickLocalized } from '@/lib/design/localize'
+import { usePublishedDesignWorks } from '@/viewModels/design-work.viewmodel'
+import { BlockHeading, BlockProps, Caption, Prose } from './shared'
+
+/** Opening band: title, lead, client/year and the logo (drawn by the site) or an image. */
+export const CoverBlock = ({ block, work, isPt }: BlockProps) => {
+  const { t } = useTranslation('design')
+  const data = block.data
+  const title = blockText(data, 'title', isPt) || pickLocalized(isPt, work.title, work.title_pt)
+  const eyebrow = blockText(data, 'eyebrow', isPt) || work.category || t('subtitle')
+  const lead = blockText(data, 'lead', isPt) || pickLocalized(isPt, work.summary, work.summary_pt)
+  const logo = blockString(data, 'logo_svg')
+  // The work's cover image is the fallback only when there is no logo to show.
+  const image = blockString(data, 'image') || (logo ? '' : work.cover_url || '')
+
+  return (
+    <div className="flex flex-col gap-14">
+      <Link to="/design" className="case-faint inline-flex w-fit items-center gap-2 font-mono text-sm hover:text-accent-text">
+        <HiArrowNarrowLeft aria-hidden /> {t('back')}
+      </Link>
+      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+        <div className="flex flex-col gap-5">
+          <span className="case-accent font-mono text-sm">{eyebrow}</span>
+          <h1 className="case-fg text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.05] text-balance tracking-tight">{title}</h1>
+          {lead && <p className="case-muted max-w-xl text-lg !leading-relaxed">{lead}</p>}
+          <dl className="mt-2 flex flex-wrap gap-x-10 gap-y-3 font-mono text-sm">
+            {work.client_name && (
+              <div className="flex flex-col gap-1"><dt className="case-faint">{t('client')}</dt><dd className="case-fg">{work.client_name}</dd></div>
+            )}
+            {work.year && (
+              <div className="flex flex-col gap-1"><dt className="case-faint">{t('year')}</dt><dd className="case-fg">{work.year}</dd></div>
+            )}
+          </dl>
+        </div>
+        {logo ? (
+          <div className="flex items-center justify-center px-4 py-10">
+            <LogoConstruction svg={logo} label={title} />
+          </div>
+        ) : image ? (
+          <img src={image} alt={blockText(data, 'image_alt', isPt)} className="aspect-[4/5] w-full object-cover lg:aspect-[4/5]" />
+        ) : null}
+      </div>
+      {logo && image && (
+        <img src={image} alt={blockText(data, 'image_alt', isPt)} loading="lazy" className="aspect-[16/9] w-full object-cover" />
+      )}
+    </div>
+  )
+}
+
+/** What was asked and what made it hard, side by side. */
+export const BriefBlock = ({ block, isPt, label }: BlockProps) => {
+  const { t } = useTranslation('design')
+  const brief = blockText(block.data, 'brief', isPt)
+  const challenge = blockText(block.data, 'challenge', isPt)
+  const deliverables = blockText(block.data, 'deliverables', isPt).split('\n').map(line => line.trim()).filter(Boolean)
+
+  return (
+    <>
+      <BlockHeading label={label} />
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        {brief && (
+          <div className="flex flex-col gap-4">
+            <h3 className="case-fg text-xl font-semibold">{t('brief.asked')}</h3>
+            <Prose text={brief} />
+          </div>
+        )}
+        {challenge && (
+          <div className="flex flex-col gap-4">
+            <h3 className="case-fg text-xl font-semibold">{t('brief.challenge')}</h3>
+            <Prose text={challenge} />
+          </div>
+        )}
+      </div>
+      {deliverables.length > 0 && (
+        <div className="case-line mt-14 border-t pt-8">
+          <h3 className="case-faint mb-4 font-mono text-sm">{t('brief.deliverables')}</h3>
+          <ul className="flex flex-wrap gap-x-8 gap-y-3">
+            {deliverables.map(item => (
+              <li key={item} className="case-fg flex items-center gap-3">
+                <span aria-hidden className="h-3 w-1.5 -skew-x-[20deg] bg-accent" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  )
+}
+
+export const BeforeAfterBlock = ({ block, isPt, label }: BlockProps) => {
+  const { t } = useTranslation('design')
+  const before = blockString(block.data, 'before')
+  const after = blockString(block.data, 'after')
+  if (!before || !after) return null
+  const caption = blockText(block.data, 'caption', isPt)
+
+  return (
+    <>
+      <BlockHeading label={label} />
+      <figure>
+        <BeforeAfterSlider
+          before={before}
+          after={after}
+          beforeLabel={blockText(block.data, 'before_label', isPt) || t('beforeAfter.before')}
+          afterLabel={blockText(block.data, 'after_label', isPt) || t('beforeAfter.after')}
+          background={blockString(block.data, 'background')}
+        />
+        <Caption>{caption || t('beforeAfter.hint')}</Caption>
+      </figure>
+    </>
+  )
+}
+
+export const ConstructionBlock = ({ block, work, isPt, label }: BlockProps) => {
+  const svg = blockString(block.data, 'svg')
+  if (!svg) return null
+  return (
+    <>
+      <BlockHeading label={label} />
+      <div className="flex flex-col gap-12">
+        <ConstructionDrawing svg={svg} label={pickLocalized(isPt, work.title, work.title_pt)} />
+        <Prose text={blockText(block.data, 'notes', isPt)} className="lg:columns-2 lg:max-w-none lg:block lg:[&>p]:mb-4 lg:gap-12" />
+      </div>
+    </>
+  )
+}
+
+/** Result or quote, then the way to the next case (or to a conversation). */
+export const ClosingBlock = ({ block, work, isPt, label }: BlockProps) => {
+  const { t } = useTranslation('design')
+  const { data: works = [] } = usePublishedDesignWorks()
+  const result = blockText(block.data, 'result', isPt)
+  const quote = blockText(block.data, 'quote', isPt)
+  const author = blockString(block.data, 'quote_author')
+  const nextSlug = blockString(block.data, 'next_slug')
+
+  const others = works.filter(item => item.slug !== work.slug)
+  const currentIndex = works.findIndex(item => item.slug === work.slug)
+  const next = (nextSlug && others.find(item => item.slug === nextSlug)) || works[currentIndex + 1] || others[0]
+
+  return (
+    <>
+      <BlockHeading label={label} />
+      {result && <p className="case-fg max-w-4xl text-[clamp(1.5rem,3vw,2.5rem)] font-semibold leading-snug tracking-tight">{result}</p>}
+      {quote && (
+        <blockquote className="mt-12 max-w-3xl border-l-4 border-accent pl-6">
+          <p className="case-fg text-xl !leading-relaxed">{`“${quote}”`}</p>
+          {author && <footer className="case-faint mt-3 font-mono text-sm">{author}</footer>}
+        </blockquote>
+      )}
+      <div className="case-line mt-16 flex flex-wrap items-center justify-between gap-6 border-t pt-8">
+        {next ? (
+          <Link to={`/design/${next.slug}`} className="group flex flex-col gap-1">
+            <span className="case-faint font-mono text-sm">{t('closing.next')}</span>
+            <span className="case-fg inline-flex items-center gap-3 text-2xl font-semibold group-hover:text-accent-text">
+              {pickLocalized(isPt, next.title, next.title_pt)}
+              <HiArrowNarrowRight aria-hidden className="transition-transform group-hover:translate-x-1" />
+            </span>
+          </Link>
+        ) : (
+          <Link to="/contacts" className="group flex flex-col gap-1">
+            <span className="case-faint font-mono text-sm">{t('closing.ctaEyebrow')}</span>
+            <span className="case-fg inline-flex items-center gap-3 text-2xl font-semibold group-hover:text-accent-text">
+              {t('closing.cta')}
+              <HiArrowNarrowRight aria-hidden className="transition-transform group-hover:translate-x-1" />
+            </span>
+          </Link>
+        )}
+        <Link to="/design" className="case-faint font-mono text-sm hover:text-accent-text">{t('back')}</Link>
+      </div>
+    </>
+  )
+}

@@ -3,12 +3,14 @@ import {
   DesignApplication,
   DesignColor,
   DesignTypeface,
+  DesignWorkKind,
   DesignWorkProps
 } from '@/types/database/content'
 
 /** A brand / identity case study (designer side of the portfolio). */
 export class DesignWorkEntity extends BaseEntity {
   public readonly slug: string
+  public readonly kind: DesignWorkKind
   public readonly title: string
   public readonly title_pt: string | null
   public readonly client_name: string | null
@@ -34,6 +36,7 @@ export class DesignWorkEntity extends BaseEntity {
   constructor(props: DesignWorkProps) {
     super(props.id ?? '', props.created_at, props.updated_at)
     this.slug = props.slug
+    this.kind = props.kind ?? 'identity'
     this.title = props.title
     this.title_pt = props.title_pt ?? null
     this.client_name = props.client_name ?? null

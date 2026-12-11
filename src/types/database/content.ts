@@ -83,9 +83,45 @@ export interface DesignApplication {
   caption?: string
 }
 
+/** Picks the preset of blocks the admin offers for a case. */
+export type DesignWorkKind = 'identity' | 'logo' | 'posts'
+
+export type DesignBlockType =
+  | 'cover'
+  | 'brief'
+  | 'before_after'
+  | 'construction'
+  | 'rejected'
+  | 'variations'
+  | 'icon'
+  | 'color'
+  | 'typography'
+  | 'graphic'
+  | 'mockups'
+  | 'posts'
+  | 'closing'
+
+/**
+ * Block content. Text fields come in pairs (`title` EN, `title_pt` PT);
+ * images, hex values and SVG markup are shared. Lists hold objects with the
+ * same convention. See src/lib/design/blocks.ts for the fields of each type.
+ */
+export type DesignBlockData = Record<string, unknown>
+
+export interface DesignWorkBlockProps {
+  id?: string
+  work_id: string
+  type: DesignBlockType
+  position: number
+  data?: DesignBlockData
+  created_at?: Date
+  updated_at?: Date
+}
+
 export interface DesignWorkProps {
   id?: string
   slug: string
+  kind?: DesignWorkKind
   title: string
   title_pt?: string | null
   client_name?: string | null

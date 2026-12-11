@@ -6,8 +6,9 @@
  * JSON-LD between the `seo:start`/`seo:end` markers. Vercel serves these thanks
  * to `cleanUrls`. It also writes dist/sitemap.xml with image entries.
  *
- * Projects and posts are read from Supabase (public, RLS read-only) at build
- * time, so content published in the admin reaches the HTML on the next build.
+ * Projects, posts and design works are read from Supabase (public, RLS
+ * read-only) at build time. Publishing in the admin queues a rebuild through
+ * the site-redeploy Edge Function (see supabase/functions/site-redeploy).
  *
  * Run: node --experimental-strip-types scripts/build-seo.ts
  */
@@ -170,6 +171,7 @@ ${urls.join('\n')}
 
 // ---------- routes ----------
 interface ProjectRow { id: string; slug: string; title: string; short_description: string; title_pt?: string | null; short_description_pt?: string | null; thumbnail?: { url?: string }; page_thumbnail?: { url?: string }; updated_at?: string }
+interface DesignWorkRow { slug: string; title: string; title_pt?: string | null; summary?: string | null; summary_pt?: string | null; cover_url?: string | null; updated_at?: string }
 interface PostRow { slug: string; title: string; excerpt: string; cover_image?: string; published_at?: string; updated_at?: string }
 
 async function main() {
@@ -224,9 +226,31 @@ async function main() {
     })
   }
 
+  // Design: the list page and each case only exist once something is published
+  // (the nav link and home section follow the same rule).
+  const designWorks = await fetchRows<DesignWorkRow>('design_works', 'select=slug,title,title_pt,summary,summary_pt,cover_url,updated_at&is_published=eq.true&order=sort_order.asc')
+  if (designWorks.length > 0) {
+    routes.push({ ...STATIC_PAGES.design, sitemapImages: designWorks.flatMap(w => (w.cover_url ? [{ loc: w.cover_url, title: w.title }] : [])) })
+    for (const w of designWorks) {
+      const title = w.title_pt?.trim() || w.title
+      const description = w.summary_pt?.trim() || w.summary?.trim() || STATIC_PAGES.design.description
+      const path = `/design/${w.slug}`
+      routes.push({
+        path,
+        title: `${title} | Design de Rafael Pilartes`,
+        description,
+        type: 'article',
+        image: w.cover_url ? { url: w.cover_url, alt: `${title}, caso de design de Rafael Pilartes` } : undefined,
+        jsonLd: [{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: title, description, url: absoluteUrl(path), image: w.cover_url ?? undefined, creator: { '@id': `${SITE_URL}/#person` } }],
+        sitemapImages: w.cover_url ? [{ loc: w.cover_url, title }] : [],
+        lastmod: w.updated_at
+      })
+    }
+  }
+
   for (const r of routes) writeRoute(template, r)
   writeFileSync(join(DIST, 'sitemap.xml'), renderSitemap(routes))
-  console.log(`[build-seo] ${routes.length} routes (${projects.length} projects, ${posts.length} posts), sitemap with ${routes.reduce((n, r) => n + sitemapImages(r).length, 0)} own images`)
+  console.log(`[build-seo] ${routes.length} routes (${projects.length} projects, ${posts.length} posts, ${designWorks.length} design works), sitemap with ${routes.reduce((n, r) => n + sitemapImages(r).length, 0)} own images`)
 }
 
 main().catch(error => {

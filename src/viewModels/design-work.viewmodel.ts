@@ -7,6 +7,7 @@ export const DESIGN_WORK_KEYS = {
   all: ['design-works'] as const,
   list: (filters: string) => [...DESIGN_WORK_KEYS.all, 'list', { filters }] as const,
   published: (limit?: number) => [...DESIGN_WORK_KEYS.all, 'published', { limit }] as const,
+  byId: (id: string) => [...DESIGN_WORK_KEYS.all, 'id', id] as const,
   bySlug: (slug: string) => [...DESIGN_WORK_KEYS.all, 'slug', slug] as const,
   publishedCount: () => [...DESIGN_WORK_KEYS.all, 'published-count'] as const
 }
@@ -25,6 +26,14 @@ export const usePublishedDesignWork = (slug: string | undefined) =>
     queryFn: () => designWorkUseCase.executeGetPublishedBySlug(slug ?? ''),
     enabled: !!slug,
     staleTime: 5 * 60 * 1000
+  })
+
+/** Admin: one work by id, drafts included. */
+export const useDesignWorkById = (id: string | undefined) =>
+  useQuery({
+    queryKey: DESIGN_WORK_KEYS.byId(id ?? ''),
+    queryFn: () => designWorkUseCase.executeGetById(id ?? ''),
+    enabled: !!id
   })
 
 /** True once at least one work is published (menu link + home section). */

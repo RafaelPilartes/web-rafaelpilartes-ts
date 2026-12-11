@@ -61,6 +61,7 @@ const CustomersPage = React.lazy(
   () => import('@/pages/admin/content/customers')
 )
 const DesignWorksPage = React.lazy(() => import('@/pages/admin/design/works'))
+const DesignWorkBlocksPage = React.lazy(() => import('@/pages/admin/design/blocks'))
 const QualitiesPage = React.lazy(
   () => import('@/pages/admin/content/qualities')
 )
@@ -335,6 +336,14 @@ export function Router() {
             element={
               <React.Suspense fallback={<AdminLoading />}>
                 <DesignWorksPage />
+              </React.Suspense>
+            }
+          />
+          <Route
+            path="design/:workId/blocks"
+            element={
+              <React.Suspense fallback={<AdminLoading />}>
+                <DesignWorkBlocksPage />
               </React.Suspense>
             }
           />

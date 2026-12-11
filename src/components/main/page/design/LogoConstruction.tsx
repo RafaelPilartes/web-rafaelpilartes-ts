@@ -1,28 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useInView, useReducedMotion } from 'framer-motion'
+import { sanitizeSvg } from '@/lib/design/sanitizeSvg'
 
 const SHAPES = 'path, circle, ellipse, rect, line, polyline, polygon'
-
-/** Drops scripts, event handlers and external references from admin-provided SVG. */
-const sanitizeSvg = (markup: string) => {
-  const doc = new DOMParser().parseFromString(markup, 'image/svg+xml')
-  const svg = doc.querySelector('svg')
-  if (!svg || doc.querySelector('parsererror')) return null
-  svg.querySelectorAll('script, foreignObject, iframe').forEach(node => node.remove())
-  svg.querySelectorAll('*').forEach(node => {
-    for (const attr of [...node.attributes]) {
-      const value = attr.value.trim().toLowerCase()
-      if (attr.name.startsWith('on') || ((attr.name === 'href' || attr.name === 'xlink:href') && !value.startsWith('#'))) {
-        node.removeAttribute(attr.name)
-      }
-    }
-  })
-  svg.removeAttribute('width')
-  svg.removeAttribute('height')
-  svg.setAttribute('class', 'h-full w-full')
-  svg.setAttribute('role', 'img')
-  return svg.outerHTML
-}
 
 /**
  * Shows the logo being drawn: every shape first traces its outline

@@ -20,5 +20,56 @@
     "applications": "Aplicações"
   },
   "copyHex": "Copiar {{hex}}",
-  "copied": "{{hex}} copiado"
+  "copied": "{{hex}} copiado",
+  "index": "Secções do caso",
+  "copyHint": "Clica para copiar",
+  "blocks": {
+    "cover": "Capa",
+    "brief": "Pedido e desafio",
+    "before_after": "Antes e depois",
+    "construction": "Construção do logo",
+    "rejected": "Rotas rejeitadas",
+    "variations": "Variações do logo",
+    "icon": "Ícone e tamanhos",
+    "color": "Cor",
+    "typography": "Tipografia",
+    "graphic": "Elemento gráfico",
+    "mockups": "Mockups",
+    "posts": "Posts",
+    "closing": "Fecho"
+  },
+  "brief": {
+    "asked": "O pedido",
+    "challenge": "O desafio",
+    "deliverables": "Entregas"
+  },
+  "beforeAfter": {
+    "before": "Antes",
+    "after": "Depois",
+    "handle": "Divisória entre antes e depois",
+    "value": "{{value}}% do depois visível",
+    "hint": "Arrasta a divisória, ou usa as setas do teclado."
+  },
+  "rejected": {
+    "badge": "Rejeitada"
+  },
+  "icon": {
+    "alt": "Ícone",
+    "min": "{{size}}px · mínimo"
+  },
+  "typography": {
+    "sample": "Do problema ao produto, sem perder o detalhe."
+  },
+  "lightbox": {
+    "label": "Imagem ampliada",
+    "open": "Ampliar {{name}}",
+    "close": "Fechar",
+    "previous": "Imagem anterior",
+    "next": "Imagem seguinte"
+  },
+  "closing": {
+    "next": "Próximo trabalho",
+    "ctaEyebrow": "Tens uma marca para desenhar?",
+    "cta": "Vamos falar"
+  }
 }

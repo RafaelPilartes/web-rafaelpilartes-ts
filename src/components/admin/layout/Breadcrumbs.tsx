@@ -16,6 +16,7 @@ const routeLabels: Record<string, string> = {
   testimonials: 'Testemunhos',
   customers: 'Clientes',
   design: 'Design',
+  blocks: 'Blocos',
   qualities: 'Qualidades',
   admins: 'Administradores',
   settings: 'Configurações',
@@ -29,7 +30,9 @@ export function Breadcrumbs() {
     const segments = location.pathname.split('/').filter(Boolean)
     return segments.map((segment, index) => {
       const path = `/${segments.slice(0, index + 1).join('/')}`
-      const label = routeLabels[segment] || segment
+      // Ids (uuid) are not readable; show what they stand for instead.
+      const isId = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(segment)
+      const label = routeLabels[segment] || (isId ? 'Trabalho' : segment)
       const isLast = index === segments.length - 1
       return { label, path, isLast }
     })

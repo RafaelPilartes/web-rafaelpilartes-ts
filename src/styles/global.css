@@ -165,6 +165,26 @@
   transform: translate3d(calc(var(--px) * 12px), calc(var(--py) * 7px), 0);
   will-change: transform;
 }
+/* Portrait size: never taller than the viewport minus the header (6rem),
+   width capped per breakpoint, anchored to the bottom. The right offset adds
+   the parallax travel (12px) so the person never slides under the side nav. */
+.hero-portrait {
+  --portrait-ratio: 0.79; /* width / height of rafael-turtleneck-*.webp */
+  --portrait-max-h: calc(100svh - 6rem);
+}
+@media (min-width: 768px) {
+  .hero-portrait {
+    right: calc(var(--nav-safe) + 12px);
+    width: min(42vw, calc(var(--portrait-max-h) * var(--portrait-ratio)));
+  }
+}
+@media (min-width: 960px) {
+  .hero-portrait { width: min(44vw, 600px, calc(var(--portrait-max-h) * var(--portrait-ratio))); }
+}
+@media (min-width: 1200px) {
+  /* 960px ≈ the cut-out's native width, so it is never upscaled much. */
+  .hero-portrait { width: min(40vw, 960px, calc(var(--portrait-max-h) * var(--portrait-ratio))); }
+}
 @media (max-width: 767px) {
   .hero-light {
     background:
@@ -174,4 +194,34 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-backdrop, .hero-halo, .hero-subject { transform: none; will-change: auto; }
+}
+
+/* ── Design case bands (src/components/main/page/design/DesignCase.tsx) ──
+   Full-width bands alternate dark and light; text colours come from the band
+   so every block reads on both. Content leaves room for the fixed section
+   index on the left (lg+) and for the side nav on the right (.container). */
+.case-dark {
+  --case-fg: 244 239 234;
+  --case-muted: 244 239 234 / 0.68;
+  --case-faint: 244 239 234 / 0.45;
+  --case-line: 255 255 255 / 0.1;
+  --case-accent: 224 73 90;
+  background: rgb(var(--color-canvas));
+}
+.case-light {
+  --case-fg: 10 11 19;
+  --case-muted: 10 11 19 / 0.7;
+  --case-faint: 10 11 19 / 0.5;
+  --case-line: 10 11 19 / 0.12;
+  --case-accent: 194 42 58;
+  background: #ffffff;
+}
+.case-fg { color: rgb(var(--case-fg)); }
+.case-muted { color: rgb(var(--case-muted)); }
+.case-faint { color: rgb(var(--case-faint)); }
+.case-accent { color: rgb(var(--case-accent)); }
+.case-line { border-color: rgb(var(--case-line)); }
+.case-index { left: max(1.25rem, calc((100vw - 1200px) / 2 - 8rem)); }
+@media (min-width: 960px) {
+  .case-content { padding-left: 11.5rem; }
 }

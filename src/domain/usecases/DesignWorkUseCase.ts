@@ -9,6 +9,10 @@ export class DesignWorkUseCase {
     return this.repository.getAll(limit, offset, searchTerm)
   }
 
+  executeGetById(id: string): Promise<DesignWorkEntity | null> {
+    return this.repository.getById(id)
+  }
+
   executeGetPublished(limit?: number): Promise<DesignWorkEntity[]> {
     return this.repository.getPublished(limit)
   }
