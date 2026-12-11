@@ -33,3 +33,4 @@ supabase/vfncmbcjpypsdkayojcf/
 docs/handoff.md
 docs/reports/
 supabase/.temp/
+__pycache__/
