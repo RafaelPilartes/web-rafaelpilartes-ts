@@ -71,5 +71,14 @@
     "next": "Next work",
     "ctaEyebrow": "Got a brand to design?",
     "cta": "Let's talk"
-  }
+  },
+  "kinds": {
+    "all": "All",
+    "identity": "Identity from scratch",
+    "logo": "Logo only",
+    "logo_redraw": "Logo redrawn in SVG",
+    "rebrand": "Tweaks and rebrand",
+    "social": "Social media and print"
+  },
+  "filter": "Filter by category"
 }

@@ -25,6 +25,7 @@ export const DesignWorkCard = ({ work }: { work: DesignWorkEntity }) => {
         )}
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-5">
+        <span className="font-mono text-xs text-accent-text">{t(`kinds.${work.kind}`)}</span>
         <span className="font-mono text-xs text-white/50">
           {[work.client_name, work.year].filter(Boolean).join(' · ')}
         </span>

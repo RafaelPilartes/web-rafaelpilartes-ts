@@ -83,8 +83,10 @@ export interface DesignApplication {
   caption?: string
 }
 
-/** Picks the preset of blocks the admin offers for a case. */
-export type DesignWorkKind = 'identity' | 'logo' | 'posts'
+/** Category of a design work: filters /design and picks the preset of blocks. */
+export type DesignWorkKind = 'identity' | 'logo' | 'logo_redraw' | 'rebrand' | 'social'
+
+export const DESIGN_WORK_KINDS: DesignWorkKind[] = ['identity', 'logo', 'logo_redraw', 'rebrand', 'social']
 
 export type DesignBlockType =
   | 'cover'

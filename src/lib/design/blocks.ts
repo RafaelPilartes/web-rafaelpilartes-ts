@@ -206,10 +206,13 @@ export const BLOCK_DEFINITIONS: BlockDefinition[] = [
 export const blockDefinition = (type: DesignBlockType) =>
   BLOCK_DEFINITIONS.find(definition => definition.type === type) as BlockDefinition
 
+/** Admin labels (PT). Public labels live in locales/design.json (`kinds`). */
 export const WORK_KIND_LABELS: Record<DesignWorkKind, string> = {
-  identity: 'Identidade',
-  logo: 'Logo',
-  posts: 'Posts'
+  identity: 'Identidade do zero',
+  logo: 'Só logo',
+  logo_redraw: 'Logo redesenhado em SVG',
+  rebrand: 'Ajustes / rebrand',
+  social: 'Redes sociais e materiais'
 }
 
 /** Blocks each kind of work starts with, plus the ones offered as optional. */
@@ -222,9 +225,17 @@ export const BLOCK_PRESETS: Record<DesignWorkKind, { blocks: DesignBlockType[]; 
     blocks: ['cover', 'brief', 'before_after', 'construction', 'rejected', 'variations', 'icon', 'color'],
     optional: ['typography', 'graphic', 'mockups', 'closing']
   },
-  posts: {
-    blocks: ['cover', 'brief', 'posts'],
-    optional: ['before_after', 'closing']
+  logo_redraw: {
+    blocks: ['cover', 'brief', 'before_after', 'construction', 'variations', 'color', 'closing'],
+    optional: ['icon', 'typography', 'mockups']
+  },
+  rebrand: {
+    blocks: ['cover', 'brief', 'before_after', 'variations', 'color', 'typography', 'closing'],
+    optional: ['icon', 'mockups', 'posts']
+  },
+  social: {
+    blocks: ['cover', 'brief', 'posts', 'mockups', 'closing'],
+    optional: ['before_after', 'color', 'typography']
   }
 }
 

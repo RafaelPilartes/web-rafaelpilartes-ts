@@ -14,7 +14,7 @@ export const CoverBlock = ({ block, work, isPt }: BlockProps) => {
   const { t } = useTranslation('design')
   const data = block.data
   const title = blockText(data, 'title', isPt) || pickLocalized(isPt, work.title, work.title_pt)
-  const eyebrow = blockText(data, 'eyebrow', isPt) || work.category || t('subtitle')
+  const eyebrow = blockText(data, 'eyebrow', isPt) || t(`kinds.${work.kind}`)
   const lead = blockText(data, 'lead', isPt) || pickLocalized(isPt, work.summary, work.summary_pt)
   const logo = blockString(data, 'logo_svg')
   // The work's cover image is the fallback only when there is no logo to show.

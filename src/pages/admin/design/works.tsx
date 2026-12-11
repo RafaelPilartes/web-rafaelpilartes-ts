@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { DESIGN_WORK_KINDS, DesignWorkKind } from '@/types/database/content'
 import { Blocks } from 'lucide-react'
 import { useListUrlState } from '@/lib/hooks/useListUrlState'
 import { useDesignWorkViewModel } from '@/viewModels/design-work.viewmodel'
@@ -12,7 +14,8 @@ const PAGE_SIZE = 10
 export default function DesignWorksPage() {
   const vm = useDesignWorkViewModel()
   const { page, pageSize, search, setPage, setPageSize, setSearch } = useListUrlState(PAGE_SIZE)
-  const { data, isLoading } = vm.getAllDesignWorks(pageSize, page * pageSize, search || undefined)
+  const [kind, setKind] = useState<DesignWorkKind | ''>('')
+  const { data, isLoading } = vm.getAllDesignWorks(pageSize, page * pageSize, search || undefined, kind || undefined)
   const rows = (data?.data ?? []).map(toDesignWorkFormRow)
 
   const columns: Column<DesignWorkFormRow>[] = [
@@ -32,7 +35,7 @@ export default function DesignWorksPage() {
     },
     {
       key: 'kind',
-      label: 'Tipo',
+      label: 'Categoria',
       render: item => <span className="text-sm" style={{ color: 'var(--dash-text-muted)' }}>{WORK_KIND_LABELS[item.kind as keyof typeof WORK_KIND_LABELS] ?? '—'}</span>
     },
     {
@@ -56,6 +59,23 @@ export default function DesignWorksPage() {
   ]
 
   return (
+    <div className="flex flex-col gap-4">
+    <label className="flex w-fit items-center gap-3 text-sm" style={{ color: 'var(--dash-text-muted)' }}>
+      Categoria
+      <select
+        className="dash-input w-auto"
+        value={kind}
+        onChange={event => {
+          setKind(event.target.value as DesignWorkKind | '')
+          setPage(0)
+        }}
+      >
+        <option value="">Todas</option>
+        {DESIGN_WORK_KINDS.map(value => (
+          <option key={value} value={value}>{WORK_KIND_LABELS[value]}</option>
+        ))}
+      </select>
+    </label>
     <CrudPage
       title="Design"
       subtitle="Identidades e trabalhos de design. A página de cada caso faz-se em Blocos. Só os publicados aparecem no site; o menu e a secção da home ficam escondidos até haver um. Publicar ou editar atualiza o site em poucos minutos."
@@ -75,13 +95,9 @@ export default function DesignWorksPage() {
         { key: 'slug', label: 'Slug', placeholder: 'nome-do-cliente', autoFillSlugFrom: 'title' },
         {
           key: 'kind',
-          label: 'Tipo de trabalho (define os blocos da predefinição)',
+          label: 'Categoria (filtro no site; define os blocos da predefinição)',
           type: 'select',
-          options: [
-            { label: 'Identidade (todos os blocos)', value: 'identity' },
-            { label: 'Logo', value: 'logo' },
-            { label: 'Posts', value: 'posts' }
-          ]
+          options: DESIGN_WORK_KINDS.map(value => ({ label: WORK_KIND_LABELS[value], value }))
         },
         { key: 'client_name', label: 'Cliente', placeholder: 'Nome do cliente' },
         { key: 'year', label: 'Ano', placeholder: '2026' },
@@ -117,5 +133,6 @@ export default function DesignWorksPage() {
       isCreating={vm.isCreating}
       isDeleting={vm.isDeleting}
     />
+    </div>
   )
 }

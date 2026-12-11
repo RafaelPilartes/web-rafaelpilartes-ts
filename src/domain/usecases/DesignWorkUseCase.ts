@@ -5,8 +5,8 @@ import { ListResponseType } from '@/types/IApiResponse'
 export class DesignWorkUseCase {
   private repository = ApiRepository.designWorks
 
-  executeGetAll(limit?: number, offset?: number, searchTerm?: string): Promise<ListResponseType<DesignWorkEntity[]>> {
-    return this.repository.getAll(limit, offset, searchTerm)
+  executeGetAll(limit?: number, offset?: number, searchTerm?: string, filters?: Partial<DesignWorkEntity>): Promise<ListResponseType<DesignWorkEntity[]>> {
+    return this.repository.getAll(limit, offset, searchTerm, filters)
   }
 
   executeGetById(id: string): Promise<DesignWorkEntity | null> {
