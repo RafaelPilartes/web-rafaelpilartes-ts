@@ -51,6 +51,8 @@ interface CrudPageProps<T extends { id: string }> {
   onDelete: (id: string) => Promise<any>
   isCreating?: boolean
   isDeleting?: boolean
+  /** Extra row buttons shown before Edit/Delete (e.g. order arrows). */
+  extraActions?: (item: T, index: number) => ReactNode
 }
 
 // ---------------------------------------------------------------------------
@@ -290,7 +292,8 @@ export function CrudPage<T extends { id: string }>({
   onUpdate,
   onDelete,
   isCreating,
-  isDeleting
+  isDeleting,
+  extraActions
 }: CrudPageProps<T>) {
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -380,6 +383,7 @@ export function CrudPage<T extends { id: string }>({
         loading={loading}
         actions={item => (
           <>
+            {extraActions?.(item, data.indexOf(item))}
             <button
               onClick={() => startEdit(item)}
               className="dash-btn dash-btn-ghost dash-btn-icon dash-btn-sm"

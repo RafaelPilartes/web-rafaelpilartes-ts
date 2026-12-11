@@ -8,7 +8,7 @@ export class SupabaseDesignWorkDAO
   implements IDesignWorkRepository
 {
   constructor() {
-    super('design_works', ['title', 'client_name'])
+    super('design_works', ['title', 'client_name'], '*', [ { column: 'sort_order', ascending: true }, { column: 'created_at', ascending: false } ])
   }
 
   protected mapToEntity(data: any): DesignWorkEntity {

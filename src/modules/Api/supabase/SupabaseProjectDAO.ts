@@ -21,7 +21,11 @@ export class SupabaseProjectDAO
     super(
       'projects',
       ['title', 'slug', 'short_description', 'client_name'],
-      '*, technologies:project_technologies(technology:technologies(*)), sections:project_sections(*)'
+      '*, technologies:project_technologies(technology:technologies(*)), sections:project_sections(*)',
+      [
+        { column: 'sort_order', ascending: true },
+        { column: 'created_at', ascending: false }
+      ]
     )
   }
 

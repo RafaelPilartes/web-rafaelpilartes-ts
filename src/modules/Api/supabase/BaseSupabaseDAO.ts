@@ -9,8 +9,40 @@ export abstract class BaseSupabaseDAO<
   constructor(
     protected readonly tableName: string,
     protected readonly searchColumns: string[] = [],
-    protected readonly selectQuery: string = '*'
+    protected readonly selectQuery: string = '*',
+    /** Default list order, e.g. manual `sort_order` first, then newest. */
+    protected readonly orderBy: { column: string; ascending: boolean }[] = []
   ) {}
+
+  /** Applies the default list order to a query. */
+  protected applyOrder(query: any) {
+    for (const { column, ascending } of this.orderBy)
+      query = query.order(column, { ascending, nullsFirst: false })
+    return query
+  }
+
+  /**
+   * Moves one row up or down in the manual order (`sort_order`) and renumbers
+   * the whole table 1..n so positions stay unique. Tables here are small.
+   */
+  async move(id: string, direction: 'up' | 'down'): Promise<void> {
+    const { data, error } = await this.applyOrder(
+      supabase.from(this.tableName).select('id')
+    )
+    if (error) throw new Error(error.message)
+    const ids: string[] = (data ?? []).map((row: { id: string }) => row.id)
+    const from = ids.indexOf(id)
+    const to = direction === 'up' ? from - 1 : from + 1
+    if (from < 0 || to < 0 || to >= ids.length) return
+    ;[ids[from], ids[to]] = [ids[to], ids[from]]
+    const results = await Promise.all(
+      ids.map((rowId, index) =>
+        supabase.from(this.tableName).update({ sort_order: index + 1 } as any).eq('id', rowId)
+      )
+    )
+    const failed = results.find(result => result.error)
+    if (failed?.error) throw new Error(failed.error.message)
+  }
 
   protected abstract mapToEntity(data: any): T
 
@@ -39,6 +71,8 @@ export abstract class BaseSupabaseDAO<
         .join(',')
       query = query.or(orFilter)
     }
+
+    query = this.applyOrder(query)
 
     const { data, error, count } = await query
 
@@ -82,6 +116,7 @@ export abstract class BaseSupabaseDAO<
       .from(this.tableName)
       .select(this.selectQuery, { count: 'exact' })
       .eq(field as string, value)
+    query = this.applyOrder(query)
 
     if (limit !== undefined)
       query = query.range(offset || 0, (offset || 0) + limit - 1)

@@ -85,6 +85,13 @@ export const useProjectViewModel = () => {
     onError: (error: Error) => toast.error(`Erro ao mudar o estado: ${error.message}`)
   })
 
+  const moveMutation = useMutation({
+    mutationFn: ({ id, direction }: { id: string; direction: 'up' | 'down' }) =>
+      projectUseCase.executeMove(id, direction),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: PROJECT_KEYS.all }),
+    onError: (error: Error) => toast.error(`Erro ao mudar a ordem: ${error.message}`)
+  })
+
   const deleteMutation = useMutation({
     mutationFn: (id: string) => projectUseCase.executeDelete(id),
     onSuccess: () => {
@@ -99,6 +106,7 @@ export const useProjectViewModel = () => {
     setProjectPublished: publishMutation.mutateAsync, isPublishing: publishMutation.isPending,
     createProject: createMutation.mutateAsync, isCreating: createMutation.isPending,
     updateProject: updateMutation.mutateAsync, isUpdating: updateMutation.isPending,
+    moveProject: moveMutation.mutateAsync, isMoving: moveMutation.isPending,
     deleteProject: deleteMutation.mutateAsync, isDeleting: deleteMutation.isPending
   }
 }
