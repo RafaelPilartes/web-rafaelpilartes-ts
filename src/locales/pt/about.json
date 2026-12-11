@@ -63,5 +63,9 @@
       "title": "Ferramentas",
       "description": "O que uso no dia a dia."
     }
+  },
+  "badge": {
+    "label": "Crachá do Rafael Pilartes. Arrasta para baixo e solta, ou carrega em Enter para o abanar.",
+    "role": "Full-Stack Developer · Designer"
   }
 }

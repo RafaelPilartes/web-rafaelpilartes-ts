@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { designWorkUseCase } from '@/domain/usecases/DesignWorkUseCase'
 import { DesignWorkEntity } from '@/core/entities/content/DesignWorkEntity'
+import { DesignWorkKind } from '@/types/database/content'
 
 export const DESIGN_WORK_KEYS = {
   all: ['design-works'] as const,
@@ -51,10 +52,10 @@ export const useDesignWorkViewModel = () => {
   const queryClient = useQueryClient()
   const invalidate = () => queryClient.invalidateQueries({ queryKey: DESIGN_WORK_KEYS.all })
 
-  const getAllDesignWorks = (limit?: number, offset?: number, searchTerm?: string) =>
+  const getAllDesignWorks = (limit?: number, offset?: number, searchTerm?: string, kind?: DesignWorkKind) =>
     useQuery({
-      queryKey: DESIGN_WORK_KEYS.list(JSON.stringify({ limit, offset, searchTerm })),
-      queryFn: () => designWorkUseCase.executeGetAll(limit, offset, searchTerm)
+      queryKey: DESIGN_WORK_KEYS.list(JSON.stringify({ limit, offset, searchTerm, kind })),
+      queryFn: () => designWorkUseCase.executeGetAll(limit, offset, searchTerm, kind ? { kind } : undefined)
     })
 
   const createMutation = useMutation({

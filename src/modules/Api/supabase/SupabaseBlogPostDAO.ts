@@ -1,3 +1,4 @@
+import { supabase } from '@/config/supabase'
 import { BlogPostEntity } from '@/core/entities/content/BlogPostEntity'
 import { IBlogPostRepository } from '@/core/interfaces/IBlogPostRepository'
 import { BaseSupabaseDAO } from './BaseSupabaseDAO'
@@ -25,5 +26,17 @@ export class SupabaseBlogPostDAO
       created_at: data.created_at ? new Date(data.created_at) : undefined,
       updated_at: data.updated_at ? new Date(data.updated_at) : undefined
     })
+  }
+
+  async getLatestPublished(limit: number): Promise<BlogPostEntity[]> {
+    const { data, error } = await supabase
+      .from(this.tableName)
+      .select(this.selectQuery)
+      .not('published_at', 'is', null)
+      .lte('published_at', new Date().toISOString())
+      .order('published_at', { ascending: false })
+      .limit(limit)
+    if (error) throw new Error(error.message)
+    return (data ?? []).map(row => this.mapToEntity(row))
   }
 }

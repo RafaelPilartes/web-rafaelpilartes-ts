@@ -133,5 +133,64 @@
     "description": "Drag to compare the design with the final build.",
     "designLabel": "Design",
     "codeLabel": "Code"
+  },
+  "blog": {
+    "subtitle": "blog",
+    "title": "Latest articles",
+    "description": "What I have been writing about development, product and design.",
+    "seeAll": "See the whole blog",
+    "read": "Read article"
+  },
+  "stack": {
+    "subtitle": "stack",
+    "title": "Stack and tools",
+    "description": "What I use day to day. Click a technology to see what I use it for and which projects on this site it went into.",
+    "projects": "Projects on the site",
+    "related": "Used with",
+    "noProjects": "No project on the site uses it yet.",
+    "projectCount_one": "{{count}} project",
+    "projectCount_other": "{{count}} projects",
+    "items": {
+      "reactNative": {
+        "category": "Mobile",
+        "use": "Android and iOS apps from one codebase, usually with Expo. My pick for customer and courier apps."
+      },
+      "react": {
+        "category": "Frontend",
+        "use": "Websites, admin dashboards and web platforms. I use it with TypeScript and clearly separated layers."
+      },
+      "node": {
+        "category": "Backend",
+        "use": "APIs and services behind the apps, for example with Fastify."
+      },
+      "supabase": {
+        "category": "Backend",
+        "use": "Postgres database, auth, storage and Edge Functions, with row-level security on every table."
+      },
+      "firebase": {
+        "category": "Backend",
+        "use": "Real-time data and push notifications, when the app has to react in the moment."
+      },
+      "mongodb": {
+        "category": "Database",
+        "use": "Flexible documents, for data whose shape changes often."
+      },
+      "sql": {
+        "category": "Database",
+        "use": "Relational schemas in Postgres and MySQL, with versioned migrations; Prisma when the project is in Node."
+      },
+      "php": {
+        "category": "Backend",
+        "use": "Sites and systems that already live in PHP, WordPress included."
+      },
+      "python": {
+        "category": "Automation",
+        "use": "Scripts, data handling and automations around the projects."
+      },
+      "figma": {
+        "category": "Design",
+        "use": "Interfaces, prototypes and visual identities before writing code."
+      }
+    }
   }
 }

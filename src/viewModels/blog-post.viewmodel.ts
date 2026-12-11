@@ -12,6 +12,14 @@ export const BLOG_POST_KEYS = {
   detailBySlug: (slug: string) => [...BLOG_POST_KEYS.details(), 'slug', slug] as const
 }
 
+/** Home: the latest published posts. */
+export const useLatestPosts = (limit = 3) =>
+  useQuery({
+    queryKey: [...BLOG_POST_KEYS.lists(), 'latest', limit],
+    queryFn: () => blogPostUseCase.executeGetLatestPublished(limit),
+    staleTime: 5 * 60 * 1000
+  })
+
 export const useBlogPostViewModel = () => {
   const queryClient = useQueryClient()
 

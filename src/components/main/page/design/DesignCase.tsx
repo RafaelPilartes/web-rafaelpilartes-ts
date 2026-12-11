@@ -58,7 +58,7 @@ const useActiveSection = (ids: string[]) => {
   return active
 }
 
-/** Fixed section index on the left (lg+), current section highlighted. */
+/** Fixed section index on the left (xl+, while the side nav is on the right), current section highlighted. */
 const CaseIndex = ({ sections, active }: { sections: CaseSection[]; active: string }) => {
   const { t } = useTranslation('design')
   const reduceMotion = useReducedMotion()
@@ -71,7 +71,7 @@ const CaseIndex = ({ sections, active }: { sections: CaseSection[]; active: stri
   return (
     <nav
       aria-label={t('index')}
-      className="case-index fixed top-1/2 z-30 hidden -translate-y-1/2 rounded-2xl border border-white/10 bg-[rgb(20_21_31/0.94)] px-4 py-5 backdrop-blur-md lg:block"
+      className="case-index fixed top-1/2 z-30 hidden -translate-y-1/2 rounded-2xl border border-white/10 bg-[rgb(20_21_31/0.94)] px-4 py-5 backdrop-blur-md xl:block"
     >
       <ol className="flex flex-col gap-1">
         {sections.map((section, index) => {

@@ -199,7 +199,7 @@
 /* ── Design case bands (src/components/main/page/design/DesignCase.tsx) ──
    Full-width bands alternate dark and light; text colours come from the band
    so every block reads on both. Content leaves room for the fixed section
-   index on the left (lg+) and for the side nav on the right (.container). */
+   index on the left (xl+) and for the side nav on the right (.container). */
 .case-dark {
   --case-fg: 244 239 234;
   --case-muted: 244 239 234 / 0.68;
@@ -222,6 +222,7 @@
 .case-accent { color: rgb(var(--case-accent)); }
 .case-line { border-color: rgb(var(--case-line)); }
 .case-index { left: max(1.25rem, calc((100vw - 1200px) / 2 - 8rem)); }
-@media (min-width: 960px) {
+/* Only from xl: below it the side nav moves to the bottom and the index hides. */
+@media (min-width: 1200px) {
   .case-content { padding-left: 11.5rem; }
 }

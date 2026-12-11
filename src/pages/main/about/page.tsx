@@ -33,6 +33,7 @@ import { PageIntroduction } from '../../../components/main/PageIntroduction'
 import { useWorkExperienceViewModel } from '@/viewModels/work-experience.viewmodel'
 import { useCertificateViewModel } from '@/viewModels/certificate.viewmodel'
 import { Skeleton } from '../../../components/main/ui/Skeleton'
+import { HangingBadge } from '@/components/main/page/about/HangingBadge'
 
 // -- Static icon lists (no text) --
 const frontendItems = [
@@ -268,12 +269,7 @@ const About = () => {
             className="relative mx-auto w-full max-w-xs shrink-0 sm:max-w-sm lg:mx-0"
           >
             <div className="pointer-events-none absolute -inset-6 rounded-full bg-accent/20 blur-[90px]" />
-            <img
-              src="/avatar/Spotlight_Beam_Photography.png"
-              alt="Rafael Pilartes"
-              loading="lazy"
-              className="relative w-full rounded-2xl border border-white/10 object-cover shadow-2xl shadow-black/50"
-            />
+            <HangingBadge photo="/images/profile/rafael-pilartes-smiling-portrait-wine-background-560w.webp" />
           </motion.div>
 
           {/* Text + stats */}

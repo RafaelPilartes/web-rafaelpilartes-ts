@@ -63,5 +63,9 @@
       "title": "Tools",
       "description": "What I use day to day."
     }
+  },
+  "badge": {
+    "label": "Rafael Pilartes's badge. Drag it down and let go, or press Enter to give it a swing.",
+    "role": "Full-Stack Developer · Designer"
   }
 }

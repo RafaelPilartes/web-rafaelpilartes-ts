@@ -71,5 +71,14 @@
     "next": "Próximo trabalho",
     "ctaEyebrow": "Tens uma marca para desenhar?",
     "cta": "Vamos falar"
-  }
+  },
+  "kinds": {
+    "all": "Todos",
+    "identity": "Identidade do zero",
+    "logo": "Só logo",
+    "logo_redraw": "Logo redesenhado em SVG",
+    "rebrand": "Ajustes e rebrand",
+    "social": "Redes sociais e materiais"
+  },
+  "filter": "Filtrar por categoria"
 }

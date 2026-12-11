@@ -14,6 +14,10 @@ export class BlogPostUseCase {
     return this.repository.getAll(limit, offset, searchTerm, filters)
   }
 
+  executeGetLatestPublished(limit: number): Promise<BlogPostEntity[]> {
+    return this.repository.getLatestPublished(limit)
+  }
+
   async executeGetById(id: string): Promise<BlogPostEntity | null> {
     return this.repository.getById(id)
   }
