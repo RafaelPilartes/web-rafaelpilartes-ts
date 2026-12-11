@@ -949,3 +949,25 @@ textarea.dash-textarea {
   animation-duration: 0.01ms !important;
   transition-duration: 0.01ms !important;
 }
+
+/* ---------- AdminModal sizes, discard bar and phone sheet ---------- */
+.dash-modal-overlay { z-index: 60; padding: 24px; }
+.dash-modal-sm { max-width: 420px; }
+.dash-modal-md { max-width: 640px; }
+.dash-modal-lg { max-width: 860px; }
+.dash-modal-header { align-items: flex-start; gap: 16px; }
+.dash-modal-discard {
+  flex-wrap: wrap;
+  background: var(--dash-danger-soft);
+}
+@media (max-width: 639px) {
+  .dash-modal-overlay { padding: 0; align-items: flex-end; }
+  .dash-modal {
+    max-width: none;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .dash-modal-sm { height: auto; border-radius: var(--dash-radius-lg) var(--dash-radius-lg) 0 0; }
+  .dash-modal-footer { flex-wrap: wrap; }
+}

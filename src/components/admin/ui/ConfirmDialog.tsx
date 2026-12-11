@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from 'framer-motion'
-import { AlertTriangle, X } from 'lucide-react'
+import { AlertTriangle } from 'lucide-react'
+import { AdminModal } from './AdminModal'
 
 interface ConfirmDialogProps {
   open: boolean
@@ -13,6 +13,7 @@ interface ConfirmDialogProps {
   onCancel: () => void
 }
 
+/** Confirmation built on the shared AdminModal (same look, focus and Esc). */
 export function ConfirmDialog({
   open,
   title,
@@ -24,76 +25,37 @@ export function ConfirmDialog({
   onConfirm,
   onCancel
 }: ConfirmDialogProps) {
+  const tone = variant === 'danger'
+    ? { background: 'var(--dash-danger-soft)', color: 'var(--dash-danger)' }
+    : { background: 'var(--dash-warning-soft)', color: 'var(--dash-warning)' }
+
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="dash-modal-overlay"
-          onClick={onCancel}
-          style={{ zIndex: 70 }}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            onClick={e => e.stopPropagation()}
+    <AdminModal
+      open={open}
+      size="sm"
+      title={title}
+      description={message}
+      onClose={loading ? () => undefined : onCancel}
+      icon={
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={tone}>
+          <AlertTriangle size={18} aria-hidden />
+        </span>
+      }
+      footer={
+        <>
+          <button type="button" onClick={onCancel} className="dash-btn dash-btn-secondary dash-btn-sm" disabled={loading}>
+            {cancelLabel}
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            className={`dash-btn dash-btn-sm ${variant === 'danger' ? 'dash-btn-danger' : 'dash-btn-primary'}`}
+            disabled={loading}
           >
-            <div
-              className="dash-glass w-full max-w-sm p-6"
-              style={{ boxShadow: 'var(--dash-shadow-lg)' }}
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center"
-                  style={{
-                    background: variant === 'danger' ? 'var(--dash-danger-soft)' : 'var(--dash-warning-soft)',
-                    color: variant === 'danger' ? 'var(--dash-danger)' : 'var(--dash-warning)'
-                  }}
-                >
-                  <AlertTriangle size={20} />
-                </div>
-                <button
-                  onClick={onCancel}
-                  className="dash-btn dash-btn-ghost dash-btn-icon"
-                >
-                  <X size={16} />
-                </button>
-              </div>
-              <h3
-                className="text-lg font-semibold mb-2"
-                style={{ color: 'var(--dash-text)' }}
-              >
-                {title}
-              </h3>
-              <p
-                className="text-sm mb-6 leading-relaxed"
-                style={{ color: 'var(--dash-text-muted)' }}
-              >
-                {message}
-              </p>
-              <div className="flex items-center gap-3 justify-end">
-                <button
-                  onClick={onCancel}
-                  className="dash-btn dash-btn-secondary dash-btn-sm"
-                  disabled={loading}
-                >
-                  {cancelLabel}
-                </button>
-                <button
-                  onClick={onConfirm}
-                  className="dash-btn dash-btn-danger dash-btn-sm"
-                  disabled={loading}
-                >
-                  {loading ? 'A processar...' : confirmLabel}
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+            {loading ? 'A processar…' : confirmLabel}
+          </button>
+        </>
+      }
+    />
   )
 }
