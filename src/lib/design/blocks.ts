@@ -55,6 +55,8 @@ export const BLOCK_DEFINITIONS: BlockDefinition[] = [
       { key: 'background', label: 'Cor de fundo do painel (cor da marca)', kind: 'hex' },
       { key: 'graphic_svg', label: 'Elemento gráfico de fundo (SVG)', kind: 'svg' },
       { key: 'image', label: 'Ou uma imagem para o painel', kind: 'image' },
+      { key: 'application', label: 'Aplicação ao lado do logo (ex.: cartão, ícone)', kind: 'image' },
+      { key: 'application_alt', label: 'Descrição da aplicação', kind: 'text', localized: true },
       { key: 'image_alt', label: 'Descrição da imagem', kind: 'text', localized: true }
     ]
   },
