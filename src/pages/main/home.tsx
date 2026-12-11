@@ -11,6 +11,7 @@ import { HomeTestimonials } from '../../components/main/page/home/HomeTestimonia
 import { HomeRadar } from '../../components/main/page/home/HomeRadar'
 import { HomeDesign } from '../../components/main/page/home/HomeDesign'
 import { HomeBlog } from '../../components/main/page/home/HomeBlog'
+import { HomeStack } from '../../components/main/page/home/HomeStack'
 export default function Home() {
   useEffect(() => {
     const hash = window.location.hash
@@ -33,6 +34,7 @@ export default function Home() {
       <HomeAboutSection />
       <HomeQuality />
       <HomeKnownTechs />
+      <HomeStack />
 
       <HomeServices />
       <HomeProcess />

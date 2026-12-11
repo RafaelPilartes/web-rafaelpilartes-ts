@@ -14,6 +14,10 @@ export class TechnologyUseCase {
     return this.repository.getAll(limit, offset, searchTerm, filters)
   }
 
+  executeGetUsage() {
+    return this.repository.getUsage()
+  }
+
   async executeGetById(id: string): Promise<TechnologyEntity | null> {
     return this.repository.getById(id)
   }
