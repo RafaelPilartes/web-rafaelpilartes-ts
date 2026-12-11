@@ -114,10 +114,49 @@ function writeRoute(template: string, r: RouteHead) {
   writeFileSync(file, html)
 }
 
+/** Resolves any image reference (absolute, root-relative or bare) to an absolute https URL. */
+function toAbsoluteImageUrl(loc: string): string | null {
+  try {
+    const url = new URL(loc, `${SITE_URL}/`)
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Only images we own go in the sitemap: files served from the site itself
+ * and uploads in this project's Supabase Storage. Stock photos (Unsplash,
+ * etc.) are left out.
+ */
+function isOwnImage(absolute: string): boolean {
+  const { hostname, pathname } = new URL(absolute)
+  const siteHost = new URL(SITE_URL).hostname.replace(/^www\./, '')
+  if (hostname.replace(/^www\./, '') === siteHost) {
+    // Site files must actually exist in the build, or the sitemap points at a 404.
+    const exists = existsSync(join(DIST, decodeURIComponent(pathname)))
+    if (!exists) console.warn(`[build-seo] sitemap: skipping missing site image ${pathname}`)
+    return exists
+  }
+  const supabaseUrl = loadEnv().VITE_SUPABASE_URL
+  return Boolean(
+    supabaseUrl &&
+      hostname === new URL(supabaseUrl).hostname &&
+      pathname.startsWith('/storage/v1/object/public/')
+  )
+}
+
+function sitemapImages(r: RouteHead): { loc: string; title?: string }[] {
+  return (r.sitemapImages ?? []).flatMap(i => {
+    const loc = toAbsoluteImageUrl(i.loc)
+    return loc && isOwnImage(loc) ? [{ loc, title: i.title }] : []
+  })
+}
+
 function renderSitemap(routes: RouteHead[]): string {
   const urls = routes.map(r => {
-    const images = (r.sitemapImages ?? [])
-      .map(i => `\n    <image:image><image:loc>${esc(absoluteUrl(i.loc))}</image:loc>${i.title ? `<image:title>${esc(i.title)}</image:title>` : ''}</image:image>`)
+    const images = sitemapImages(r)
+      .map(i => `\n    <image:image><image:loc>${esc(i.loc)}</image:loc>${i.title ? `<image:title>${esc(i.title)}</image:title>` : ''}</image:image>`)
       .join('')
     const lastmod = r.lastmod ? `\n    <lastmod>${r.lastmod.slice(0, 10)}</lastmod>` : ''
     return `  <url>\n    <loc>${absoluteUrl(r.path)}</loc>${lastmod}${images}\n  </url>`
@@ -187,7 +226,7 @@ async function main() {
 
   for (const r of routes) writeRoute(template, r)
   writeFileSync(join(DIST, 'sitemap.xml'), renderSitemap(routes))
-  console.log(`[build-seo] ${routes.length} routes (${projects.length} projects, ${posts.length} posts), sitemap with ${routes.reduce((n, r) => n + (r.sitemapImages?.length ?? 0), 0)} images`)
+  console.log(`[build-seo] ${routes.length} routes (${projects.length} projects, ${posts.length} posts), sitemap with ${routes.reduce((n, r) => n + sitemapImages(r).length, 0)} own images`)
 }
 
 main().catch(error => {
