@@ -41,8 +41,7 @@
   },
   "quality": {
     "subtitle": "what to expect",
-    "title": "How I work",
-    "description": "Three things you'll notice if you work with me.",
+    "statement": "You'll work with someone who understands the problem before opening the editor, delivers what was promised and *doesn't disappear* after launch.",
     "cards": [
       {
         "name": "I solve the right problem",

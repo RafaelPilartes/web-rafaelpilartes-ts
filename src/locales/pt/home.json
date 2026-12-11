@@ -41,8 +41,7 @@
   },
   "quality": {
     "subtitle": "o que esperar",
-    "title": "Como trabalho",
-    "description": "Três coisas que vais notar se trabalhares comigo.",
+    "statement": "Vais trabalhar com alguém que percebe o problema antes de abrir o editor, entrega o que prometeu e *não desaparece* depois do lançamento.",
     "cards": [
       {
         "name": "Resolvo o problema certo",
